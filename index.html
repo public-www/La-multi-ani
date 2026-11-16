@@ -219,7 +219,7 @@ h1 .em{display:inline-block;font-size:34px;animation:wiggle 2.4s ease-in-out inf
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
 
 /* ===== Toast & confetti ===== */
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);transform:translate(-50%,20px);z-index:60;opacity:0;pointer-events:none;
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 160px);transform:translate(-50%,20px);z-index:60;opacity:0;pointer-events:none;
   background:#fff;color:#2a1050;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:.3s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #confetti{position:fixed;inset:0;z-index:55;pointer-events:none}
@@ -285,6 +285,9 @@ body[data-tab="calendar"] .fab{display:none}
 .fact em{font-style:normal;color:var(--muted);font-size:13px;font-weight:600}
 details.more{margin-top:14px}
 details.more summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--gold);padding:8px 2px}
+.songtoggle{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,207,92,.08);border:1px solid rgba(255,207,92,.28);font-size:13.5px;font-weight:700;color:#fff1cf;cursor:pointer}
+.songtoggle input{width:22px;height:22px;flex:none;accent-color:#ff5fa2}
+.ytlink{color:#ffcf5c;word-break:break-all;text-decoration:underline;text-underline-offset:3px}
 .linkrow{display:grid;grid-template-columns:1fr 1fr 40px;gap:6px;margin-bottom:6px}
 .linkrow select{height:46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);padding:0 10px;font-size:14px;-webkit-appearance:none;appearance:none}
 .linkrow select option,.linkrow select optgroup{background:#2b1150}
@@ -480,6 +483,12 @@ function save(){ try{ localStorage.setItem(KEY,JSON.stringify(people)); }catch(e
 let people = load();
 let signature = ""; try{ signature = localStorage.getItem(KEY_SIG)||""; }catch(e){}
 const variants = {};
+/* melodia proprie de pe YouTube, atașată opțional la urări */
+const KEY_YT="lma_yt_v1";
+let yt={on:false,title:"La Mulți Ani din Inimă",url:"https://www.youtube.com/watch?v=99TGICDb5ac"};
+try{ const v=JSON.parse(localStorage.getItem(KEY_YT)||"null"); if(v) yt={...yt,...v}; }catch(e){}
+function saveYT(){ try{ localStorage.setItem(KEY_YT,JSON.stringify(yt)); }catch(e){} }
+function withSong(t){ return (yt.on && yt.url) ? `${t}\n\n🎵 O melodie pentru tine: „${yt.title||"La mulți ani"}”\n${yt.url}` : t; }
 let catFilter = "all";
 
 /* ================= CALCUL ZILE / VÂRSTĂ ================= */
@@ -1203,18 +1212,29 @@ const ICON_WA=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10
 const TEXTGEN={};
 let tbSeq=0;
 function textBlock(key,gen,opts={}){
+  if(opts.song){ const g0=gen; gen=v=>withSong(g0(v)); }
   TEXTGEN[key]=gen;
   const v=variants[key]||0, t=gen(v), bid="tb"+(++tbSeq);
   const cls=opts.memorial?"wish memo":"wish";
-  return `<div class="${cls}" id="${bid}">${esc(t).replace(/\n/g,"<br>")}</div>
+  return `<div class="${cls}" id="${bid}" data-tkey="${key}">${linkify(t)}</div>
+  ${opts.song?`<label class="songtoggle"><input type="checkbox" class="yt-cb"${yt.on?" checked":""}><span>🎵 Trimite și melodia mea „${esc(yt.title||"La mulți ani")}”</span></label>`:""}
   <div class="actions">
     <button class="btn ${opts.memorial?"":"primary"}" data-act="tcopy" data-key="${key}">${ICON_COPY}Copiază</button>
     <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}" data-wakey="${key}">${ICON_WA}WhatsApp</a>
     <button class="btn" data-act="treroll" data-key="${key}" data-target="${bid}">${ICON_DICE}${opts.label||(opts.memorial?"Alt text":"Altă urare")}</button>
   </div>`;
 }
-function wishBlock(p){ return textBlock("w|"+p.id, v=>makeWish(p,v)); }
-function nameDayBlock(p,code){ return textBlock("n|"+p.id+"|"+code, v=>makeNameDayWish(p,code,v)); }
+function wishBlock(p){ return textBlock("w|"+p.id, v=>makeWish(p,v),{song:true}); }
+function nameDayBlock(p,code){ return textBlock("n|"+p.id+"|"+code, v=>makeNameDayWish(p,code,v),{song:true}); }
+function linkify(t){ return esc(t).replace(/\n/g,"<br>").replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" class="ytlink">$1</a>'); }
+function refreshTexts(){
+  document.querySelectorAll("[data-tkey]").forEach(box=>{ const k=box.dataset.tkey, g=TEXTGEN[k]; if(!g) return; const w=g(variants[k]||0); box.innerHTML=linkify(w);
+    document.querySelectorAll("[data-wakey]").forEach(a=>{ if(a.dataset.wakey===k) a.href="https://wa.me/?text="+encodeURIComponent(w); }); });
+  document.querySelectorAll(".yt-cb").forEach(cb=>cb.checked=yt.on);
+}
+document.addEventListener("change",e=>{
+  if(e.target.matches(".yt-cb")){ yt.on=e.target.checked; saveYT(); refreshTexts(); toast(yt.on?"Melodia va fi trimisă împreună cu urarea 🎵":"Urarea se trimite fără melodie"); }
+});
 function memorialBlock(ev){ return textBlock("m|"+ev.p.id+"|"+ev.kind+"|"+ev.n, v=>makeMemorial(ev.p,ev,v),{memorial:true}); }
 function supportBlock(liv,dec,rel,ev){ return textBlock("s|"+liv.id+"|"+dec.id+"|"+ev.kind, v=>makeSupport(liv,dec,rel,ev,v),{label:"Alt mesaj"}); }
 
@@ -1644,7 +1664,7 @@ async function saveICS(hour,before){
 }
 /* ================= SHEET ================= */
 function openSheet(html){ $("#sheetBody").innerHTML=html; $("#backdrop").classList.add("on"); $("#sheet").classList.add("on"); $("#sheet").scrollTop=0; }
-function closeSheet(){ $("#backdrop").classList.remove("on"); $("#sheet").classList.remove("on"); }
+function closeSheet(){ if($("#ytTitle")) setTimeout(render,0); $("#backdrop").classList.remove("on"); $("#sheet").classList.remove("on"); }
 $("#backdrop").addEventListener("click",closeSheet);
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
 // glisare în jos pentru închidere
@@ -1675,6 +1695,13 @@ function openSettings(){
     </div>
     <div class="hr"></div>
     <div class="field"><label>Semnătură la finalul urării (opțional)</label><input id="sig" value="${esc(signature)}" placeholder="ex. Mihăiță"></div>
+    <div class="hr"></div>
+    <div class="field"><label>🎵 Melodia mea de La mulți ani (YouTube)</label>
+      <label class="songtoggle" style="margin:0 0 10px"><input type="checkbox" class="yt-cb"${yt.on?" checked":""}><span>Trimite melodia împreună cu urările de zi de naștere și de ziua numelui</span></label>
+      <input id="ytTitle" value="${esc(yt.title)}" placeholder="Titlul melodiei" style="margin-bottom:8px">
+      <input id="ytUrl" value="${esc(yt.url)}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url">
+      <div class="actions"><a class="btn" target="_blank" rel="noopener" href="${esc(yt.url)}" id="ytOpen">▶︎ Ascultă pe YouTube</a></div>
+    </div>
     <div class="hr"></div>
     <div class="field"><label>Transfer pe alt telefon sau calculator</label>
       <div class="sub" style="margin:0 4px 10px;font-size:13px">Salvează lista (${people.length} persoane, cu relațiile, cei adormiți și legăturile lor) ca fișier JSON. Pe celălalt dispozitiv îl încarci de aici, cu „Încarcă fișier JSON”.</div>
@@ -1707,6 +1734,8 @@ function openSettings(){
       await IDB.set("song",rec); setSong(rec); stopSong(); openSettings(); render(); toast("Melodia a fost salvată 🎶");
     }catch(err){ toast("Nu am putut salva melodia"); }
   });
+  $("#ytTitle").addEventListener("input",e=>{ yt.title=e.target.value.trim(); saveYT(); });
+  $("#ytUrl").addEventListener("change",e=>{ const v=e.target.value.trim(); if(v && !/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(v)){ toast("Pune un link de YouTube (https://…)"); return; } yt.url=v; saveYT(); $("#ytOpen").href=v||"#"; toast("Linkul melodiei a fost salvat"); });
   $("#sig").addEventListener("input",e=>{ signature=e.target.value; try{localStorage.setItem(KEY_SIG,signature);}catch(_){} render(); });
 }
 
@@ -1732,7 +1761,7 @@ document.addEventListener("click",async e=>{
     variants[k]=(variants[k]||0)+1; const w=g(variants[k]);
     document.querySelectorAll(`[data-act="treroll"]`).forEach(b=>{ if(b.dataset.key!==k) return;
       const box=document.getElementById(b.dataset.target); if(!box) return;
-      box.innerHTML=esc(w).replace(/\n/g,"<br>"); box.classList.remove("fade"); void box.offsetWidth; box.classList.add("fade"); });
+      box.innerHTML=linkify(w); box.classList.remove("fade"); void box.offsetWidth; box.classList.add("fade"); });
     document.querySelectorAll(`[data-wakey]`).forEach(a=>{ if(a.dataset.wakey===k) a.href="https://wa.me/?text="+encodeURIComponent(w); });
   }
   else if(act==="saveics"){ const h=($("#icsHour")||{}).value||"09:00", bf=!!($("#icsBefore")||{}).checked; await saveICS(h,bf); }
