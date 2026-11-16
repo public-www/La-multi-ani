@@ -872,7 +872,7 @@ function makeNameDayWish(p,code,variant=0){
   const pick=(a,s)=>a[(hash(p.id+"|n|"+s)+Y+variant*3)%a.length];
   const open=pick([`La mulți ani de ziua numelui, ${N}!`,`${N}, azi e ziua ta onomastică. La mulți ani!`,`Cu ocazia zilei numelui, îți doresc din suflet La mulți ani, ${N}!`,`Un „La mulți ani!” cald ${f.de}, ${N}!`,`${N}, ${f.de} îți trimit cele mai frumoase gânduri. La mulți ani!`],"o");
   const withSf=f.sf?[`${f.sf} să te ocrotească și să-ți lumineze drumul.`,`Să ai parte de sănătate, liniște și bucurii, iar ${f.sf} să-ți fie mereu aproape.`,`Fie ca ${f.sf} să-ți vegheze casa și pașii.`]:[];
-  const gen=[`Să-ți poarte numele noroc și să te bucuri de oameni dragi alături.`,`Îți doresc să ai mereu inima plină de lumină și credință.`,`Să ai un an cu împliniri, pace în suflet și zâmbete la tot pasul.`,`Să ai un an plin de bucurii, iar tot ce începi să se împlinească.`];
+  const gen=[`Să-ți poarte numele binecuvântare și să te bucuri de oameni dragi alături.`,`Îți doresc să ai mereu inima plină de lumină și credință.`,`Să ai un an cu împliniri, pace în suflet și zâmbete la tot pasul.`,`Să ai un an plin de bucurii, iar tot ce începi să se împlinească.`];
   const l1=pick(withSf.length?withSf:gen,"a"), l2=pick(gen.filter(x=>x!==l1),"b");
   const close=pick([`Cu drag! 💐`,`Să ne trăiești! 🥂`,`Numai bine! ✨`,`Toate cele bune! 🌟`],"c");
   let t=`${open} ${l1} ${l2} ${close}`; t=t.charAt(0).toLocaleUpperCase("ro-RO")+t.slice(1);
@@ -979,7 +979,7 @@ function makeWish(p, variant=0){
     `Să te trezești în fiecare dimineață cu un motiv de bucurie.`,
     `Să ai putere pentru tot ce îți propui și răbdare pentru tot ce nu se poate grăbi.`,
     `Să-ți fie anul plin de momente frumoase, de liniște și de iubire.`,
-    `Fie ca norocul să-ți bată la ușă mai des decât te aștepți.`
+    `Fie ca binecuvântările lui Dumnezeu să-ți bată la ușă mai des decât te aștepți.`
   ];
   const body2=[
     `Fie ca toate planurile tale să prindă viață, iar munca să-ți fie răsplătită pe măsură.`,
@@ -1050,7 +1050,7 @@ function makeWish(p, variant=0){
     ],
     frati:[
       g(`Ești fratele pe care l-aș alege din nou, de fiecare dată.`,`Ești sora pe care aș alege-o din nou, de fiecare dată.`),
-      `De la joaca și certurile din copilărie la sfaturi și sprijin — ce noroc că te am!`,
+      `De la joaca și certurile din copilărie la sfaturi și sprijin — ce binecuvântare că te am!`,
       `Mulțumesc că ești mereu acolo, chiar și atunci când nu-ți cer.`,
       `Niciun drum nu e prea greu când știu că ești alături.`,
       `Să ne amintim mereu de copilăria noastră cu zâmbetul pe buze.`,
@@ -1083,7 +1083,7 @@ function makeWish(p, variant=0){
       `Mă bucur enorm că te am ${g("prieten","prietenă")}. Prietenia noastră e unul dintre cele mai frumoase daruri ale vieții.`,
       `Ești ${g("omul","persoana")} pe care pot conta oricând, zi sau noapte.`,
       `Îți mulțumesc pentru toate momentele frumoase, pentru râsete și pentru că ești mereu acolo când contează.`,
-      `Prietenii adevărați sunt rari, iar eu am norocul să te am pe tine.`,
+      `Prietenii adevărați sunt rari, iar tu ești pentru mine o adevărată binecuvântare.`,
       `Cu tine, și zilele grele devin mai ușoare. Mulțumesc că exiști!`,
       `Îți doresc să ai mereu alături oameni la fel de buni cum ești tu pentru mine.`,
       `Ești familia pe care mi-am ales-o.`
@@ -1148,8 +1148,8 @@ function makeWish(p, variant=0){
     partener:[`Te iubesc! ❤️`,`Cu toată iubirea mea! 💕`],
     copii:[`Te iubim nespus! ❤️`,`Cu toată dragostea noastră! 💐`],
     frati:[`Te îmbrățișez cu drag! 🤗`,`Te iubesc, ${g("frate","surioară")}! ❤️`],
-    prieten_bun:[`Hai să sărbătorim! 🥂`,`Te îmbrățișez cu drag! 🤗`,`Noroc și numai bine! 🍾`],
-    prieteni:[`Hai să sărbătorim! 🥂`,`Noroc și numai bine! 🍾`],
+    prieten_bun:[`Hai să sărbătorim! 🥂`,`Te îmbrățișez cu drag! 🤗`,`Multă sănătate și numai bine! 🙏`],
+    prieteni:[`Hai să sărbătorim! 🥂`,`Multă sănătate și numai bine! 🙏`],
     copilarie:[`Hai să sărbătorim! 🥂`,`Te îmbrățișez cu drag! 🤗`],
     colegi:[`Succes și numai bine! 🌟`,`Toate cele bune! ✨`],
     sef:[`Toate cele bune! ✨`,`Mult succes și numai bine! 🌟`]
