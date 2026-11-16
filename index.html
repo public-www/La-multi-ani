@@ -287,6 +287,28 @@ details.more{margin-top:14px}
 details.more summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--gold);padding:8px 2px}
 .songtoggle{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,207,92,.08);border:1px solid rgba(255,207,92,.28);font-size:13.5px;font-weight:700;color:#fff1cf;cursor:pointer}
 .songtoggle input{width:22px;height:22px;flex:none;accent-color:#ff5fa2}
+.implist{display:flex;flex-direction:column;gap:5px;max-height:46vh;overflow-y:auto;margin-bottom:6px}
+.improw{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.improw input{width:20px;height:20px;flex:none;accent-color:#ff5fa2}
+.improw .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.improw .d{flex:none;color:var(--muted);font-size:12.5px;font-weight:700;text-align:right}
+.improw em{font-style:normal;color:var(--gold);font-weight:700;margin-left:4px}
+.songbox2{margin-top:10px}
+.songbox2 .songtoggle{margin-top:0}
+.songpick{margin-top:8px}
+.songpick select,.songnew input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);padding:0 12px;font-size:15px;outline:none;-webkit-appearance:none;appearance:none}
+.songpick select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.songpick select option{background:#2b1150}
+.songnew{margin-top:8px;padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2)}
+.songnew input{margin-bottom:6px}
+.songnew-row{display:flex;gap:6px}
+.songnew-row input{flex:1}
+.songnew-row .btn{height:46px;flex:none}
+.songrow{display:grid;grid-template-columns:34px 1fr 40px;gap:6px;align-items:center;margin-bottom:6px}
+.songrow .star{height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:16px}
+.songrow .star.on{background:rgba(255,207,92,.2);border-color:rgba(255,207,92,.5)}
+.songrow .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.songrow .t a{font-size:11.5px;color:var(--muted);word-break:break-all}
 .ytlink{color:#ffcf5c;word-break:break-all;text-decoration:underline;text-underline-offset:3px}
 .linkrow{display:grid;grid-template-columns:1fr 1fr 40px;gap:6px;margin-bottom:6px}
 .linkrow select{height:46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);padding:0 10px;font-size:14px;-webkit-appearance:none;appearance:none}
@@ -485,10 +507,17 @@ let signature = ""; try{ signature = localStorage.getItem(KEY_SIG)||""; }catch(e
 const variants = {};
 /* melodia proprie de pe YouTube, atașată opțional la urări */
 const KEY_YT="lma_yt_v1";
-let yt={on:false,title:"La Mulți Ani din Inimă",url:"https://www.youtube.com/watch?v=99TGICDb5ac"};
-try{ const v=JSON.parse(localStorage.getItem(KEY_YT)||"null"); if(v) yt={...yt,...v}; }catch(e){}
+const MY_SONG={title:"La Mulți Ani din Inimă",url:"https://www.youtube.com/watch?v=99TGICDb5ac"};
+let yt={on:false,def:0,list:[MY_SONG]};
+try{ const v=JSON.parse(localStorage.getItem(KEY_YT)||"null");
+  if(v){ if(Array.isArray(v.list)&&v.list.length) yt={on:!!v.on,def:Math.min(v.def||0,v.list.length-1),list:v.list}; else yt.on=!!v.on; } }catch(e){}
 function saveYT(){ try{ localStorage.setItem(KEY_YT,JSON.stringify(yt)); }catch(e){} }
-function withSong(t){ return (yt.on && yt.url) ? `${t}\n\n🎵 O melodie pentru tine: „${yt.title||"La mulți ani"}”\n${yt.url}` : t; }
+const songChoice={}; // alegerea melodiei pentru fiecare mesaj în parte
+function songFor(key){ const i=songChoice[key]; return yt.list[(i!=null&&yt.list[i])?i:yt.def]||yt.list[0]; }
+function withSong(t,key){ const sg=songFor(key); return (yt.on && sg && sg.url) ? `${t}\n\n🎵 O melodie pentru tine: „${sg.title||"La mulți ani"}”\n${sg.url}` : t; }
+function ytId(u){ const m=String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m?m[1]:null; }
+function cleanYT(u){ u=String(u||"").trim(); const m=u.match(/https?:\/\/\S+/); if(m) u=m[0]; const id=ytId(u); return id?`https://www.youtube.com/watch?v=${id}`:null; }
+function addSong(url,title){ const u=cleanYT(url); if(!u) return -1; const ex=yt.list.findIndex(x=>ytId(x.url)===ytId(u)); if(ex>=0){ if(title&&title.trim()) yt.list[ex].title=title.trim(); saveYT(); return ex; } yt.list.push({title:(title||"").trim()||"Melodie de pe YouTube",url:u}); saveYT(); return yt.list.length-1; }
 let catFilter = "all";
 
 /* ================= CALCUL ZILE / VÂRSTĂ ================= */
@@ -507,7 +536,7 @@ function info(p){
   const turning=next.getFullYear()-y;
   const since=dayDiff(thisYear,TODAY); // >0 dacă a trecut anul acesta
   const birth=new Date(y,m-1,d);
-  return {y,m,d,next,days,ageNow,turning,isToday:days===0,since,birth};
+  return {y,m,d,next,days,ageNow,turning,isToday:days===0,since,birth,nyear:!!p.nyear};
 }
 function zodiac(m,d){
   const Z=[["Capricorn","♑",20],["Vărsător","♒",19],["Pești","♓",20],["Berbec","♈",20],["Taur","♉",20],["Gemeni","♊",21],["Rac","♋",22],["Leu","♌",22],["Fecioară","♍",22],["Balanță","♎",22],["Scorpion","♏",21],["Săgetător","♐",21]];
@@ -518,7 +547,8 @@ const fullName = p => `<b>${esc(tc(p.nume))}</b> ${esc(tc(p.prenume))}`;
 const plainName = p => `${tc(p.nume)} ${tc(p.prenume)}`;
 const callName = p => tc(p.prenume.trim().split(/\s+/)[0]);
 const fmtDate = dt => `${dt.getDate()} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`;
-const fmtNum = i => `${pad(i.d)}.${pad(i.m)}.${i.y}`;
+const fmtNum = i => i.nyear?`${pad(i.d)}.${pad(i.m)}`:`${pad(i.d)}.${pad(i.m)}.${i.y}`;
+const fmtDM = dt => `${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
 function whenLabel(days){ if(days===0) return "astăzi"; if(days===1) return "mâine"; if(days===2) return "poimâine"; return "peste "+zile(days); }
 
 /* ================= CALENDAR ORTODOX — SFINȚI PE ZILE FIXE =================
@@ -955,7 +985,12 @@ function makeWish(p, variant=0){
   ];
 
   /* ---------- vârsta ---------- */
-  const ageL = (i.turning%10===0) ? [
+  const ageL = i.nyear ? [
+      `Să ai un an nou de viață plin de lumină și bucurii.`,
+      `Fie ca noul an al vieții tale să fie cel mai frumos de până acum.`,
+      `Îți doresc ca fiecare zi a noului an să-ți aducă motive de zâmbet.`,
+      `Un an nou începe pentru tine, cu pagini albe pe care să scrii numai lucruri frumoase.`
+    ] : (i.turning%10===0) ? [
       `O aniversare rotundă: ${A}! Un prag frumos, care merită o sărbătoare pe măsură.`,
       `${A} — o cifră rotundă și un nou început. Să fie cel mai frumos deceniu de până acum!`,
       `Azi împlinești ${A}, o aniversare rotundă care deschide un deceniu nou, plin de lucruri bune.`
@@ -1212,12 +1247,12 @@ const ICON_WA=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10
 const TEXTGEN={};
 let tbSeq=0;
 function textBlock(key,gen,opts={}){
-  if(opts.song){ const g0=gen; gen=v=>withSong(g0(v)); }
+  if(opts.song){ const g0=gen; gen=v=>withSong(g0(v),key); }
   TEXTGEN[key]=gen;
   const v=variants[key]||0, t=gen(v), bid="tb"+(++tbSeq);
   const cls=opts.memorial?"wish memo":"wish";
   return `<div class="${cls}" id="${bid}" data-tkey="${key}">${linkify(t)}</div>
-  ${opts.song?`<label class="songtoggle"><input type="checkbox" class="yt-cb"${yt.on?" checked":""}><span>🎵 Trimite și melodia mea „${esc(yt.title||"La mulți ani")}”</span></label>`:""}
+  ${opts.song?songUI(key):""}
   <div class="actions">
     <button class="btn ${opts.memorial?"":"primary"}" data-act="tcopy" data-key="${key}">${ICON_COPY}Copiază</button>
     <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}" data-wakey="${key}">${ICON_WA}WhatsApp</a>
@@ -1227,13 +1262,53 @@ function textBlock(key,gen,opts={}){
 function wishBlock(p){ return textBlock("w|"+p.id, v=>makeWish(p,v),{song:true}); }
 function nameDayBlock(p,code){ return textBlock("n|"+p.id+"|"+code, v=>makeNameDayWish(p,code,v),{song:true}); }
 function linkify(t){ return esc(t).replace(/\n/g,"<br>").replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" class="ytlink">$1</a>'); }
+function songListHTML(){
+  return yt.list.map((x,i)=>`<div class="songrow"><button type="button" class="star${i===yt.def?" on":""}" data-i="${i}" aria-label="Implicită">${i===yt.def?"⭐":"☆"}</button>
+    <div class="t"><b>${esc(x.title)}</b><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div>
+    <button type="button" class="lk-x" data-i="${i}" aria-label="Șterge">✕</button></div>`).join("");
+}
+function songOptions(key){
+  const cur=songChoice[key]!=null?songChoice[key]:yt.def;
+  return yt.list.map((x,i)=>`<option value="${i}"${i===cur?" selected":""}>${esc(x.title)}${i===0&&x.url===MY_SONG.url?" (melodia mea)":""}</option>`).join("")+`<option value="new">➕ Altă melodie de pe YouTube…</option>`;
+}
+function songUI(key){
+  return `<div class="songbox2" data-songkey="${key}">
+    <label class="songtoggle"><input type="checkbox" class="yt-cb"${yt.on?" checked":""}><span>🎵 Trimite și o melodie</span></label>
+    <div class="songpick"${yt.on?"":" hidden"}><select class="yt-sel" data-key="${key}">${songOptions(key)}</select>
+      <div class="songnew" hidden>
+        <div class="songnew-row"><input class="yt-url" placeholder="Lipește aici linkul de pe YouTube" inputmode="url" autocomplete="off"><button type="button" class="btn yt-paste">📋 Lipește</button></div>
+        <input class="yt-title" placeholder="Titlul melodiei (opțional)" autocomplete="off">
+        <div class="actions" style="margin-top:6px"><button type="button" class="btn primary yt-add">Folosește melodia</button><button type="button" class="btn yt-cancel">Renunță</button></div>
+        <div class="sub" style="font-size:12px;margin:6px 2px 0">În YouTube apasă Distribuie → Copiază linkul, apoi revino aici și apasă „Lipește” (sau ține degetul în câmp și alege „Lipește”).</div>
+      </div></div></div>`;
+}
 function refreshTexts(){
   document.querySelectorAll("[data-tkey]").forEach(box=>{ const k=box.dataset.tkey, g=TEXTGEN[k]; if(!g) return; const w=g(variants[k]||0); box.innerHTML=linkify(w);
     document.querySelectorAll("[data-wakey]").forEach(a=>{ if(a.dataset.wakey===k) a.href="https://wa.me/?text="+encodeURIComponent(w); }); });
   document.querySelectorAll(".yt-cb").forEach(cb=>cb.checked=yt.on);
+  document.querySelectorAll(".songpick").forEach(x=>x.hidden=!yt.on);
+  document.querySelectorAll(".yt-sel").forEach(sel=>{ if(sel.closest(".songbox2").querySelector(".songnew").hidden) sel.innerHTML=songOptions(sel.dataset.key); });
 }
 document.addEventListener("change",e=>{
   if(e.target.matches(".yt-cb")){ yt.on=e.target.checked; saveYT(); refreshTexts(); toast(yt.on?"Melodia va fi trimisă împreună cu urarea 🎵":"Urarea se trimite fără melodie"); }
+  else if(e.target.matches(".yt-sel")){
+    const sel=e.target, box=sel.closest(".songbox2"), key=sel.dataset.key;
+    if(sel.value==="new"){ box.querySelector(".songnew").hidden=false; setTimeout(()=>box.querySelector(".yt-url").focus(),50); return; }
+    songChoice[key]=+sel.value; refreshTexts();
+  }
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest(".yt-paste,.yt-add,.yt-cancel"); if(!b) return;
+  const box=b.closest(".songbox2"), key=box.dataset.songkey, inp=box.querySelector(".yt-url");
+  if(b.matches(".yt-paste")){
+    try{ const t=await navigator.clipboard.readText(); if(t){ inp.value=t.trim(); toast(cleanYT(t)?"Link lipit ✔︎":"Textul copiat nu e un link de YouTube"); return; } }catch(_){}
+    inp.focus(); toast("Ține degetul în câmp și alege „Lipește”");
+  } else if(b.matches(".yt-add")){
+    const i=addSong(inp.value, box.querySelector(".yt-title").value);
+    if(i<0){ toast("Linkul nu pare să fie de pe YouTube"); inp.focus(); return; }
+    songChoice[key]=i; box.querySelector(".songnew").hidden=true; inp.value=""; box.querySelector(".yt-title").value="";
+    refreshTexts(); if($("#songList")) $("#songList").innerHTML=songListHTML(); if(key==="__settings") box.querySelector(".songnew").hidden=false; toast("Melodia a fost adăugată 🎵");
+  } else { box.querySelector(".songnew").hidden=true; box.querySelector(".yt-sel").innerHTML=songOptions(key); }
 });
 function memorialBlock(ev){ return textBlock("m|"+ev.p.id+"|"+ev.kind+"|"+ev.n, v=>makeMemorial(ev.p,ev,v),{memorial:true}); }
 function supportBlock(liv,dec,rel,ev){ return textBlock("s|"+liv.id+"|"+dec.id+"|"+ev.kind, v=>makeSupport(liv,dec,rel,ev,v),{label:"Alt mesaj"}); }
@@ -1298,8 +1373,8 @@ function render(){
     let k=0;
     todays.forEach(({p,i})=>{
       h+=`<div class="celebrant" style="margin-top:${k++?16:18}px">
-        <div class="cname">${esc(tc(p.prenume))} ${esc(tc(p.nume))}<small>${relLabel(p)?relPill(p)+"<br>":""}🎂 Zi de naștere · ${p.gen==="F"?"născută":"născut"} pe ${fmtDate(i.birth)}</small></div>
-        <div class="agebig"><b>${i.turning}</b><span>${i.turning===1?"an":(i.turning%100>=20||i.turning%100===0?"de ani":"ani")} împliniți azi</span></div>
+        <div class="cname">${esc(tc(p.prenume))} ${esc(tc(p.nume))}<small>${relLabel(p)?relPill(p)+"<br>":""}🎂 Zi de naștere · ${p.gen==="F"?"născută":"născut"} pe ${i.nyear?fmtDM(i.birth):fmtDate(i.birth)}</small></div>
+        ${i.nyear?"":`<div class="agebig"><b>${i.turning}</b><span>${i.turning===1?"an":(i.turning%100>=20||i.turning%100===0?"de ani":"ani")} împliniți azi</span></div>`}
         ${wishBlock(p)}
       </div>`;
     });
@@ -1315,7 +1390,7 @@ function render(){
     h=`<div class="hero calm"><div class="hero-in">${CAKE}<span class="hero-tag"><i></i>Următoarea aniversare</span>
       <div class="next-days">${i.days}<small>${i.days===1?"zi":(i.days%100>=20?"de zile":"zile")}</small></div>
       <div class="cname" style="font-size:25px;margin-top:6px">${esc(tc(p.prenume))} ${esc(tc(p.nume))}
-        <small>${relLabel(p)?relPill(p)+"<br>":""}${WDAYS[i.next.getDay()]}, ${i.next.getDate()} ${MONTHS[i.next.getMonth()]} · împlinește ${ani(i.turning)}</small></div>
+        <small>${relLabel(p)?relPill(p)+"<br>":""}${WDAYS[i.next.getDay()]}, ${i.next.getDate()} ${MONTHS[i.next.getMonth()]}${i.nyear?" · zi de naștere":" · împlinește "+ani(i.turning)}</small></div>
       <div class="actions" style="margin-top:14px"><button class="btn primary" data-act="open" data-id="${p.id}">Vezi urarea pregătită</button></div>`;
     const recent=all.filter(x=>x.i.since>0 && x.i.since<=7).sort((a,b)=>a.i.since-b.i.since);
     if(recent.length) h+=`<div class="recent">Zilele trecute: ${recent.map(({p,i})=>`<button data-act="open" data-id="${p.id}">${esc(callName(p))} ${esc(tc(p.nume))}</button> (${i.since===1?"ieri":"acum "+zile(i.since)})`).join(", ")}</div>`;
@@ -1366,7 +1441,7 @@ function itemHTML({p,i},k=0){
   if(isDec(p)) return decItemHTML(p,k);
   const cls=i.isToday?"badge now":(i.days<=7?"badge hot":"badge");
   const lbl=i.isToday?"AZI 🎉":(i.days===1?"mâine":"în "+zile(i.days));
-  const sub=i.isToday?`împlinește azi ${ani(i.turning)}`:`${ani(i.ageNow)} · împlinește ${i.turning}`;
+  const sub=i.nyear?(i.isToday?"zi de naștere azi":"anul nașterii necunoscut"):(i.isToday?`împlinește azi ${ani(i.turning)}`:`${ani(i.ageNow)} · împlinește ${i.turning}`);
   return `<button class="item${i.isToday?" today":""}" data-act="open" data-id="${p.id}" style="animation-delay:${Math.min(k,14)*25}ms">
     ${avatar(p)}
     <div class="meta"><div class="n">${fullName(p)}</div>${relLabel(p)?`<div style="margin-top:4px">${relPill(p)}</div>`:""}<div class="s">${sub}</div></div>
@@ -1481,10 +1556,10 @@ function openDetail(id){
   openSheet(`
     <div class="dhead">${avatar(p)}<div><div class="nm">${esc(tc(p.prenume))} ${esc(tc(p.nume))}</div><div class="zd">${relLabel(p)?relPill(p):`<button data-act="edit" data-id="${p.id}" style="color:var(--gold);font-weight:700;padding:0;font-size:13px">+ Adaugă relația</button> · `}${zodiac(i.m,i.d)}</div></div></div>
     <div class="facts">
-      <div class="fact"><span>Data nașterii</span><b>${fmtNum(i)}</b></div>
-      <div class="fact"><span>Vârsta</span><b>${ani(i.ageNow)}</b></div>
+      <div class="fact"><span>Data nașterii</span><b>${i.nyear?fmtDM(i.birth):fmtNum(i)}</b></div>
+      <div class="fact"><span>Vârsta</span><b>${i.nyear?`<button data-act="edit" data-id="${p.id}" style="color:var(--gold);font-weight:800;padding:0">+ adaugă anul</button>`:ani(i.ageNow)}</b></div>
       <div class="fact"><span>Aniversarea</span><b>${i.isToday?"astăzi 🎉":`${WDAYS[i.next.getDay()]}, ${i.next.getDate()} ${MON3[i.next.getMonth()]}`}</b></div>
-      <div class="fact"><span>${i.isToday?"Împlinește azi":"Va împlini"}</span><b>${ani(i.turning)}${i.isToday?"":" · "+whenLabel(i.days)}</b></div>
+      <div class="fact"><span>${i.nyear?"Peste":(i.isToday?"Împlinește azi":"Va împlini")}</span><b>${i.nyear?whenLabel(i.days):ani(i.turning)+(i.isToday?"":" · "+whenLabel(i.days))}</b></div>
       ${nds.length?`<div class="fact wide"><span>📛 Ziua numelui</span><b>${nds.map(x=>`${x.date.getDate()} ${MON3[x.date.getMonth()]} – ${esc(x.feast.de.replace(/^de /,""))} <em>(${whenLabel(x.days)})</em>`).join("<br>")}</b></div>`:""}
     </div>
     ${links.length?`<div class="linkbox">🕯️ Pomenim împreună: ${links.map(l=>`<button data-act="open" data-id="${l.dec.id}">${esc(tc(l.dec.prenume))} ${esc(tc(l.dec.nume))}</button> <span>(${esc(linkRelLabel(l.rel,l.dec).toLocaleLowerCase("ro-RO"))})</span>`).join(", ")}</div>`:""}
@@ -1548,7 +1623,8 @@ function openEdit(id,preset){
     <form id="f" autocomplete="off">
       <div class="field"><label>Nume</label><input name="nume" value="${esc(p.nume)}" placeholder="ex. POPESCU" required></div>
       <div class="field"><label>Prenume</label><input name="prenume" value="${esc(p.prenume)}" placeholder="ex. Ana Maria" required></div>
-      <div class="field"><label>Data nașterii</label><input name="data" type="date" value="${esc(p.data)}" max="${maxD}" required></div>
+      <div class="field"><label>Data nașterii</label><input name="data" type="date" value="${esc(p.data)}" max="${maxD}" required>
+        <label class="songtoggle" style="margin-top:8px;background:var(--card);border-color:var(--line);color:var(--muted)"><input type="checkbox" name="nyear"${p.nyear?" checked":""}><span>Nu știu anul nașterii (alege orice an, contează doar ziua și luna)</span></label></div>
       <div class="field"><label>Grad de rudenie / prietenie (față de tine)</label><select name="rel">${relOptions(p.rel||"")}</select></div>
       <div class="field" id="relTextWrap" style="display:${p.rel==="altul"?"block":"none"}"><label>Descrie relația</label><input name="relText" value="${esc(p.relText||"")}" placeholder="ex. Antrenor, Fostă dirigintă…"></div>
       <div class="field"><label>Gen (pentru acordul textelor)</label>
@@ -1586,12 +1662,14 @@ function openEdit(id,preset){
     const nume=f.nume.value.trim().toLocaleUpperCase("ro-RO"), prenume=f.prenume.value.trim().toLocaleUpperCase("ro-RO"), data=f.data.value;
     const rel=f.rel.value, relText=rel==="altul"?f.relText.value.trim():"";
     const deces=isD?f.deces.value:"";
+    const nyear=f.nyear.checked && !isD;
+    if(f.nyear.checked && isD){ $("#ferr").textContent="Pentru cei adormiți e nevoie și de anul nașterii."; return; }
     const links=isD?[...document.querySelectorAll("#links .linkrow")].map(r=>({id:r.querySelector(".lk-p").value,rel:r.querySelector(".lk-r").value})).filter(l=>l.id):[];
     if(!nume||!prenume||!/^\d{4}-\d{2}-\d{2}$/.test(data)){ $("#ferr").textContent="Completează numele, prenumele și data nașterii."; return; }
     if(rel==="altul" && !relText){ $("#ferr").textContent="Scrie pe scurt care este relația."; return; }
     if(isD && !/^\d{4}-\d{2}-\d{2}$/.test(deces)){ $("#ferr").textContent="Completează data decesului."; return; }
     if(isD && deces<data){ $("#ferr").textContent="Data decesului nu poate fi înaintea datei nașterii."; return; }
-    const rec={nume,prenume,data,gen,rel,relText,deces,links};
+    const rec={nume,prenume,data:nyear?"2000"+data.slice(4):data,gen,rel,relText,deces,links,nyear};
     let pid=id;
     if(id){ Object.assign(p,rec); }
     else { pid="u"+Date.now().toString(36); people.push({id:pid,...rec}); }
@@ -1605,7 +1683,7 @@ const ddmmyyyy=iso=>{ const {y,m,d}=parse(iso); return `${pad(d)}.${pad(m)}.${y}
 function exportData(){
   const idx=Object.fromEntries(people.map(p=>[p.id,p]));
   return { aplicatie:"La mulți ani!", versiune:2, exportat:new Date().toISOString(), numar_persoane:people.length,
-    persoane: people.map(p=>({ id:p.id, nume:p.nume, prenume:p.prenume, data_nasterii:ddmmyyyy(p.data), gen:p.gen, relatie:p.rel||"", relatie_text:p.relText||"",
+    persoane: people.map(p=>({ id:p.id, nume:p.nume, prenume:p.prenume, data_nasterii:p.nyear?ddmmyyyy(p.data).slice(0,5):ddmmyyyy(p.data), gen:p.gen, relatie:p.rel||"", relatie_text:p.relText||"",
       data_decesului:p.deces?ddmmyyyy(p.deces):"", legaturi:(p.links||[]).filter(l=>idx[l.id]).map(l=>({id:l.id, persoana:`${idx[l.id].nume} ${idx[l.id].prenume}`, relatie:l.rel||""})) })) };
 }
 const personKey = x => norm(x.nume+"|"+x.prenume+"|"+x.data);
@@ -1615,7 +1693,9 @@ function parseImport(text){
   const arr=Array.isArray(j)?j:(j&&Array.isArray(j.persoane)?j.persoane:null);
   if(!arr||!arr.length) throw new Error("gol");
   const out=arr.map((x,k)=>{
-    const data=toISO(x.data||x.data_nasterii);
+    let data=toISO(x.data||x.data_nasterii), nyear=!!x.nyear;
+    const dm=String(x.data||x.data_nasterii||"").trim().match(/^(\d{1,2})[.\/-](\d{1,2})\.?$/);
+    if(!data && dm){ data=`2000-${pad(+dm[2])}-${pad(+dm[1])}`; nyear=true; }
     const nume=String(x.nume||"").trim().toLocaleUpperCase("ro-RO"), prenume=String(x.prenume||"").trim().toLocaleUpperCase("ro-RO");
     if(!nume||!prenume||!data) throw new Error("invalid");
     let rel=x.rel??x.relatie??"", relText=x.relText??x.relatie_text??"";
@@ -1623,7 +1703,7 @@ function parseImport(text){
     const gen=(x.gen==="F"||x.gen==="M")?x.gen:((REL[rel]&&REL[rel].gen)||guessGender(prenume));
     const deces=toISO(x.deces||x.data_decesului);
     const links=(x.links||x.legaturi||[]).map(l=>({id:l.id,rel:l.rel??l.relatie??""})).filter(l=>l.id);
-    return { id:x.id||("i"+k+"_"+hash(nume+prenume+data).toString(36)), nume, prenume, data, gen, rel:rel||"", relText:rel==="altul"?String(relText):"", deces, links };
+    return { id:x.id||("i"+k+"_"+hash(nume+prenume+data).toString(36)), nume, prenume, data, gen, rel:rel||"", relText:rel==="altul"?String(relText):"", deces, links, nyear };
   });
   return out;
 }
@@ -1662,9 +1742,133 @@ async function saveICS(hour,before){
   if(STANDALONE){ try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"text/calendar"})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500); toast("Calendarul a fost generat 📅"); return; }catch(e){} }
   toast("Disponibil în versiunea de pe GitHub sau pe calculator");
 }
+/* ================= IMPORT DIN FACEBOOK / CONTACTE / CALENDAR ================= */
+const MON_NAMES={ian:1,ianuarie:1,jan:1,january:1,feb:2,februarie:2,february:2,mar:3,martie:3,march:3,apr:4,aprilie:4,april:4,mai:5,may:5,iun:6,iunie:6,jun:6,june:6,iul:7,iulie:7,jul:7,july:7,aug:8,august:8,sep:9,sept:9,septembrie:9,september:9,oct:10,octombrie:10,october:10,noi:11,nov:11,noiembrie:11,november:11,dec:12,decembrie:12,december:12};
+function validDM(d,m){ return m>=1&&m<=12&&d>=1&&d<=new Date(2000,m,0).getDate(); }
+function mkDate(y,m,d){ if(!validDM(d,m)) return null; const nyear=!y||y<1900||y>TODAY.getFullYear(); return {iso:`${nyear?2000:y}-${pad(m)}-${pad(d)}`,nyear}; }
+// găsește o dată într-un text; order = "DMY" sau "MDY" pentru formatele cu „/”
+function findDate(str,order="MDY"){
+  let s=" "+norm(String(str))+" ", m;
+  if((m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) return {...mkDate(+m[1],+m[2],+m[3]),raw:m[0]};
+  if((m=s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/))) return {...mkDate(+m[3],+m[2],+m[1]),raw:m[0]};
+  if((m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/))){ const a=+m[1],b=+m[2]; const o=a>12?"DMY":b>12?"MDY":order; return {...mkDate(+m[3],o==="DMY"?b:a,o==="DMY"?a:b),raw:m[0],amb:a<=12&&b<=12}; }
+  if((m=s.match(/(\d{1,2})\s+([a-z]{3,10})\.?(?:\s+(\d{4}))?/))&&MON_NAMES[m[2]]) return {...mkDate(m[3]?+m[3]:0,MON_NAMES[m[2]],+m[1]),raw:m[0]};
+  if((m=s.match(/([a-z]{3,10})\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?/))&&MON_NAMES[m[1]]) return {...mkDate(m[3]?+m[3]:0,MON_NAMES[m[1]],+m[2]),raw:m[0]};
+  if((m=s.match(/(\d{1,2})\/(\d{1,2})(?!\/|\d)/))){ const a=+m[1],b=+m[2]; const o=a>12?"DMY":b>12?"MDY":order; return {...mkDate(0,o==="DMY"?b:a,o==="DMY"?a:b),raw:m[0],amb:a<=12&&b<=12}; }
+  if((m=s.match(/(\d{1,2})\.(\d{1,2})(?!\.\d|\d)/))) return {...mkDate(0,+m[2],+m[1]),raw:m[0]};
+  return null;
+}
+function cleanName(t){
+  return String(t).replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,"")
+    .replace(/['’]s birthday/ig,"").replace(/\bbirthday( of)?\b/ig,"").replace(/ziua de na[șsş]tere( a)?( lui)?/ig,"")
+    .replace(/la mul[țţt]i ani,?/ig,"").replace(/\(.*?\)/g,"").replace(/[!:|]+/g," ").replace(/\s+/g," ").trim();
+}
+const GIVEN_EXTRA="radu alin sorin bogdan dragos cezar vlad ovidiu ionut razvan catalin claudiu cristi florin marius adi aurel aurelia bianca carmen claudia corina diana doina emil emilia geanina ilinca ionela iulia laura larisa lavinia lorena luminita madalina mirela monica nicoleta oana otilia petronela raluca ramona roxana sabina silvia simona sorina stefania teodora valentina valentin victor victoria viorel virgil zoe lucian liviu mihnea horia octavian remus robert rares serban tiberiu traian vasilica gelu costel nelu gigel dorin dorina dan anca ani".split(" ");
+const GIVEN=new Set([...Object.keys(NAMEDAYS),...GIVEN_EXTRA]);
+const isGiven=t=>GIVEN.has(norm(t).replace(/-.*/,""));
+// order: "PN" = Prenume Nume (Facebook, contacte), "NP" = Nume Prenume (liste românești)
+function splitName(full,order="PN"){
+  const parts=cleanName(full).split(" ").filter(Boolean);
+  if(!parts.length) return null;
+  if(parts.length===1) return {prenume:parts[0],nume:"—"};
+  const f=isGiven(parts[0]), l=isGiven(parts[parts.length-1]);
+  let o=order; if(f&&!l) o="PN"; else if(l&&!f) o="NP";
+  if(o==="NP") return {nume:parts[0],prenume:parts.slice(1).join(" ")};
+  const nume=parts.pop(); return {prenume:parts.join(" "),nume};
+}
+function rowsFromICS(text){
+  const t=text.replace(/\r?\n[ \t]/g,""), out=[];
+  for(const ev of t.split("BEGIN:VEVENT").slice(1)){
+    const sum=(ev.match(/\nSUMMARY[^:]*:(.*)/)||[])[1]||"", ds=(ev.match(/\nDTSTART[^:]*:(\d{8})/)||[])[1];
+    if(!sum||!ds) continue;
+    let y=+ds.slice(0,4); const m=+ds.slice(4,6), d=+ds.slice(6,8);
+    const yb=(sum.match(/\((19\d\d|20\d\d)\)/)||[])[1]||((ev.match(/\nDESCRIPTION[^:]*:.*?\b(19\d\d|20\d\d)\b/)||[])[1]);
+    if(yb) y=+yb; else if(y>=TODAY.getFullYear()-1||/RRULE/.test(ev)&&y>=TODAY.getFullYear()-2) y=0;
+    const n=splitName(sum.replace(/\\,/g,",")), dt=mkDate(y,m,d); if(n&&dt) out.push({...n,...dt});
+  }
+  return out;
+}
+function rowsFromVCF(text){
+  const t=text.replace(/\r?\n[ \t]/g,""), out=[];
+  for(const card of t.split(/BEGIN:VCARD/i).slice(1)){
+    const fn=(card.match(/\nFN[^:]*:(.*)/i)||[])[1], N=(card.match(/\nN[;:][^\n]*?:?([^\n]*)/i)||[]);
+    const nline=(card.match(/\nN(?:;[^:]*)?:(.*)/i)||[])[1];
+    const bd=(card.match(/\nBDAY[^:]*:([^\r\n]*)/i)||[])[1]; if(!bd) continue;
+    let y=0,m,d,mm;
+    if((mm=bd.match(/^(\d{4})-?(\d{2})-?(\d{2})/))){ y=+mm[1]; m=+mm[2]; d=+mm[3]; if(/X-APPLE-OMIT-YEAR/i.test(card)||y<=1604) y=0; }
+    else if((mm=bd.match(/^--(\d{2})-?(\d{2})/))){ m=+mm[1]; d=+mm[2]; }
+    else continue;
+    let n=null;
+    if(nline){ const [fam,giv]=nline.split(";"); if(fam||giv) n={nume:(fam||"—").trim()||"—",prenume:(giv||fam||"").trim()}; }
+    if(!n||!n.prenume) n=splitName(fn||"");
+    const dt=mkDate(y,m,d); if(n&&dt) out.push({...n,...dt});
+  }
+  return out;
+}
+function splitCSV(line,delim){ const out=[]; let cur="",q=false; for(let i=0;i<line.length;i++){ const c=line[i]; if(q){ if(c==='"'){ if(line[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; } else if(c==='"') q=true; else if(c===delim){ out.push(cur); cur=""; } else cur+=c; } out.push(cur); return out.map(x=>x.trim()); }
+function rowsFromCSV(text,order){
+  const lines=text.split(/\r?\n/).filter(l=>l.trim()); if(lines.length<2) return [];
+  const delim=[",",";","\t"].sort((a,b)=>lines[0].split(b).length-lines[0].split(a).length)[0];
+  const head=splitCSV(lines[0],delim).map(h=>norm(h));
+  const fi=h=>head.findIndex(x=>h.some(k=>x.includes(k)));
+  const iFirst=fi(["first","prenume","given"]), iLast=fi(["last","family","surname"]), iNume=head.findIndex(x=>x==="nume");
+  const iName=fi(["name","nume complet","full","persoana","contact"]);
+  const iDate=fi(["birth","naster","zi de","date","data","bday"]);
+  const out=[];
+  for(const l of lines.slice(1)){
+    const c=splitCSV(l,delim);
+    let n=null;
+    if(iFirst>=0&&(iLast>=0||iNume>=0)) n={prenume:c[iFirst]||"",nume:c[iLast>=0?iLast:iNume]||"—"};
+    else if(iName>=0) n=splitName(c[iName]||"");
+    else n=splitName(c[0]||"");
+    const ds=iDate>=0?c[iDate]:c.slice(1).join(" ");
+    const dt=findDate(ds,order);
+    if(n&&n.prenume&&dt&&dt.iso) out.push({...n,iso:dt.iso,nyear:dt.nyear,amb:dt.amb});
+  }
+  return out;
+}
+function rowsFromText(text,order){
+  const out=[];
+  for(const l of text.split(/\r?\n/)){
+    if(!l.trim()) continue;
+    const dt=findDate(l,order); if(!dt||!dt.iso) continue;
+    const namePart=norm(l).includes(dt.raw.trim())?l.slice(0,Math.max(0,norm(l).indexOf(dt.raw.trim())))+" "+l.slice(norm(l).indexOf(dt.raw.trim())+dt.raw.trim().length):l;
+    const n=splitName(namePart.replace(/[-–—,;:\t]+/g," "),"NP"); if(n) out.push({...n,iso:dt.iso,nyear:dt.nyear,amb:dt.amb});
+  }
+  return out;
+}
+let impRaw=null, impOrder="MDY", impRows=[];
+function analyzeImport(text,name=""){
+  text=String(text).replace(/^﻿/,"");
+  impRaw={text,name};
+  const t=text.trim();
+  if(/^[\[{]/.test(t)){ try{ askImport(parseImport(t)); return; }catch(e){} }
+  let rows, kind;
+  if(/BEGIN:VCALENDAR/i.test(t)){ rows=rowsFromICS(t); kind="calendar (.ics)"; }
+  else if(/BEGIN:VCARD/i.test(t)){ rows=rowsFromVCF(t); kind="contacte (vCard)"; }
+  else if(/\.csv$/i.test(name)||/^[^\n]*(name|nume|birth|naster)[^\n]*[,;\t]/i.test(t)){ rows=rowsFromCSV(t,impOrder); kind="tabel (CSV)"; }
+  else { rows=rowsFromText(t,impOrder); kind="text"; }
+  if(!rows.length){ toast("N-am găsit nume cu date de naștere în ce ai încărcat"); return; }
+  const keys=new Set(people.map(p=>norm(p.nume+"|"+p.prenume+"|"+p.data.slice(5))));
+  impRows=rows.map((r,i)=>({...r,nume:r.nume.toLocaleUpperCase("ro-RO"),prenume:r.prenume.toLocaleUpperCase("ro-RO"),dup:keys.has(norm(r.nume.toLocaleUpperCase("ro-RO")+"|"+r.prenume.toLocaleUpperCase("ro-RO")+"|"+r.iso.slice(5))),i}));
+  const amb=impRows.some(r=>r.amb), ny=impRows.filter(r=>r.nyear).length, dup=impRows.filter(r=>r.dup).length;
+  openSheet(`<h3>Import ${esc(kind)}</h3>
+    <div class="sub">Am găsit <b style="color:#fff">${impRows.length}</b> persoane${ny?`, dintre care ${ny} fără anul nașterii`:""}${dup?` și ${dup} deja în listă (nebifate)`:""}. Debifează ce nu vrei să adaugi.</div>
+    ${amb?`<div class="note" style="margin-bottom:10px">Unele date pot fi citite în două feluri (de ex. 03/04). Acum le citesc ca <b>${impOrder==="MDY"?"lună/zi (stil Facebook)":"zi/lună"}</b>. <button class="btn" data-act="impswap" style="height:34px;margin-top:8px">Schimbă în ${impOrder==="MDY"?"zi/lună":"lună/zi"}</button></div>`:""}
+    <div class="actions" style="margin:0 0 8px"><button class="btn" data-act="impall">Bifează tot</button><button class="btn" data-act="impnone">Debifează tot</button></div>
+    <div class="implist">${impRows.map(r=>{ const [y,m,d]=r.iso.split("-"); return `<label class="improw"><input type="checkbox" data-i="${r.i}"${r.dup?"":" checked"}><span class="n"><b>${esc(tc(r.nume))}</b> ${esc(tc(r.prenume))}</span><span class="d">${+d} ${MON3[+m-1]}${r.nyear?"":" "+y}${r.nyear?` <em>an necunoscut</em>`:""}${r.dup?` <em>există</em>`:""}</span></label>`; }).join("")}</div>
+    <div class="row"><button class="btn" data-act="close">Renunță</button><button class="btn primary" data-act="impgo">Adaugă persoanele bifate</button></div>`);
+}
+function finishImport(){
+  const sel=new Set([...document.querySelectorAll(".improw input:checked")].map(x=>+x.dataset.i));
+  let n=0;
+  impRows.filter(r=>sel.has(r.i)).forEach((r,k)=>{ people.push({id:"f"+Date.now().toString(36)+k,nume:r.nume,prenume:r.prenume,data:r.iso,gen:guessGender(r.prenume),rel:"",relText:"",deces:"",links:[],nyear:!!r.nyear}); n++; });
+  save(); render(); closeSheet(); toast(n?`Am adăugat ${n} persoane 🎈`:"Nu ai bifat nicio persoană");
+}
+
 /* ================= SHEET ================= */
 function openSheet(html){ $("#sheetBody").innerHTML=html; $("#backdrop").classList.add("on"); $("#sheet").classList.add("on"); $("#sheet").scrollTop=0; }
-function closeSheet(){ if($("#ytTitle")) setTimeout(render,0); $("#backdrop").classList.remove("on"); $("#sheet").classList.remove("on"); }
+function closeSheet(){ if($("#songList")) setTimeout(render,0); $("#backdrop").classList.remove("on"); $("#sheet").classList.remove("on"); }
 $("#backdrop").addEventListener("click",closeSheet);
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
 // glisare în jos pentru închidere
@@ -1696,11 +1900,25 @@ function openSettings(){
     <div class="hr"></div>
     <div class="field"><label>Semnătură la finalul urării (opțional)</label><input id="sig" value="${esc(signature)}" placeholder="ex. Mihăiță"></div>
     <div class="hr"></div>
-    <div class="field"><label>🎵 Melodia mea de La mulți ani (YouTube)</label>
-      <label class="songtoggle" style="margin:0 0 10px"><input type="checkbox" class="yt-cb"${yt.on?" checked":""}><span>Trimite melodia împreună cu urările de zi de naștere și de ziua numelui</span></label>
-      <input id="ytTitle" value="${esc(yt.title)}" placeholder="Titlul melodiei" style="margin-bottom:8px">
-      <input id="ytUrl" value="${esc(yt.url)}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url">
-      <div class="actions"><a class="btn" target="_blank" rel="noopener" href="${esc(yt.url)}" id="ytOpen">▶︎ Ascultă pe YouTube</a></div>
+    <div class="field"><label>🎵 Melodii de trimis cu urările (YouTube)</label>
+      <label class="songtoggle" style="margin:0 0 10px"><input type="checkbox" class="yt-cb"${yt.on?" checked":""}><span>Trimite o melodie împreună cu urările de zi de naștere și de ziua numelui</span></label>
+      <div id="songList">${songListHTML()}</div>
+      <div class="sub" style="font-size:12px;margin:4px 2px 8px">⭐ = melodia aleasă implicit. La fiecare mesaj o poți schimba din lista de sub urare.</div>
+      <div class="songbox2" data-songkey="__settings"><div class="songnew">
+        <div class="songnew-row"><input class="yt-url" placeholder="Lipește linkul unei melodii de pe YouTube" inputmode="url" autocomplete="off"><button type="button" class="btn yt-paste">📋 Lipește</button></div>
+        <input class="yt-title" placeholder="Titlul melodiei (opțional)" autocomplete="off">
+        <div class="actions" style="margin-top:6px"><button type="button" class="btn primary yt-add">➕ Adaugă în listă</button></div>
+      </div><select class="yt-sel" data-key="__settings" hidden></select></div>
+    </div>
+    <div class="hr"></div>
+    <div class="field"><label>👥 Adaugă persoane din Facebook, Contacte sau Calendar</label>
+      <div class="sub" style="margin:0 4px 10px;font-size:13px;line-height:1.5">Încarcă un fișier cu zile de naștere: <b>.ics</b> sau <b>.csv</b> (exportate de pe Facebook cu o extensie de Chrome, de ex. „Birthday Calendar Exporter for Facebook”), <b>.vcf</b> (contacte din iPhone) sau lipește o listă de forma „Nume Prenume – 12.03.1985”.</div>
+      <div class="actions" style="margin-top:0">
+        <label class="btn primary" for="impFile">⬆︎ Încarcă fișier</label>
+        <input type="file" id="impFile" class="vh" accept=".ics,.csv,.vcf,.txt,.json,text/calendar,text/csv,text/vcard,text/plain">
+      </div>
+      <textarea id="impText" style="margin-top:10px;width:100%;height:90px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:12px 14px;font-size:14px;color:var(--txt);outline:none" placeholder="sau lipește aici lista (câte o persoană pe rând)"></textarea>
+      <div class="actions"><button class="btn" data-act="impparse">Analizează textul</button></div>
     </div>
     <div class="hr"></div>
     <div class="field"><label>Transfer pe alt telefon sau calculator</label>
@@ -1717,6 +1935,7 @@ function openSettings(){
     </div>
     <div class="actions"><button class="btn danger" data-act="reset">${SEED.length?"Restaurează lista inițială":"Șterge toată lista"}</button></div>
     <div class="row"><button class="btn primary" data-act="close">Gata</button></div>`);
+  $("#impFile").addEventListener("change",async e=>{ const file=e.target.files&&e.target.files[0]; if(!file) return; try{ impOrder="MDY"; analyzeImport(await file.text(),file.name); }catch(err){ toast("Nu am putut citi fișierul"); } });
   $("#jsonFile").addEventListener("change",async e=>{
     const file=e.target.files&&e.target.files[0]; if(!file) return;
     try{ askImport(parseImport(await file.text())); }catch(err){ toast("Fișierul nu conține o listă validă"); }
@@ -1734,8 +1953,13 @@ function openSettings(){
       await IDB.set("song",rec); setSong(rec); stopSong(); openSettings(); render(); toast("Melodia a fost salvată 🎶");
     }catch(err){ toast("Nu am putut salva melodia"); }
   });
-  $("#ytTitle").addEventListener("input",e=>{ yt.title=e.target.value.trim(); saveYT(); });
-  $("#ytUrl").addEventListener("change",e=>{ const v=e.target.value.trim(); if(v && !/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(v)){ toast("Pune un link de YouTube (https://…)"); return; } yt.url=v; saveYT(); $("#ytOpen").href=v||"#"; toast("Linkul melodiei a fost salvat"); });
+  $("#songList").addEventListener("click",e=>{
+    const st=e.target.closest(".star"), dl=e.target.closest(".lk-x"); if(!st&&!dl) return;
+    const i=+(st||dl).dataset.i;
+    if(st){ yt.def=i; }
+    if(dl){ if(yt.list.length<=1){ toast("Păstrează cel puțin o melodie"); return; } yt.list.splice(i,1); if(yt.def>=yt.list.length||yt.def===i) yt.def=0; else if(yt.def>i) yt.def--; Object.keys(songChoice).forEach(k=>delete songChoice[k]); }
+    saveYT(); $("#songList").innerHTML=songListHTML();
+  });
   $("#sig").addEventListener("input",e=>{ signature=e.target.value; try{localStorage.setItem(KEY_SIG,signature);}catch(_){} render(); });
 }
 
@@ -1750,6 +1974,10 @@ document.addEventListener("click",async e=>{
   const act=el.dataset.act, id=el.dataset.id, p=id&&people.find(x=>x.id===id);
   if(act==="open") openDetail(id);
   else if(act==="add") openEdit(null);
+  else if(act==="impparse"){ const t=($("#impText")||{}).value||""; if(!t.trim()){ toast("Lipește mai întâi lista"); return; } impOrder="DMY"; analyzeImport(t,"text.txt"); }
+  else if(act==="impswap"){ impOrder=impOrder==="MDY"?"DMY":"MDY"; if(impRaw) analyzeImport(impRaw.text,impRaw.name); }
+  else if(act==="impall"||act==="impnone"){ document.querySelectorAll(".improw input").forEach(x=>x.checked=act==="impall"); }
+  else if(act==="impgo") finishImport();
   else if(act==="todec") openEdit(id,"dec");
   else if(act==="day") openDay(el.dataset.date);
   else if(act==="calprev"){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1); renderCalendar(); }
