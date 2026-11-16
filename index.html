@@ -102,6 +102,7 @@ h1 .em{display:inline-block;font-size:34px;animation:wiggle 2.4s ease-in-out inf
   background:var(--card2);border:1px solid var(--line);text-decoration:none;color:var(--txt);transition:transform .12s,background .2s}
 .btn:active{transform:scale(.95)}
 .btn.primary{background:linear-gradient(135deg,var(--pink),#ff7b6b);border-color:transparent;color:#fff;box-shadow:0 8px 22px -8px rgba(255,95,162,.7)}
+.btn.ms{background:linear-gradient(135deg,#00b2ff,#a334fa 60%,#ff5c87);border-color:transparent;color:#fff}
 .btn.wa{background:#1faa59;border-color:transparent;color:#fff}
 .btn.gold{background:linear-gradient(135deg,var(--gold),#ffa94d);color:#3a1600;border-color:transparent}
 .btn.danger{color:#ff8fa8}
@@ -1244,12 +1245,16 @@ const CAKE=`<svg class="cake" viewBox="0 0 100 100" aria-hidden="true">
 
 const ICON_COPY=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
 const ICON_DICE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>`;
+const ICON_MS=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.15.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.87.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm6 7.46-2.93 4.66a1.5 1.5 0 0 1-2.17.4l-2.33-1.75a.6.6 0 0 0-.72 0l-3.15 2.4c-.42.32-.97-.18-.69-.63l2.93-4.66a1.5 1.5 0 0 1 2.17-.4l2.33 1.75a.6.6 0 0 0 .72 0l3.15-2.4c.42-.32.97.18.69.63z"/></svg>`;
+const ICON_SHARE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`;
 const ICON_WA=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.7.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>`;
 
 /* ================= BLOCURI DE TEXT (urări, pomeniri, mesaje) ================= */
 const TEXTGEN={};
 let tbSeq=0;
+const TEXTTO={};
 function textBlock(key,gen,opts={}){
+  TEXTTO[key]=opts.to||null;
   if(opts.song){ const g0=gen; gen=v=>withSong(g0(v),key); }
   TEXTGEN[key]=gen;
   const v=variants[key]||0, t=gen(v), bid="tb"+(++tbSeq);
@@ -1259,11 +1264,25 @@ function textBlock(key,gen,opts={}){
   <div class="actions">
     <button class="btn ${opts.memorial?"":"primary"}" data-act="tcopy" data-key="${key}">${ICON_COPY}Copiază</button>
     <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}" data-wakey="${key}">${ICON_WA}WhatsApp</a>
+    <a class="btn ms" target="_blank" rel="noopener" href="${msURL(opts.to)}" data-act="mscopy" data-key="${key}">${ICON_MS}Messenger${opts.to&&fbHandle(opts.to.fb)?"":""}</a>
+    ${CAN_SHARE?`<button class="btn" data-act="share" data-key="${key}">${ICON_SHARE}Trimite…</button>`:""}
     <button class="btn" data-act="treroll" data-key="${key}" data-target="${bid}">${ICON_DICE}${opts.label||(opts.memorial?"Alt text":"Altă urare")}</button>
   </div>`;
 }
-function wishBlock(p){ return textBlock("w|"+p.id, v=>makeWish(p,v),{song:true}); }
-function nameDayBlock(p,code){ return textBlock("n|"+p.id+"|"+code, v=>makeNameDayWish(p,code,v),{song:true}); }
+/* ---- Messenger / partajare ---- */
+function fbHandle(v){
+  v=String(v||"").trim(); if(!v) return "";
+  let m=v.match(/profile\.php\?id=(\d+)/i); if(m) return m[1];
+  m=v.match(/(?:facebook\.com|fb\.com|m\.me|messenger\.com\/t)\/([A-Za-z0-9.\-_]+)/i); if(m && !/^(profile\.php|people|pages|groups|share)$/i.test(m[1])) return m[1];
+  m=v.match(/^@?([A-Za-z0-9.\-_]{3,})$/); return m?m[1]:"";
+}
+const fbURL = v => { const m=String(v||"").match(/https?:\/\/(?:www\.|m\.|web\.)?(?:facebook|fb)\.com\/\S+/i); return m?m[0]:""; };
+const msURL = p => { const h=p&&fbHandle(p.fb); if(h) return `https://m.me/${encodeURIComponent(h)}`; const u=p&&fbURL(p.fb); return u||"https://www.messenger.com/"; };
+const hasFB = p => !!(p && (fbHandle(p.fb)||fbURL(p.fb)));
+const CAN_SHARE = (()=>{ try{ return STANDALONE_EARLY() && typeof navigator.share==="function"; }catch(e){ return false; } })();
+function STANDALONE_EARLY(){ try{ return window.self===window.top; }catch(e){ return false; } }
+function wishBlock(p){ return textBlock("w|"+p.id, v=>makeWish(p,v),{song:true,to:p}); }
+function nameDayBlock(p,code){ return textBlock("n|"+p.id+"|"+code, v=>makeNameDayWish(p,code,v),{song:true,to:p}); }
 function linkify(t){ return esc(t).replace(/\n/g,"<br>").replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" class="ytlink">$1</a>'); }
 function songListHTML(){
   return yt.list.map((x,i)=>`<div class="songrow"><button type="button" class="star${i===yt.def?" on":""}" data-i="${i}" aria-label="Implicită">${i===yt.def?"⭐":"☆"}</button>
@@ -1314,7 +1333,7 @@ document.addEventListener("click",async e=>{
   } else { box.querySelector(".songnew").hidden=true; box.querySelector(".yt-sel").innerHTML=songOptions(key); }
 });
 function memorialBlock(ev){ return textBlock("m|"+ev.p.id+"|"+ev.kind+"|"+ev.n, v=>makeMemorial(ev.p,ev,v),{memorial:true}); }
-function supportBlock(liv,dec,rel,ev){ return textBlock("s|"+liv.id+"|"+dec.id+"|"+ev.kind, v=>makeSupport(liv,dec,rel,ev,v),{label:"Alt mesaj"}); }
+function supportBlock(liv,dec,rel,ev){ return textBlock("s|"+liv.id+"|"+dec.id+"|"+ev.kind, v=>makeSupport(liv,dec,rel,ev,v),{label:"Alt mesaj",to:liv}); }
 
 const CROSS = mark => mark==="R" ? `<span class="cross red" title="Cruce roșie">✚</span>` : mark==="N" ? `<span class="cross blk" title="Cruce neagră">✚</span>` : "";
 const OFFICIAL_URL="https://calendar.patriarhia.ro/";
@@ -1563,6 +1582,7 @@ function openDetail(id){
       <div class="fact"><span>Vârsta</span><b>${i.nyear?`<button data-act="edit" data-id="${p.id}" style="color:var(--gold);font-weight:800;padding:0">+ adaugă anul</button>`:ani(i.ageNow)}</b></div>
       <div class="fact"><span>Aniversarea</span><b>${i.isToday?"astăzi 🎉":`${WDAYS[i.next.getDay()]}, ${i.next.getDate()} ${MON3[i.next.getMonth()]}`}</b></div>
       <div class="fact"><span>${i.nyear?"Peste":(i.isToday?"Împlinește azi":"Va împlini")}</span><b>${i.nyear?whenLabel(i.days):ani(i.turning)+(i.isToday?"":" · "+whenLabel(i.days))}</b></div>
+      ${hasFB(p)?`<div class="fact wide"><span>💬 Facebook / Messenger</span><b><a href="${msURL(p)}" target="_blank" rel="noopener" style="color:var(--gold);word-break:break-all">${fbHandle(p.fb)?"m.me/"+esc(fbHandle(p.fb)):"profilul de Facebook"}</a></b></div>`:""}
       ${nds.length?`<div class="fact wide"><span>📛 Ziua numelui</span><b>${nds.map(x=>`${x.date.getDate()} ${MON3[x.date.getMonth()]} – ${esc(x.feast.de.replace(/^de /,""))} <em>(${whenLabel(x.days)})</em>`).join("<br>")}</b></div>`:""}
     </div>
     ${links.length?`<div class="linkbox">🕯️ Pomenim împreună: ${links.map(l=>`<button data-act="open" data-id="${l.dec.id}">${esc(tc(l.dec.prenume))} ${esc(tc(l.dec.nume))}</button> <span>(${esc(linkRelLabel(l.rel,l.dec).toLocaleLowerCase("ro-RO"))})</span>`).join(", ")}</div>`:""}
@@ -1621,6 +1641,7 @@ function linkRowHTML(l,selfId){
 function openEdit(id,preset){
   const p=id?people.find(x=>x.id===id):{nume:"",prenume:"",data:"",gen:"M",rel:"",relText:"",deces:"",links:[]};
   const maxD=`${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}`;
+  if(!id) p.fb="";
   openSheet(`
     <h3>${id?"Editează persoana":"Persoană nouă"}</h3><div class="sub">Datele rămân salvate pe acest dispozitiv.</div>
     <form id="f" autocomplete="off">
@@ -1630,6 +1651,8 @@ function openEdit(id,preset){
         <label class="songtoggle" style="margin-top:8px;background:var(--card);border-color:var(--line);color:var(--muted)"><input type="checkbox" name="nyear"${p.nyear?" checked":""}><span>Nu știu anul nașterii (alege orice an, contează doar ziua și luna)</span></label></div>
       <div class="field"><label>Grad de rudenie / prietenie (față de tine)</label><select name="rel">${relOptions(p.rel||"")}</select></div>
       <div class="field" id="relTextWrap" style="display:${p.rel==="altul"?"block":"none"}"><label>Descrie relația</label><input name="relText" value="${esc(p.relText||"")}" placeholder="ex. Antrenor, Fostă dirigintă…"></div>
+      <div class="field"><label>Facebook / Messenger (opțional)</label><input name="fb" value="${esc(p.fb||"")}" placeholder="linkul profilului sau numele de utilizator" autocomplete="off" inputmode="url">
+        <div class="sub" style="margin:6px 4px 0;font-size:12px">În Facebook: profilul persoanei → ••• → Copiază linkul profilului, apoi lipește-l aici. Butonul Messenger va deschide direct conversația cu ea (la linkurile de forma facebook.com/share/… se deschide profilul, de unde apeși „Mesaj”).</div></div>
       <div class="field"><label>Gen (pentru acordul textelor)</label>
         <div class="seg" id="seg"><button type="button" data-g="M" class="${p.gen!=="F"?"on":""}">Masculin</button><button type="button" data-g="F" class="${p.gen==="F"?"on":""}">Feminin</button></div></div>
       <div class="field"><label>Situație</label>
@@ -1672,7 +1695,8 @@ function openEdit(id,preset){
     if(rel==="altul" && !relText){ $("#ferr").textContent="Scrie pe scurt care este relația."; return; }
     if(isD && !/^\d{4}-\d{2}-\d{2}$/.test(deces)){ $("#ferr").textContent="Completează data decesului."; return; }
     if(isD && deces<data){ $("#ferr").textContent="Data decesului nu poate fi înaintea datei nașterii."; return; }
-    const rec={nume,prenume,data:nyear?"2000"+data.slice(4):data,gen,rel,relText,deces,links,nyear};
+    const fbRaw=f.fb.value.trim(); if(fbRaw && !fbHandle(fbRaw) && !fbURL(fbRaw)){ $("#ferr").textContent="Linkul de Facebook nu e recunoscut. Lipește linkul profilului sau numele de utilizator."; return; }
+    const rec={nume,prenume,data:nyear?"2000"+data.slice(4):data,gen,rel,relText,deces,links,nyear,fb:fbRaw};
     let pid=id;
     if(id){ Object.assign(p,rec); }
     else { pid="u"+Date.now().toString(36); people.push({id:pid,...rec}); }
@@ -1687,7 +1711,7 @@ function exportData(){
   const idx=Object.fromEntries(people.map(p=>[p.id,p]));
   return { aplicatie:"La mulți ani!", versiune:2, exportat:new Date().toISOString(), numar_persoane:people.length,
     persoane: people.map(p=>({ id:p.id, nume:p.nume, prenume:p.prenume, data_nasterii:p.nyear?ddmmyyyy(p.data).slice(0,5):ddmmyyyy(p.data), gen:p.gen, relatie:p.rel||"", relatie_text:p.relText||"",
-      data_decesului:p.deces?ddmmyyyy(p.deces):"", legaturi:(p.links||[]).filter(l=>idx[l.id]).map(l=>({id:l.id, persoana:`${idx[l.id].nume} ${idx[l.id].prenume}`, relatie:l.rel||""})) })) };
+      data_decesului:p.deces?ddmmyyyy(p.deces):"", facebook:p.fb||"", legaturi:(p.links||[]).filter(l=>idx[l.id]).map(l=>({id:l.id, persoana:`${idx[l.id].nume} ${idx[l.id].prenume}`, relatie:l.rel||""})) })) };
 }
 const personKey = x => norm(x.nume+"|"+x.prenume+"|"+x.data);
 function toISO(v){ if(!v) return ""; v=String(v).trim(); if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const mm=v.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/); return mm?`${mm[3]}-${pad(+mm[2])}-${pad(+mm[1])}`:""; }
@@ -1706,7 +1730,7 @@ function parseImport(text){
     const gen=(x.gen==="F"||x.gen==="M")?x.gen:((REL[rel]&&REL[rel].gen)||guessGender(prenume));
     const deces=toISO(x.deces||x.data_decesului);
     const links=(x.links||x.legaturi||[]).map(l=>({id:l.id,rel:l.rel??l.relatie??""})).filter(l=>l.id);
-    return { id:x.id||("i"+k+"_"+hash(nume+prenume+data).toString(36)), nume, prenume, data, gen, rel:rel||"", relText:rel==="altul"?String(relText):"", deces, links, nyear };
+    return { id:x.id||("i"+k+"_"+hash(nume+prenume+data).toString(36)), nume, prenume, data, gen, rel:rel||"", relText:rel==="altul"?String(relText):"", deces, links, nyear, fb:String(x.fb||x.facebook||"") };
   });
   return out;
 }
@@ -1787,7 +1811,8 @@ function rowsFromICS(text){
     let y=+ds.slice(0,4); const m=+ds.slice(4,6), d=+ds.slice(6,8);
     const yb=(sum.match(/\((19\d\d|20\d\d)\)/)||[])[1]||((ev.match(/\nDESCRIPTION[^:]*:.*?\b(19\d\d|20\d\d)\b/)||[])[1]);
     if(yb) y=+yb; else if(y>=TODAY.getFullYear()-1||/RRULE/.test(ev)&&y>=TODAY.getFullYear()-2) y=0;
-    const n=splitName(sum.replace(/\\,/g,",")), dt=mkDate(y,m,d); if(n&&dt) out.push({...n,...dt});
+    const url=((ev.match(/\nURL[^:]*:(.*)/)||[])[1]||"").trim();
+    const n=splitName(sum.replace(/\\,/g,",")), dt=mkDate(y,m,d); if(n&&dt) out.push({...n,...dt,fb:/facebook\.com|fb\.com/i.test(url)?url:""});
   }
   return out;
 }
@@ -1817,6 +1842,7 @@ function rowsFromCSV(text,order){
   const iFirst=fi(["first","prenume","given"]), iLast=fi(["last","family","surname"]), iNume=head.findIndex(x=>x==="nume");
   const iName=fi(["name","nume complet","full","persoana","contact"]);
   const iDate=fi(["birth","naster","zi de","date","data","bday"]);
+  const iLink=fi(["link","url","profile","profil","facebook"]);
   const out=[];
   for(const l of lines.slice(1)){
     const c=splitCSV(l,delim);
@@ -1826,7 +1852,7 @@ function rowsFromCSV(text,order){
     else n=splitName(c[0]||"");
     const ds=iDate>=0?c[iDate]:c.slice(1).join(" ");
     const dt=findDate(ds,order);
-    if(n&&n.prenume&&dt&&dt.iso) out.push({...n,iso:dt.iso,nyear:dt.nyear,amb:dt.amb});
+    if(n&&n.prenume&&dt&&dt.iso) out.push({...n,iso:dt.iso,nyear:dt.nyear,amb:dt.amb,fb:iLink>=0&&iLink!==iDate?(c[iLink]||""):""});
   }
   return out;
 }
@@ -1865,7 +1891,7 @@ function analyzeImport(text,name=""){
 function finishImport(){
   const sel=new Set([...document.querySelectorAll(".improw input:checked")].map(x=>+x.dataset.i));
   let n=0;
-  impRows.filter(r=>sel.has(r.i)).forEach((r,k)=>{ people.push({id:"f"+Date.now().toString(36)+k,nume:r.nume,prenume:r.prenume,data:r.iso,gen:guessGender(r.prenume),rel:"",relText:"",deces:"",links:[],nyear:!!r.nyear}); n++; });
+  impRows.filter(r=>sel.has(r.i)).forEach((r,k)=>{ people.push({id:"f"+Date.now().toString(36)+k,nume:r.nume,prenume:r.prenume,data:r.iso,gen:guessGender(r.prenume),rel:"",relText:"",deces:"",links:[],nyear:!!r.nyear,fb:(fbHandle(r.fb)||fbURL(r.fb))?r.fb:""}); n++; });
   save(); render(); closeSheet(); toast(n?`Am adăugat ${n} persoane 🎈`:"Nu ai bifat nicio persoană");
 }
 
@@ -1977,6 +2003,8 @@ document.addEventListener("click",async e=>{
   const act=el.dataset.act, id=el.dataset.id, p=id&&people.find(x=>x.id===id);
   if(act==="open") openDetail(id);
   else if(act==="add") openEdit(null);
+  else if(act==="mscopy"){ const k=el.dataset.key, g=TEXTGEN[k]; if(g){ const ok=await copyText(g(variants[k]||0)); const to=TEXTTO[k]; toast(ok?(to&&fbHandle(to.fb)?"Urarea e copiată: în Messenger ține degetul în mesaj → Lipește":(to&&fbURL(to.fb)?"Urarea e copiată: pe profil apasă Mesaj, apoi Lipește":"Urarea e copiată: alege conversația și lipește mesajul")):"Nu s-a putut copia textul"); } }
+  else if(act==="share"){ const k=el.dataset.key, g=TEXTGEN[k]; if(!g) return; const t=g(variants[k]||0); try{ await navigator.share({text:t}); }catch(err){ if(err&&err.name==="AbortError") return; const ok=await copyText(t); toast(ok?"Textul a fost copiat":"Partajarea nu e disponibilă"); } }
   else if(act==="impparse"){ const t=($("#impText")||{}).value||""; if(!t.trim()){ toast("Lipește mai întâi lista"); return; } impOrder="DMY"; analyzeImport(t,"text.txt"); }
   else if(act==="impswap"){ impOrder=impOrder==="MDY"?"DMY":"MDY"; if(impRaw) analyzeImport(impRaw.text,impRaw.name); }
   else if(act==="impall"||act==="impnone"){ document.querySelectorAll(".improw input").forEach(x=>x.checked=act==="impall"); }
