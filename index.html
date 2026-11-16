@@ -1253,6 +1253,12 @@ const ICON_WA=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10
 const TEXTGEN={};
 let tbSeq=0;
 const TEXTTO={};
+function msButton(to,key){
+  const h=to&&fbHandle(to.fb), num=h&&/^\d+$/.test(h);
+  // pe telefon, fără ID numeric: meniul de partajare al telefonului (Messenger alege persoana din prieteni)
+  if(IS_MOBILE && CAN_SHARE && !(num && STANDALONE_EARLY())) return `<button class="btn ms" data-act="msshare" data-key="${key}">${ICON_MS}Messenger</button>`;
+  return `<a class="btn ms" target="_blank" rel="noopener" href="${msURL(to)}" data-act="mscopy" data-key="${key}">${ICON_MS}Messenger</a>`;
+}
 function textBlock(key,gen,opts={}){
   TEXTTO[key]=opts.to||null;
   if(opts.song){ const g0=gen; gen=v=>withSong(g0(v),key); }
@@ -1264,7 +1270,7 @@ function textBlock(key,gen,opts={}){
   <div class="actions">
     <button class="btn ${opts.memorial?"":"primary"}" data-act="tcopy" data-key="${key}">${ICON_COPY}Copiază</button>
     <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}" data-wakey="${key}">${ICON_WA}WhatsApp</a>
-    <a class="btn ms" target="_blank" rel="noopener" href="${msURL(opts.to)}" data-act="mscopy" data-key="${key}">${ICON_MS}Messenger${opts.to&&fbHandle(opts.to.fb)?"":""}</a>
+    ${msButton(opts.to,key)}
     ${CAN_SHARE?`<button class="btn" data-act="share" data-key="${key}">${ICON_SHARE}Trimite…</button>`:""}
     <button class="btn" data-act="treroll" data-key="${key}" data-target="${bid}">${ICON_DICE}${opts.label||(opts.memorial?"Alt text":"Altă urare")}</button>
   </div>`;
@@ -1277,7 +1283,15 @@ function fbHandle(v){
   m=v.match(/^@?([A-Za-z0-9.\-_]{3,})$/); return m?m[1]:"";
 }
 const fbURL = v => { const m=String(v||"").match(/https?:\/\/(?:www\.|m\.|web\.)?(?:facebook|fb)\.com\/\S+/i); return m?m[0]:""; };
-const msURL = p => { const h=p&&fbHandle(p.fb); if(h) return `https://m.me/${encodeURIComponent(h)}`; const u=p&&fbURL(p.fb); return u||"https://www.messenger.com/"; };
+const IS_MOBILE = (()=>{ try{ return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1); }catch(e){ return false; } })();
+// calculator: facebook.com/messages/t/… (messenger.com s-a închis în aprilie 2026)
+// telefon: aplicația Messenger prin ID numeric, altfel m.me
+function msURL(p){
+  const h=p&&fbHandle(p.fb), u=p&&fbURL(p.fb), num=h&&/^\d+$/.test(h);
+  if(!IS_MOBILE) return h?`https://www.facebook.com/messages/t/${encodeURIComponent(h)}`:(u||"https://www.facebook.com/messages/");
+  if(num && STANDALONE_EARLY()) return `fb-messenger://user-thread/${h}`;
+  return h?`https://m.me/${encodeURIComponent(h)}`:(u||"https://www.facebook.com/messages/");
+}
 const hasFB = p => !!(p && (fbHandle(p.fb)||fbURL(p.fb)));
 const CAN_SHARE = (()=>{ try{ return STANDALONE_EARLY() && typeof navigator.share==="function"; }catch(e){ return false; } })();
 function STANDALONE_EARLY(){ try{ return window.self===window.top; }catch(e){ return false; } }
@@ -1652,7 +1666,7 @@ function openEdit(id,preset){
       <div class="field"><label>Grad de rudenie / prietenie (față de tine)</label><select name="rel">${relOptions(p.rel||"")}</select></div>
       <div class="field" id="relTextWrap" style="display:${p.rel==="altul"?"block":"none"}"><label>Descrie relația</label><input name="relText" value="${esc(p.relText||"")}" placeholder="ex. Antrenor, Fostă dirigintă…"></div>
       <div class="field"><label>Facebook / Messenger (opțional)</label><input name="fb" value="${esc(p.fb||"")}" placeholder="linkul profilului sau numele de utilizator" autocomplete="off" inputmode="url">
-        <div class="sub" style="margin:6px 4px 0;font-size:12px">În Facebook: profilul persoanei → ••• → Copiază linkul profilului, apoi lipește-l aici. Butonul Messenger va deschide direct conversația cu ea (la linkurile de forma facebook.com/share/… se deschide profilul, de unde apeși „Mesaj”).</div></div>
+        <div class="sub" style="margin:6px 4px 0;font-size:12px">În Facebook: profilul persoanei → ••• → Copiază linkul profilului, apoi lipește-l aici. Pe calculator, butonul Messenger deschide direct conversația cu ea pe Facebook. Pe iPhone se deschide meniul de partajare: alegi Messenger, apoi persoana. La linkurile de forma facebook.com/share/… se deschide profilul, de unde apeși „Mesaj”.</div></div>
       <div class="field"><label>Gen (pentru acordul textelor)</label>
         <div class="seg" id="seg"><button type="button" data-g="M" class="${p.gen!=="F"?"on":""}">Masculin</button><button type="button" data-g="F" class="${p.gen==="F"?"on":""}">Feminin</button></div></div>
       <div class="field"><label>Situație</label>
@@ -2003,7 +2017,8 @@ document.addEventListener("click",async e=>{
   const act=el.dataset.act, id=el.dataset.id, p=id&&people.find(x=>x.id===id);
   if(act==="open") openDetail(id);
   else if(act==="add") openEdit(null);
-  else if(act==="mscopy"){ const k=el.dataset.key, g=TEXTGEN[k]; if(g){ const ok=await copyText(g(variants[k]||0)); const to=TEXTTO[k]; toast(ok?(to&&fbHandle(to.fb)?"Urarea e copiată: în Messenger ține degetul în mesaj → Lipește":(to&&fbURL(to.fb)?"Urarea e copiată: pe profil apasă Mesaj, apoi Lipește":"Urarea e copiată: alege conversația și lipește mesajul")):"Nu s-a putut copia textul"); } }
+  else if(act==="mscopy"){ const k=el.dataset.key, g=TEXTGEN[k]; if(g){ const ok=await copyText(g(variants[k]||0)); const to=TEXTTO[k]; toast(ok?(to&&fbHandle(to.fb)?(IS_MOBILE?"Urarea e copiată: în Messenger ține degetul în mesaj → Lipește":"Urarea e copiată: în fereastra de mesaj apasă Ctrl+V"):(to&&fbURL(to.fb)?"Urarea e copiată: pe profil apasă Mesaj, apoi Lipește":"Urarea e copiată: alege conversația și lipește mesajul")):"Nu s-a putut copia textul"); } }
+  else if(act==="msshare"){ const k=el.dataset.key, g=TEXTGEN[k]; if(!g) return; const t=g(variants[k]||0); copyText(t); try{ await navigator.share({text:t}); }catch(err){ if(err&&err.name==="AbortError") return; toast("Textul e copiat: deschide Messenger și lipește-l"); } }
   else if(act==="share"){ const k=el.dataset.key, g=TEXTGEN[k]; if(!g) return; const t=g(variants[k]||0); try{ await navigator.share({text:t}); }catch(err){ if(err&&err.name==="AbortError") return; const ok=await copyText(t); toast(ok?"Textul a fost copiat":"Partajarea nu e disponibilă"); } }
   else if(act==="impparse"){ const t=($("#impText")||{}).value||""; if(!t.trim()){ toast("Lipește mai întâi lista"); return; } impOrder="DMY"; analyzeImport(t,"text.txt"); }
   else if(act==="impswap"){ impOrder=impOrder==="MDY"?"DMY":"MDY"; if(impRaw) analyzeImport(impRaw.text,impRaw.name); }
