@@ -223,6 +223,103 @@ h1 .em{display:inline-block;font-size:34px;animation:wiggle 2.4s ease-in-out inf
   background:#fff;color:#2a1050;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:.3s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #confetti{position:fixed;inset:0;z-index:55;pointer-events:none}
+/* ===== File ===== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-around;gap:4px;
+  padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:rgba(22,8,41,.9);border-top:1px solid var(--line);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tabbar button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;font-size:11.5px;font-weight:800;color:var(--muted)}
+.tabbar button span{font-size:20px;filter:grayscale(.6);opacity:.8}
+.tabbar button.on{color:#fff;background:rgba(255,255,255,.08)}
+.tabbar button.on span{filter:none;opacity:1}
+.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)!important}
+.fab{bottom:calc(env(safe-area-inset-bottom) + 86px)!important}
+#calView{display:none}
+body[data-tab="calendar"] .grid{display:none}
+body[data-tab="calendar"] #calView{display:block}
+body[data-tab="calendar"] .fab{display:none}
+@media (max-width:999px){
+  body:not([data-tab="persoane"]) .colR{display:none}
+  body[data-tab="persoane"] .colL{display:none}
+}
+/* ===== Calendar ortodox ===== */
+.church{position:relative;margin:0 0 24px;padding:18px 18px 16px;border-radius:24px;background:linear-gradient(160deg,rgba(255,236,190,.09),rgba(255,255,255,.04));border:1px solid rgba(255,207,92,.28)}
+.church.redday{border-color:rgba(255,77,109,.5);background:linear-gradient(160deg,rgba(255,77,109,.14),rgba(255,207,92,.06))}
+.ch-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.ch-line{display:flex;gap:9px;align-items:flex-start;margin-top:10px;line-height:1.45}
+.ch-line.main{font-family:Fraunces,serif;font-size:19px;font-weight:600}
+.ch-line.mob{font-size:15px;font-weight:700;color:#ffe3b0}
+.cross{flex:none;font-size:18px;line-height:1.2}
+.cross.red{color:#ff4d6d;text-shadow:0 0 12px rgba(255,77,109,.6)}
+.cross.blk{color:#1a0f14;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.ch-fast{margin-top:12px}
+.fast{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.fast.post{background:rgba(62,224,200,.1);border-color:rgba(62,224,200,.3);color:#c9fff5}
+.fast.peste{background:rgba(122,184,255,.12);border-color:rgba(122,184,255,.35);color:#d6e8ff}
+.fast.negru{background:rgba(0,0,0,.35);color:#fff}
+.fast.harti,.fast.none{color:var(--muted)}
+.ch-read{margin-top:14px;width:100%;height:46px;background:linear-gradient(135deg,rgba(255,207,92,.22),rgba(255,138,92,.18));border-color:rgba(255,207,92,.4);color:#fff3d6}
+.ch-note{margin-top:9px;font-size:11.5px;color:var(--faint);line-height:1.45}
+/* ===== Pomenire ===== */
+.memo-card{position:relative;margin:-8px 0 26px;padding:20px 18px 18px;border-radius:26px;background:linear-gradient(170deg,rgba(255,236,190,.08),rgba(12,6,24,.6));border:1px solid rgba(255,236,190,.22)}
+.memo-card .candle-wrap{position:absolute;right:16px;top:10px;width:46px;height:92px}
+.candle{width:100%;height:100%}
+.hero-tag.memo{background:rgba(255,236,190,.1);color:#ffeec4;border-color:rgba(255,236,190,.3)}
+.celebrant.memo .cname{font-size:25px;padding-right:56px}
+.wish.memo{background:rgba(255,236,190,.06);border-color:rgba(255,236,190,.2);color:#fff6e6}
+.wish.memo::before{color:#ffeec4}
+.support{margin-top:14px;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18)}
+.sup-h{font-size:13.5px;font-weight:800;margin:0 2px 2px}
+.sup-h span{font-weight:600;color:var(--muted)}
+.sup-h button{color:var(--gold);font-weight:800;padding:0}
+.support .wish{margin-top:10px;font-size:14.5px}
+.candle-av{background:linear-gradient(160deg,#3a2b4f,#1c1230)!important;border:1px solid rgba(255,236,190,.25);font-size:22px}
+.candle-av.big{width:64px;height:64px;border-radius:20px;font-size:30px;display:grid;place-items:center;flex:none}
+.item.memo-item{background:linear-gradient(120deg,rgba(255,236,190,.06),rgba(255,255,255,.03));border-color:rgba(255,236,190,.16)}
+.memlist{display:flex;flex-direction:column;gap:6px}
+.memlist div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13.5px}
+.memlist span{color:var(--muted);text-align:right}
+.linkbox{margin:12px 2px 0;padding:11px 13px;border-radius:14px;background:rgba(255,236,190,.06);border:1px solid rgba(255,236,190,.2);font-size:13.5px;line-height:1.6}
+.linkbox button{color:var(--gold);font-weight:800;padding:0}
+.linkbox span{color:var(--muted)}
+.fact.wide{grid-column:1 / -1}
+.fact em{font-style:normal;color:var(--muted);font-size:13px;font-weight:600}
+details.more{margin-top:14px}
+details.more summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--gold);padding:8px 2px}
+.linkrow{display:grid;grid-template-columns:1fr 1fr 40px;gap:6px;margin-bottom:6px}
+.linkrow select{height:46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);padding:0 10px;font-size:14px;-webkit-appearance:none;appearance:none}
+.linkrow select option,.linkrow select optgroup{background:#2b1150}
+.lk-x{height:46px;border-radius:13px;background:rgba(255,77,109,.15);color:#ff9db4;font-weight:800}
+/* ===== Grila calendarului ===== */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.cal-head .iconbtn{font-size:26px;font-weight:700}
+.cal-title{font-family:Fraunces,serif;font-size:28px;font-weight:800;text-transform:capitalize}
+.cal-title span{color:var(--muted);font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-grid .wd{text-align:center;font-size:11.5px;font-weight:800;color:var(--faint);padding:4px 0}
+.cd{position:relative;aspect-ratio:1/1.12;border-radius:13px;background:var(--card);border:1px solid var(--line);padding:5px 5px 4px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.cd.empty{background:none;border:0}
+.cd .cn{font-weight:800;font-size:14px}
+.cd.sun .cn{color:#ffb3c4}
+.cd.red{background:linear-gradient(160deg,rgba(255,77,109,.2),rgba(255,255,255,.04));border-color:rgba(255,77,109,.4)}
+.cd.red .cn{color:#ff6b86}
+.cd.today{outline:2px solid var(--gold);outline-offset:1px}
+.cd .cx{position:absolute;top:4px;right:5px;font-size:10px}
+.cd .cx.r{color:#ff4d6d}.cd .cx.n{color:rgba(255,255,255,.55)}
+.cd .cf{font-size:10px;line-height:1;height:11px}
+.cd .dots{display:flex;gap:3px;height:7px}
+.dt{display:inline-block;width:7px;height:7px;border-radius:50%}
+.dt.bd{background:var(--pink)}.dt.nd{background:var(--gold)}.dt.mm{background:#d9cfb8}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 2px 6px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.evlist{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.evrow{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:15px;background:var(--card);border:1px solid var(--line);width:100%}
+.evd{flex:none;width:40px;text-align:center;font-family:Fraunces,serif;font-size:20px;font-weight:800;line-height:1}
+.evd small{display:block;font-family:Manrope,sans-serif;font-size:10.5px;color:var(--faint);font-weight:700;margin-top:3px}
+.evd.red{color:#ff6b86}
+.evt{display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.4}
+.evt b{font-weight:800}
+.evt span{color:var(--muted)}
+
 /* ===== Calculator (ecran lat) ===== */
 @media (min-width:1000px){
   .wrap{max-width:1200px;padding-left:36px;padding-right:36px;padding-top:32px}
@@ -233,6 +330,13 @@ h1 .em{display:inline-block;font-size:34px;animation:wiggle 2.4s ease-in-out inf
   .item{cursor:pointer}
   .item:hover{background:var(--card2);transform:translateY(-1px)}
   .btn:hover{filter:brightness(1.08)}
+  .tabbar{left:50%;right:auto;bottom:22px;transform:translateX(-50%);width:auto;border:1px solid var(--line);border-radius:999px;padding:6px;gap:6px}
+  .tabbar button{flex-direction:row;gap:8px;padding:9px 18px;border-radius:999px;font-size:14px;max-width:none}
+  .tabbar button span{font-size:17px}
+  .tabbar .tb-pers{display:none}
+  .cal-grid{gap:8px}
+  .cd{aspect-ratio:1.25/1;padding:8px}
+  #calView{max-width:900px;margin:0 auto}
   .sheet{top:50%;bottom:auto;left:50%;right:auto;width:540px;max-height:86vh;border-radius:28px;border-bottom:1px solid var(--line);
     transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.9,.25,1),opacity .2s;
     padding-bottom:26px;box-shadow:0 40px 90px -20px rgba(0,0,0,.6)}
@@ -261,6 +365,7 @@ h1 .em{display:inline-block;font-size:34px;animation:wiggle 2.4s ease-in-out inf
   <div class="grid"><div class="colL">
   <section class="stats" id="stats"></section>
   <section id="hero"></section>
+  <section id="churchWrap"></section>
 
   <div id="upcomingWrap"></div>
   </div><div class="colR">
@@ -273,7 +378,14 @@ h1 .em{display:inline-block;font-size:34px;animation:wiggle 2.4s ease-in-out inf
   </div>
   <div id="all"></div>
   </div></div>
+  <section id="calView"></section>
 </main>
+
+<nav class="tabbar" aria-label="Navigare">
+  <button data-tab="acasa" class="on"><span>🏠</span>Acasă</button>
+  <button data-tab="calendar"><span>📅</span>Calendar</button>
+  <button data-tab="persoane" class="tb-pers"><span>👥</span>Persoane</button>
+</nav>
 
 <button class="fab" id="fab" aria-label="Adaugă persoană">
   <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -399,6 +511,407 @@ const callName = p => tc(p.prenume.trim().split(/\s+/)[0]);
 const fmtDate = dt => `${dt.getDate()} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`;
 const fmtNum = i => `${pad(i.d)}.${pad(i.m)}.${i.y}`;
 function whenLabel(days){ if(days===0) return "astăzi"; if(days===1) return "mâine"; if(days===2) return "poimâine"; return "peste "+zile(days); }
+
+/* ================= CALENDAR ORTODOX — SFINȚI PE ZILE FIXE =================
+   Marcaj: R = cruce roșie, N = cruce neagră, gol = fără cruce.
+   Informație orientativă; pentru calendarul oficial complet: calendar.patriarhia.ro */
+const SF = {
+1:["R|Tăierea Împrejur cea după trup a Domnului; Sf. Ierarh Vasile cel Mare","|Sf. Ierarh Silvestru, episcopul Romei; Sf. Cuv. Serafim de Sarov","|Sf. Proroc Maleahi; Sf. Mc. Gordie","|Soborul Sfinților 70 de Apostoli; Sf. Cuv. Teoctist","|Sf. Mc. Teopempt și Teona; Sf. Cuv. Sinclitichia (Ajunul Bobotezei)","R|Botezul Domnului (Boboteaza)","R|Soborul Sf. Proroc Ioan Botezătorul","|Sf. Cuv. Gheorghe Hozevitul; Sf. Cuv. Domnica","|Sf. Mc. Polieuct; Sf. Cuv. Eustratie","|Sf. Ierarh Grigorie de Nyssa; Sf. Cuv. Antipa de la Calapodești","|Sf. Cuv. Teodosie cel Mare, începătorul vieții de obște","|Sf. Mc. Tatiana diaconița; Sf. Mc. Mertie","N|Sf. Mc. Ermil și Stratonic","|Sf. Cuv. Părinți uciși în Sinai și Rait; Sf. Nina, luminătoarea Georgiei","|Sf. Cuv. Pavel Tebeul și Ioan Colibașul","|Cinstirea lanțului Sf. Apostol Petru","N|Sf. Cuv. Antonie cel Mare","|Sf. Ierarhi Atanasie și Chiril, arhiepiscopii Alexandriei","|Sf. Cuv. Macarie cel Mare; Sf. Ierarh Marcu al Efesului","N|Sf. Cuv. Eftimie cel Mare","|Sf. Cuv. Maxim Mărturisitorul; Sf. Mc. Neofit","|Sf. Apostol Timotei; Sf. Cuv. Mc. Anastasie Persul","|Sf. Sfințit Mc. Clement, episcopul Ancirei; Sf. Mc. Agatanghel","|Sf. Cuv. Xenia; Sf. Sfințit Mc. Vavila","N|Sf. Ierarh Grigorie Teologul","|Sf. Cuv. Xenofont, soția sa Maria și fiii lor, Arcadie și Ioan","N|Aducerea moaștelor Sf. Ierarh Ioan Gură de Aur","|Sf. Cuv. Efrem Sirul; Sf. Cuv. Paladie","|Aducerea moaștelor Sf. Sfințit Mc. Ignatie Teoforul","R|Sfinții Trei Ierarhi: Vasile cel Mare, Grigorie Teologul și Ioan Gură de Aur","|Sf. Doctori fără de arginți Chir și Ioan"],
+2:["|Sf. Mc. Trifon; Sf. Mc. Perpetua","R|Întâmpinarea Domnului","|Sf. și Dreptul Simeon, primitorul de Dumnezeu, și Sf. Proorociță Ana","|Sf. Cuv. Isidor Pelusiotul; Sf. Cuv. Nicolae Mărturisitorul","|Sf. Mc. Agata","|Sf. Ierarh Vucol, episcopul Smirnei; Sf. Ierarh Fotie al Constantinopolului","|Sf. Ierarh Partenie, episcopul Lampsacului; Sf. Cuv. Luca","|Sf. Mare Mc. Teodor Stratilat; Sf. Proroc Zaharia","|Sf. Mc. Nichifor","N|Sf. Sfințit Mc. Haralambie","|Sf. Sfințit Mc. Vlasie; Sf. Împărăteasă Teodora","|Sf. Ierarh Meletie, arhiepiscopul Antiohiei","|Sf. Cuv. Martinian; Sf. Ap. Acvila și Priscila","|Sf. Cuv. Auxentie; Sf. Chiril, luminătorul slavilor","|Sf. Ap. Onisim; Sf. Cuv. Eusebiu","|Sf. Mc. Pamfil, Valent, Pavel și cei împreună cu ei","|Sf. Mare Mc. Teodor Tiron","|Sf. Ierarh Leon, episcopul Romei","|Sf. Ap. Arhip, Filimon și Apfia","|Sf. Ierarh Leon, episcopul Cataniei; Sf. Cuv. Visarion","|Sf. Cuv. Timotei; Sf. Ierarh Eustatie al Antiohiei","|Aflarea moaștelor Sf. Mucenici din Evghenia","|Sf. Sfințit Mc. Policarp, episcopul Smirnei","N|Întâia și a doua aflare a capului Sf. Ioan Botezătorul","|Sf. Ierarh Tarasie, patriarhul Constantinopolului","|Sf. Ierarh Porfirie, episcopul Gazei","|Sf. Cuv. Procopie Decapolitul","N|Sf. Cuv. Ioan Casian și Gherman; Sf. Cuv. Vasile Mărturisitorul","N|Sf. Cuv. Ioan Casian și Gherman"],
+3:["|Sf. Cuv. Mc. Evdochia; Sf. Cuv. Domnina","|Sf. Sfințit Mc. Teodot, episcopul Cirenei","|Sf. Mc. Eutropiu, Cleonic și Vasilisc","|Sf. Cuv. Gherasim de la Iordan","|Sf. Mc. Conon Isaurul","|Sf. 42 de Mucenici din Amoreea","N|Sf. Sfințiți Mc. Efrem, episcopul Tomisului, și cei din Cherson","|Sf. Cuv. Teofilact Mărturisitorul","N|Sfinții 40 de Mucenici din Sevastia","|Sf. Mc. Codrat din Corint","|Sf. Ierarh Sofronie, patriarhul Ierusalimului","|Sf. Cuv. Teofan Mărturisitorul; Sf. Ierarh Grigorie Dialogul","|Aducerea moaștelor Sf. Ierarh Nichifor","|Sf. Cuv. Benedict de Nursia","|Sf. Mc. Agapie și cei împreună cu el","|Sf. Mc. Sabin","|Sf. Cuv. Alexie, omul lui Dumnezeu","|Sf. Ierarh Chiril, arhiepiscopul Ierusalimului","|Sf. Mc. Hrisant și Daria","|Sf. Cuv. Mucenici uciși în mănăstirea Sf. Sava","|Sf. Cuv. Iacob Mărturisitorul","|Sf. Sfințit Mc. Vasile, preotul Ancirei","|Sf. Cuv. Mc. Nicon și cei 199 de ucenici ai săi","|Sf. Cuv. Zaharia; Înainteprăznuirea Bunei Vestiri","R|Buna Vestire","|Soborul Sf. Arhanghel Gavriil","|Sf. Mc. Matroana din Tesalonic","|Sf. Cuv. Ilarion cel Nou; Sf. Ap. Irodion","|Sf. Mc. Marcu, episcopul Aretuselor, și Chiril diaconul","|Sf. Cuv. Ioan Scărarul","|Sf. Sfințit Mc. Ipatie, episcopul Gangrelor"],
+4:["|Sf. Cuv. Maria Egipteanca","|Sf. Cuv. Tit, făcătorul de minuni","|Sf. Cuv. Nichita Mărturisitorul","|Sf. Cuv. Iosif, scriitorul de cântări, și Gheorghe din Maleon","|Sf. Mc. Teodul și Agatopod","|Sf. Ierarh Eutihie, patriarhul Constantinopolului","|Sf. Mc. Caliopie; Sf. Ierarh Gheorghe Mărturisitorul","|Sf. Ap. Irodion, Agav, Rufus, Flegont, Asincrit și Herma","|Sf. Mc. Eupsihie","|Sf. Mc. Terentie, Pompie și cei împreună cu ei","N|Sf. Ierarh Calinic de la Cernica; Sf. Sfințit Mc. Antipa","|Sf. Ierarh Vasile Mărturisitorul, episcopul Pariei","|Sf. Ierarh Martin Mărturisitorul, papa Romei","|Sf. Ap. Aristarh, Pud și Trofim","|Sf. Mc. Crescent","|Sf. Mc. Agapi, Irina și Hionia","|Sf. Sfințit Mc. Simeon din Persia","|Sf. Cuv. Ioan, ucenicul Sf. Grigorie Decapolitul","|Sf. Sfințit Mc. Pafnutie","|Sf. Cuv. Teodor Trihina","|Sf. Sfințit Mc. Ianuarie; Sf. Mc. Alexandra","|Sf. Cuv. Teodor Siceotul","R|Sf. Mare Mc. Gheorghe, purtătorul de biruință","N|Sf. Mc. Sava Stratilatul; Sf. Ierarhi Ilie Iorest și Sava Brancovici; Sf. Cuv. Iosif Mărturisitorul","N|Sf. Ap. și Evanghelist Marcu","|Sf. Sfințit Mc. Vasile, episcopul Amasiei; Sf. Glafira","|Sf. Sfințit Mc. Simeon, ruda Domnului","|Sf. Ap. Iason și Sosipatru","|Sf. 9 Mucenici din Cizic; Sf. Cuv. Memnon","|Sf. Ap. Iacob, fratele Sf. Ioan Evanghelistul"],
+5:["|Sf. Proroc Ieremia; Sf. Mc. Tamara","|Aducerea moaștelor Sf. Ierarh Atanasie cel Mare","|Sf. Mc. Timotei și Mavra","|Sf. Mc. Pelaghia","N|Sf. Mare Mc. Irina","|Sf. și Dreptul Iov cel mult-pătimitor","|Arătarea semnului Sfintei Cruci la Ierusalim","N|Sf. Ap. și Evanghelist Ioan; Sf. Cuv. Arsenie cel Mare","|Sf. Proroc Isaia; Sf. Mc. Hristofor","|Sf. Ap. Simon Zilotul","|Sf. Ierarhi Chiril și Metodie, luminătorii slavilor","N|Sf. Ierarhi Epifanie al Ciprului și Gherman al Constantinopolului; Sf. Mc. Ioan Valahul","|Sf. Mc. Glicheria","|Sf. Mc. Isidor din Hios","|Sf. Cuv. Pahomie cel Mare","|Sf. Cuv. Teodor cel Sfințit","|Sf. Ap. Andronic și Iunia","|Sf. Mc. Petru, Dionisie și cei împreună cu ei","|Sf. Sfințit Mc. Patrichie","|Sf. Mc. Talaleu","R|Sf. Împărați Constantin și mama sa, Elena","|Sf. Mc. Vasilisc","|Sf. Cuv. Mihail Mărturisitorul; Sf. Mironosiță Maria a lui Cleopa","|Sf. Cuv. Simeon din Muntele Minunat","N|A treia aflare a capului Sf. Ioan Botezătorul","|Sf. Ap. Carp și Alfeu","|Sf. Sfințit Mc. Terapont","|Sf. Ierarh Nichita, episcopul Calcedonului","|Sf. Cuv. Mc. Teodosia","|Sf. Cuv. Isaachie","|Sf. Mc. Ermie"],
+6:["|Sf. Mc. Iustin Martirul și Filosoful","N|Sf. Ierarh Nichifor Mărturisitorul; Sf. Mare Mc. Ioan cel Nou de la Suceava","|Sf. Mc. Luchilian","N|Sf. Ierarh Mitrofan, patriarhul Constantinopolului","|Sf. Sfințit Mc. Dorotei, episcopul Tirului","|Sf. Cuv. Visarion și Ilarion cel Nou","|Sf. Sfințit Mc. Teodot al Ancirei","N|Aducerea moaștelor Sf. Mare Mc. Teodor Stratilat","|Sf. Ierarh Chiril, arhiepiscopul Alexandriei","|Sf. Sfințiți Mc. Alexandru și Antonina","N|Sf. Ap. Bartolomeu și Barnaba","|Sf. Cuv. Onufrie cel Mare și Petru Athonitul","|Sf. Mc. Acvilina","|Sf. Proroc Elisei; Sf. Ierarh Metodie","N|Sf. Proroc Amos; Fericitul Augustin","N|Sf. Ierarh Tihon, făcătorul de minuni","|Sf. Mc. Manuil, Savel și Ismail","|Sf. Mc. Leontie","|Sf. Ap. Iuda, ruda Domnului","|Sf. Sfințit Mc. Metodie, episcopul Patarelor","|Sf. Mc. Iulian din Tars","N|Sf. Sfințit Mc. Eusebiu, episcopul Samosatei","|Sf. Mc. Agripina","R|Nașterea Sf. Proroc Ioan Botezătorul (Sânzienele)","|Sf. Cuv. Mc. Fevronia","|Sf. Cuv. David din Tesalonic","|Sf. Cuv. Samson, primitorul de străini","|Aducerea moaștelor Sf. Doctori fără de arginți Chir și Ioan","R|Sf. Ap. Petru și Pavel","N|Soborul Sfinților 12 Apostoli"],
+7:["|Sf. Doctori fără de arginți Cosma și Damian (cei din Roma)","N|Așezarea veșmântului Maicii Domnului în Vlaherne; Sf. Voievod Ștefan cel Mare","|Sf. Mc. Iachint","|Sf. Ierarh Andrei Criteanul; Sf. Cuv. Marta","|Sf. Cuv. Atanasie Athonitul; Sf. Cuv. Lampadie","|Sf. Cuv. Sisoe cel Mare","|Sf. Cuv. Toma din Maleon; Sf. Mc. Chiriachi","N|Sf. Mare Mc. Procopie","|Sf. Sfințit Mc. Pangratie","|Sf. 45 de Mucenici din Nicopolea Armeniei","N|Sf. Mare Mc. Eufimia (minunea de la Sinodul IV)","|Sf. Mc. Proclu și Ilarie","|Soborul Sf. Arhanghel Gavriil; Sf. Cuv. Ștefan Savaitul","|Sf. Ap. Acvila; Sf. Cuv. Nicodim Aghioritul","|Sf. Mc. Chiric și Iulita; Sf. Cneaz Vladimir","|Sf. Sfințit Mc. Atinoghen","N|Sf. Mare Mc. Marina","|Sf. Mc. Emilian de la Durostor; Sf. Mc. Iachint","|Sf. Cuv. Macrina; Sf. Cuv. Dia","R|Sf. Proroc Ilie Tesviteanul","|Sf. Cuv. Simeon și Ioan; Sf. Proroc Iezechiel","N|Sf. Mironosiță și întocmai cu Apostolii Maria Magdalena","|Sf. Mc. Trofim și Teofil","|Sf. Mare Mc. Hristina","N|Adormirea Sf. Ana, mama Maicii Domnului","N|Sf. Sfințit Mc. Ermolae; Sf. Cuv. Mc. Parascheva","N|Sf. Mare Mc. și Tămăduitor Pantelimon","|Sf. Ap. Prohor, Nicanor, Timon și Parmena","|Sf. Mc. Calinic; Sf. Mc. Teodota","|Sf. Ap. Sila, Silvan, Crescent, Epenet și Andronic","|Sf. și Dreptul Evdochim; Înainteprăznuirea Scoaterii Sfintei Cruci"],
+8:["N|Scoaterea Sfintei Cruci; Sf. 7 Mucenici Macabei (începutul Postului Adormirii)","|Aducerea moaștelor Sf. Arhidiacon Ștefan","|Sf. Cuv. Isachie, Dalmat și Faust","|Sf. 7 tineri din Efes","N|Sf. Cuv. Ioan Iacob Hozevitul; Sf. Mc. Eusignie","R|Schimbarea la Față a Domnului","|Sf. Cuv. Mc. Dometie","|Sf. Ierarh Emilian Mărturisitorul, episcopul Cizicului","|Sf. Ap. Matia","|Sf. Mc. Lavrentie arhidiaconul","|Sf. Mc. Evplu diaconul","|Sf. Mc. Fotie și Anicet","|Sf. Cuv. Maxim Mărturisitorul; Odovania Schimbării la Față","|Sf. Proroc Miheia; Înainteprăznuirea Adormirii","R|Adormirea Maicii Domnului","N|Sf. Martiri Brâncoveni: Constantin Vodă cu fiii săi și sfetnicul Ianache","|Sf. Mc. Miron","|Sf. Mc. Flor și Lavru","|Sf. Mc. Andrei Stratilat","|Sf. Proroc Samuel","|Sf. Ap. Tadeu; Sf. Mc. Vasa","|Sf. Mc. Agatonic","|Sf. Mc. Lup; Odovania Adormirii Maicii Domnului","|Sf. Sfințit Mc. Eutihie; Sf. Cuv. Cosma Etolianul","|Întoarcerea moaștelor Sf. Ap. Bartolomeu; Sf. Ap. Tit","N|Sf. Mc. Adrian și Natalia","N|Sf. Cuv. Pimen cel Mare; Sf. Mc. Fanurie","|Sf. Cuv. Moise Arapul","N|Tăierea capului Sf. Proroc Ioan Botezătorul","|Sf. Ierarhi Alexandru, Ioan și Pavel cel Nou, patriarhii Constantinopolului","|Punerea în raclă a brâului Maicii Domnului"],
+9:["N|Începutul anului bisericesc; Sf. Cuv. Simeon Stâlpnicul","|Sf. Mc. Mamant; Sf. Ierarh Ioan Postitorul","|Sf. Sfințit Mc. Antim, episcopul Nicomidiei; Sf. Cuv. Teoctist","|Sf. Sfințit Mc. Vavila; Sf. Proroc Moise","|Sf. Proroc Zaharia și Dreapta Elisabeta","|Pomenirea minunii Sf. Arhanghel Mihail din Colose","|Sf. Mc. Sozont; Înainteprăznuirea Nașterii Maicii Domnului","R|Nașterea Maicii Domnului","N|Sf. și Drepții Părinți Ioachim și Ana","|Sf. Mc. Minodora, Mitrodora și Nimfodora","|Sf. Cuv. Teodora din Alexandria","|Sf. Sfințit Mc. Autonom; Odovania Nașterii Maicii Domnului","|Înnoirea Bisericii Învierii; Sf. Sfințit Mc. Corneliu Sutașul","R|Înălțarea Sfintei Cruci","N|Sf. Mare Mc. Nichita; Sf. Cuv. Iosif cel Nou de la Partoș","|Sf. Mare Mc. Eufimia","|Sf. Mc. Sofia și fiicele sale: Pistis, Elpis și Agapis","|Sf. Ierarh Eumenie, episcopul Gortinei","|Sf. Mc. Trofim, Savatie și Dorimedont","N|Sf. Mare Mc. Eustatie și soția sa, Teopista","|Sf. Ap. Codrat; Sf. Proroc Iona","|Sf. Sfințit Mc. Foca","|Zămislirea Sf. Proroc Ioan Botezătorul","|Sf. Întocmai cu Apostolii Mc. Tecla; Sf. Cuv. Siluan Athonitul","|Sf. Cuv. Eufrosina","N|Mutarea Sf. Ap. și Evanghelist Ioan","N|Sf. Mc. Calistrat; Sf. Ierarh Antim Ivireanul","|Sf. Cuv. Hariton Mărturisitorul","|Sf. Cuv. Chiriac Sihastrul","|Sf. Sfințit Mc. Grigorie, luminătorul Armeniei"],
+10:["N|Acoperământul Maicii Domnului; Sf. Ap. Anania; Sf. Cuv. Roman Melodul","|Sf. Sfințit Mc. Ciprian și Sf. Mc. Iustina","|Sf. Sfințit Mc. Dionisie Areopagitul","|Sf. Sfințit Mc. Ierotei, episcopul Atenei","|Sf. Mc. Haritina","N|Sf. Ap. Toma","|Sf. Mc. Serghie și Vah","|Sf. Cuv. Pelaghia; Sf. Cuv. Taisia","|Sf. Ap. Iacob al lui Alfeu; Sf. Cuv. Andronic","|Sf. Mc. Evlampie și Evlampia","|Sf. Ap. Filip, unul din cei 7 diaconi; Sf. Cuv. Teofan Mărturisitorul","|Sf. Mc. Prov, Tarah și Andronic; Sf. Cuv. Cosma de la Maiuma","|Sf. Mc. Carp, Papil, Agatodor și Agatonica","R|Sf. Cuv. Parascheva de la Iași","|Sf. Sfințit Mc. Lucian, preotul Antiohiei; Sf. Cuv. Varsanufie","|Sf. Mc. Longhin Sutașul","|Sf. Proroc Osea; Sf. Cuv. Mc. Andrei Criteanul","N|Sf. Ap. și Evanghelist Luca","|Sf. Proroc Ioil; Sf. Mc. Uar; Sf. Cuv. Ioan de la Rila","|Sf. Mare Mc. Artemie","N|Sf. Cuv. Ilarion cel Mare; Sf. Cuv. Mărturisitori Visarion și Sofronie, Sf. Mc. Oprea","|Sf. Întocmai cu Apostolii Averchie; Sf. 7 tineri din Efes","N|Sf. Ap. Iacob, ruda Domnului","|Sf. Mare Mc. Areta","|Sf. Mc. Marcian și Martirie notarii","R|Sf. Mare Mc. Dimitrie, izvorâtorul de mir","N|Sf. Cuv. Dimitrie cel Nou, ocrotitorul Bucureștilor","|Sf. Mc. Terentie și Neonila; Sf. Cuv. Mc. Paraschevi","|Sf. Cuv. Mc. Anastasia Romana; Sf. Cuv. Avramie","|Sf. Sfințiți Mc. Zenovie și Zenovia; Sf. Ap. Cleopa","|Sf. Ap. Stahie, Amplie, Urban și Narcis; Sf. Mc. Epimah"],
+11:["|Sf. Doctori fără de arginți Cosma și Damian","|Sf. Mc. Achindin, Pigasie, Aftonie, Elpidifor și Anempodist","|Sf. Mc. Achepsima, Iosif și Aitala","|Sf. Cuv. Ioanichie cel Mare","|Sf. Mc. Galaction și Epistimia","|Sf. Ierarh Pavel Mărturisitorul, arhiepiscopul Constantinopolului","|Sf. 33 de Mucenici din Melitina; Sf. Cuv. Lazăr","R|Soborul Sf. Arhangheli Mihail și Gavriil și al tuturor puterilor cerești","N|Sf. Mc. Onisifor și Porfirie; Sf. Cuv. Matrona; Sf. Ierarh Nectarie de la Eghina","|Sf. Ap. Olimp, Rodion, Erast și Sosipatru","N|Sf. Mc. Mina, Victor și Vichentie; Sf. Cuv. Teodor Studitul","|Sf. Ierarh Ioan cel Milostiv; Sf. Cuv. Nil Sinaitul","N|Sf. Ierarh Ioan Gură de Aur","N|Sf. Ap. Filip; Sf. Ierarh Grigorie Palama","N|Sf. Mc. Gurie, Samona și Aviv; Sf. Cuv. Paisie de la Neamț (începutul Postului Nașterii Domnului)","N|Sf. Ap. și Evanghelist Matei","|Sf. Ierarh Grigorie Taumaturgul","|Sf. Mc. Platon și Roman","|Sf. Proroc Avdie; Sf. Mc. Varlaam","|Sf. Cuv. Grigorie Decapolitul; Sf. Ierarh Proclu","R|Intrarea în Biserică a Maicii Domnului (Ovidenia)","|Sf. Ap. Filimon și cei împreună cu el; Sf. Mc. Cecilia","|Sf. Ierarh Amfilohie; Sf. Ierarh Grigorie de Acragas","|Sf. Sfințiți Mc. Clement, episcopul Romei, și Petru al Alexandriei","N|Sf. Mare Mc. Ecaterina; Sf. Mare Mc. Mercurie","|Sf. Cuv. Alipie Stâlpnicul; Sf. Cuv. Nicon","|Sf. Mare Mc. Iacob Persul","|Sf. Cuv. Mc. Ștefan cel Nou","|Sf. Mc. Paramon și Filumen","R|Sf. Ap. Andrei, cel întâi chemat, ocrotitorul României"],
+12:["|Sf. Proroc Naum; Sf. Cuv. Filaret Milostivul","|Sf. Proroc Avacum","|Sf. Proroc Sofonie; Sf. Cuv. Ioan Tăcutul","N|Sf. Mare Mc. Varvara; Sf. Cuv. Ioan Damaschin","N|Sf. Cuv. Sava cel Sfințit","R|Sf. Ierarh Nicolae, arhiepiscopul Mirelor Lichiei","N|Sf. Ierarh Ambrozie, episcopul Mediolanului","|Sf. Cuv. Patapie; Sf. Ap. Sosten, Apollo și Tihic","|Zămislirea Sf. Ana, mama Maicii Domnului","|Sf. Mc. Mina, Ermoghen și Eugraf","|Sf. Cuv. Daniil Stâlpnicul","N|Sf. Ierarh Spiridon, episcopul Trimitundei","N|Sf. Mc. Eustratie, Auxentie, Eugeniu, Mardarie și Orest; Sf. Ierarh Dosoftei al Moldovei","|Sf. Mc. Tirs, Leucie și Calinic","|Sf. Sfințit Mc. Elefterie","|Sf. Proroc Agheu; Sf. Împărăteasă Teofana","|Sf. Proroc Daniel și Sf. 3 tineri: Anania, Azaria și Misail","N|Sf. Mc. Sebastian; Sf. Cuv. Daniil Sihastrul","|Sf. Mc. Bonifatie","|Sf. Sfințit Mc. Ignatie Teoforul","|Sf. Mc. Iuliana","N|Sf. Mare Mc. Anastasia; Sf. Ierarh Petru Movilă","|Sf. 10 Mucenici din Creta","|Sf. Cuv. Mc. Eugenia (Ajunul Nașterii Domnului)","R|Nașterea Domnului (Crăciunul)","R|Soborul Maicii Domnului","R|Sf. Ap., întâiul Mucenic și Arhidiacon Ștefan","|Sf. 20.000 de Mucenici arși în Nicomidia","|Sf. 14.000 de prunci uciși de Irod; Sf. Cuv. Marcel","|Sf. Mc. Anisia; Sf. Cuv. Zotic","|Sf. Cuv. Melania Romana; Odovania praznicului Nașterii Domnului"]
+};
+
+/* Sărbători cu dată schimbătoare, față de ziua de Paști (P) */
+const MOBILE = [
+  [-70,"","Duminica Vameșului și a Fariseului"],
+  [-63,"","Duminica Fiului Risipitor"],
+  [-57,"","Sâmbăta morților (Moșii de iarnă)","mosi"],
+  [-56,"","Duminica Lăsatului sec de carne (a Înfricoșătoarei Judecăți)"],
+  [-49,"","Duminica Lăsatului sec de brânză (Izgonirea lui Adam din Rai)"],
+  [-48,"","Începutul Postului Mare"],
+  [-43,"","Sâmbăta Sf. Mare Mc. Teodor Tiron"],
+  [-42,"","Duminica Ortodoxiei"],
+  [-35,"","Duminica Sf. Grigorie Palama"],
+  [-28,"","Duminica Sfintei Cruci"],
+  [-21,"","Duminica Sf. Ioan Scărarul"],
+  [-14,"","Duminica Sf. Maria Egipteanca"],
+  [-8,"","Sâmbăta lui Lazăr"],
+  [-7,"R","Intrarea Domnului în Ierusalim (Floriile)"],
+  [-3,"N","Joia Mare"],
+  [-2,"N","Vinerea Mare (Prohodul Domnului)"],
+  [-1,"","Sâmbăta Mare"],
+  [0,"R","Învierea Domnului (Sfintele Paști)"],
+  [1,"R","A doua zi de Paști"],
+  [2,"R","A treia zi de Paști"],
+  [5,"N","Izvorul Tămăduirii (Vinerea Luminată)"],
+  [7,"","Duminica Tomii"],
+  [14,"","Duminica Mironosițelor"],
+  [21,"","Duminica Slăbănogului"],
+  [24,"","Înjumătățirea Praznicului Cincizecimii"],
+  [28,"","Duminica Samarinencei"],
+  [35,"","Duminica Orbului"],
+  [39,"R","Înălțarea Domnului (Ziua Eroilor)"],
+  [42,"","Duminica Sf. Părinți de la Sinodul I Ecumenic"],
+  [48,"","Sâmbăta morților (Moșii de vară)","mosi"],
+  [49,"R","Pogorârea Sfântului Duh (Rusaliile)"],
+  [50,"R","Sfânta Treime (a doua zi de Rusalii)"],
+  [56,"","Duminica Tuturor Sfinților"],
+  [63,"","Duminica Sfinților Români"]
+];
+
+/* Onomastică: prenume → sărbători (cod "LL-ZZ" sau "P±n" față de Paști) */
+const NAME_FEASTS = {
+  "01-01":{de:"de Sfântul Vasile",sf:"Sfântul Vasile cel Mare"},
+  "01-07":{de:"de Sfântul Ioan",sf:"Sfântul Ioan Botezătorul"},
+  "01-12":{de:"de Sfânta Tatiana",sf:"Sfânta Tatiana"},
+  "01-17":{de:"de Sfântul Antonie",sf:"Sfântul Antonie cel Mare"},
+  "01-18":{de:"de Sfântul Atanasie",sf:"Sfântul Atanasie cel Mare"},
+  "01-24":{de:"de Sfânta Xenia",sf:"Sfânta Xenia"},
+  "01-25":{de:"de Sfântul Grigorie",sf:"Sfântul Grigorie Teologul"},
+  "02-01":{de:"de Sfântul Trifon",sf:"Sfântul Trifon"},
+  "02-03":{de:"de Sfântul Simeon",sf:"Sfântul Simeon"},
+  "02-10":{de:"de Sfântul Haralambie",sf:"Sfântul Haralambie"},
+  "03-04":{de:"de Sfântul Gherasim",sf:"Sfântul Gherasim"},
+  "03-17":{de:"de Sfântul Alexie",sf:"Sfântul Alexie, omul lui Dumnezeu"},
+  "03-26":{de:"de Sfântul Arhanghel Gavriil",sf:"Sfântul Arhanghel Gavriil"},
+  "04-23":{de:"de Sfântul Gheorghe",sf:"Sfântul Mare Mucenic Gheorghe"},
+  "04-25":{de:"de Sfântul Marcu",sf:"Sfântul Evanghelist Marcu"},
+  "05-04":{de:"de Sfânta Pelaghia",sf:"Sfânta Pelaghia"},
+  "05-05":{de:"de Sfânta Irina",sf:"Sfânta Mare Muceniță Irina"},
+  "05-06":{de:"de Sfântul Iov",sf:"Sfântul Iov"},
+  "05-21":{de:"de Sfinții Constantin și Elena",sf:"Sfinții Împărați Constantin și Elena"},
+  "06-15":{de:"de Fericitul Augustin",sf:"Fericitul Augustin"},
+  "06-21":{de:"de Sfântul Iulian",sf:"Sfântul Mucenic Iulian"},
+  "06-24":{de:"de Sânziene",sf:"Sfântul Ioan Botezătorul"},
+  "06-29":{de:"de Sfinții Petru și Pavel",sf:"Sfinții Apostoli Petru și Pavel"},
+  "07-01":{de:"de Sfinții Cosma și Damian",sf:"Sfinții Doctori Cosma și Damian"},
+  "07-08":{de:"de Sfântul Procopie",sf:"Sfântul Mare Mucenic Procopie"},
+  "07-11":{de:"de Sfânta Eufimia",sf:"Sfânta Eufimia"},
+  "07-15":{de:"de Sfântul Vladimir",sf:"Sfântul Cneaz Vladimir"},
+  "07-17":{de:"de Sfânta Marina",sf:"Sfânta Mare Muceniță Marina"},
+  "07-18":{de:"de Sfântul Emilian",sf:"Sfântul Mucenic Emilian"},
+  "07-19":{de:"de Sfânta Macrina",sf:"Sfânta Cuvioasă Macrina"},
+  "07-20":{de:"de Sfântul Ilie",sf:"Sfântul Proroc Ilie"},
+  "07-22":{de:"de Sfânta Maria Magdalena",sf:"Sfânta Maria Magdalena"},
+  "07-24":{de:"de Sfânta Cristina",sf:"Sfânta Muceniță Hristina"},
+  "07-25":{de:"de Sfânta Ana",sf:"Sfânta Ana"},
+  "07-27":{de:"de Sfântul Pantelimon",sf:"Sfântul Mare Mucenic Pantelimon"},
+  "08-15":{de:"de Sfânta Maria",sf:"Maica Domnului"},
+  "08-26":{de:"de Sfinții Adrian și Natalia",sf:"Sfinții Mucenici Adrian și Natalia"},
+  "08-27":{de:"de Sfântul Fanurie",sf:"Sfântul Mucenic Fanurie"},
+  "08-30":{de:"de Sfântul Alexandru",sf:"Sfântul Ierarh Alexandru"},
+  "09-08":{de:"de Sfânta Maria Mică",sf:"Maica Domnului"},
+  "09-09":{de:"de Sfinții Ioachim și Ana",sf:"Sfinții Ioachim și Ana"},
+  "09-13":{de:"de Sfântul Corneliu",sf:"Sfântul Corneliu Sutașul"},
+  "09-15":{de:"de Sfântul Nichita",sf:"Sfântul Mare Mucenic Nichita"},
+  "09-17":{de:"de Sfânta Sofia",sf:"Sfânta Muceniță Sofia"},
+  "09-25":{de:"de Sfânta Eufrosina",sf:"Sfânta Cuvioasă Eufrosina"},
+  "10-02":{de:"de Sfântul Ciprian",sf:"Sfântul Ciprian"},
+  "10-03":{de:"de Sfântul Dionisie",sf:"Sfântul Dionisie Areopagitul"},
+  "10-05":{de:"de Sfânta Haritina",sf:"Sfânta Muceniță Haritina"},
+  "10-06":{de:"de Sfântul Apostol Toma",sf:"Sfântul Apostol Toma"},
+  "10-07":{de:"de Sfântul Serghie",sf:"Sfântul Mucenic Serghie"},
+  "10-14":{de:"de Sfânta Parascheva",sf:"Sfânta Cuvioasă Parascheva"},
+  "10-15":{de:"de Sfântul Lucian",sf:"Sfântul Mucenic Lucian"},
+  "10-18":{de:"de Sfântul Luca",sf:"Sfântul Evanghelist Luca"},
+  "10-23":{de:"de Sfântul Iacob",sf:"Sfântul Apostol Iacob"},
+  "10-26":{de:"de Sfântul Dumitru",sf:"Sfântul Mare Mucenic Dimitrie"},
+  "11-01":{de:"de Sfinții Cosma și Damian",sf:"Sfinții Doctori Cosma și Damian"},
+  "11-08":{de:"de Sfinții Mihail și Gavriil",sf:"Sfinții Arhangheli Mihail și Gavriil"},
+  "11-09":{de:"de Sfântul Nectarie",sf:"Sfântul Ierarh Nectarie"},
+  "11-11":{de:"de Sfântul Mina",sf:"Sfântul Mare Mucenic Mina"},
+  "11-14":{de:"de Sfântul Filip",sf:"Sfântul Apostol Filip"},
+  "11-16":{de:"de Sfântul Matei",sf:"Sfântul Evanghelist Matei"},
+  "11-25":{de:"de Sfânta Ecaterina",sf:"Sfânta Mare Muceniță Ecaterina"},
+  "11-30":{de:"de Sfântul Andrei",sf:"Sfântul Apostol Andrei"},
+  "12-04":{de:"de Sfânta Varvara",sf:"Sfânta Mare Muceniță Varvara"},
+  "12-05":{de:"de Sfântul Sava",sf:"Sfântul Cuvios Sava"},
+  "12-06":{de:"de Sfântul Nicolae",sf:"Sfântul Ierarh Nicolae"},
+  "12-12":{de:"de Sfântul Spiridon",sf:"Sfântul Ierarh Spiridon"},
+  "12-13":{de:"de Sfânta Lucia",sf:"Sfânta Muceniță Lucia"},
+  "12-17":{de:"de Sfântul Daniel",sf:"Sfântul Proroc Daniel"},
+  "12-18":{de:"de Sfântul Sebastian",sf:"Sfântul Mucenic Sebastian"},
+  "12-20":{de:"de Sfântul Ignatie",sf:"Sfântul Ignatie Teoforul"},
+  "12-21":{de:"de Sfânta Iuliana",sf:"Sfânta Muceniță Iuliana"},
+  "12-22":{de:"de Sfânta Anastasia",sf:"Sfânta Mare Muceniță Anastasia"},
+  "12-24":{de:"de Sfânta Eugenia",sf:"Sfânta Muceniță Eugenia"},
+  "12-25":{de:"de Crăciun",sf:null},
+  "12-27":{de:"de Sfântul Ștefan",sf:"Sfântul Arhidiacon Ștefan"},
+  "12-31":{de:"de Sfânta Melania",sf:"Sfânta Cuvioasă Melania"},
+  "P-43":{de:"de Sfântul Toader",sf:"Sfântul Mare Mucenic Teodor Tiron"},
+  "P-7":{de:"de Florii",sf:null},
+  "P+7":{de:"de Duminica Tomii",sf:"Sfântul Apostol Toma"}
+};
+const NAMEDAYS = {
+  vasile:["01-01"],vasilica:["01-01"],vasilica_:["01-01"],
+  ion:["01-07"],ioan:["01-07"],ionel:["01-07"],ionut:["01-07"],ionela:["01-07"],ioana:["01-07"],ionica:["01-07"],nelu:["01-07"],ianis:["01-07"],
+  tatiana:["01-12"],antonie:["01-17"],anton:["01-17"],antonia:["01-17"],atanasie:["01-18"],tanase:["01-18"],xenia:["01-24"],
+  grigore:["01-25"],grigorie:["01-25"],trifon:["02-01"],simion:["02-03"],simeon:["02-03"],simona:["02-03"],
+  haralambie:["02-10"],haralamb:["02-10"],gherasim:["03-04"],alexie:["03-17"],
+  gheorghe:["04-23"],george:["04-23"],georgel:["04-23"],georgiana:["04-23"],georgeta:["04-23"],gica:["04-23"],gigel:["04-23"],
+  marcu:["04-25"],pelaghia:["05-04"],irina:["05-05"],irinel:["05-05"],iov:["05-06"],
+  constantin:["05-21"],costel:["05-21"],costica:["05-21"],costin:["05-21"],elena:["05-21"],ileana:["05-21"],lenuta:["05-21"],
+  augustin:["06-15"],iulian:["06-21"],sanziana:["06-24"],
+  petru:["06-29"],petre:["06-29"],petrica:["06-29"],petruta:["06-29"],paul:["06-29"],paula:["06-29"],pavel:["06-29"],paulina:["06-29"],
+  cosmin:["11-01","07-01"],cosma:["11-01","07-01"],damian:["11-01","07-01"],
+  procopie:["07-08"],eufimia:["07-11"],vladimir:["07-15"],marina:["07-17"],emilian:["07-18"],macrina:["07-19"],
+  ilie:["07-20"],iliuta:["07-20"],magdalena:["07-22"],madalina:["07-22"],cristina:["07-24","12-25"],
+  ana:["07-25","09-09"],anca:["07-25","09-09"],anuta:["07-25","09-09"],anisoara:["07-25","09-09"],anica:["07-25","09-09"],
+  pantelimon:["07-27"],
+  maria:["08-15","09-08"],marian:["08-15"],mariana:["08-15"],marioara:["08-15"],maricica:["08-15"],mariuca:["08-15"],mara:["08-15"],
+  adrian:["08-26"],adriana:["08-26"],natalia:["08-26"],fanurie:["08-27"],
+  alexandru:["08-30"],alexandra:["08-30"],sandu:["08-30"],sandra:["08-30"],
+  ioachim:["09-09"],corneliu:["09-13"],cornel:["09-13"],cornelia:["09-13"],nichita:["09-15"],sofia:["09-17"],eufrosina:["09-25"],
+  ciprian:["10-02"],dionisie:["10-03"],haritina:["10-05"],toma:["P+7","10-06"],serghie:["10-07"],sergiu:["10-07"],
+  parascheva:["10-14"],paraschiva:["10-14"],lucian:["10-15"],luciana:["10-15"],luca:["10-18"],iacob:["10-23"],
+  dumitru:["10-26"],dimitrie:["10-26"],dumitrita:["10-26"],mitica:["10-26"],
+  mihai:["11-08"],mihail:["11-08"],mihaela:["11-08"],mihaiela:["11-08"],mihaita:["11-08"],gabriel:["11-08","03-26"],gabriela:["11-08","03-26"],gavril:["11-08","03-26"],
+  nectarie:["11-09"],mina:["11-11"],filip:["11-14"],matei:["11-16"],
+  ecaterina:["11-25"],catalina:["11-25"],catalin:["11-25"],
+  andrei:["11-30"],andreea:["11-30"],andra:["11-30"],
+  varvara:["12-04"],barbara:["12-04"],sava:["12-05"],
+  nicolae:["12-06"],neculai:["12-06"],nicu:["12-06"],nicusor:["12-06"],nicoleta:["12-06"],niculina:["12-06"],
+  spiridon:["12-12"],lucia:["12-13"],daniel:["12-17"],daniela:["12-17"],dan:["12-17"],dana:["12-17"],sebastian:["12-18"],
+  ignat:["12-20"],ignatie:["12-20"],iuliana:["12-21"],anastasia:["12-22"],eugenia:["12-24"],eugen:["12-24"],
+  cristian:["12-25"],cristi:["12-25"],
+  stefan:["12-27"],stefania:["12-27"],stefana:["12-27"],fanel:["12-27"],fanica:["12-27"],melania:["12-31"],
+  teodor:["P-43"],tudor:["P-43"],teodora:["P-43"],tudora:["P-43"],
+  florin:["P-7"],florina:["P-7"],florentina:["P-7"],florica:["P-7"],floarea:["P-7"],viorica:["P-7"],viorel:["P-7"],
+  liliana:["P-7"],crina:["P-7"],camelia:["P-7"],violeta:["P-7"],margareta:["P-7"],narcisa:["P-7"],iasmina:["P-7"]
+};
+
+
+/* ================= PASCALIA, POSTURI, ONOMASTICĂ ================= */
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const mdKey=d=>`${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const _paschaCache={};
+function pascha(y){ // Paștele ortodox (calcul iulian + diferența față de calendarul gregorian)
+  if(_paschaCache[y]) return _paschaCache[y];
+  const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7;
+  const m=Math.floor((d+e+114)/31), day=((d+e+114)%31)+1;
+  const shift=y>=2100?14:13;
+  return _paschaCache[y]=new Date(y,m-1,day+shift);
+}
+function mosiToamna(y){ const d=new Date(y,9,26); return addDays(d,-(((d.getDay()+1)%7)||7)); }
+function fixedSaint(d){
+  const m=d.getMonth()+1, dd=d.getDate();
+  let s=SF[m][dd-1];
+  if(m===2 && dd===28 && isLeap(d.getFullYear())) s="N|Sf. Cuv. Vasile Mărturisitorul";
+  const [mark,text]=s.split("|"); return {mark,text};
+}
+function mobileFeasts(d){
+  const P=pascha(d.getFullYear()), off=dayDiff(P,d), out=[];
+  for(const [o,mark,text,flag] of MOBILE) if(o===off) out.push({mark,text,mosi:flag==="mosi"});
+  if(sameDay(d,mosiToamna(d.getFullYear()))) out.push({mark:"",text:"Sâmbăta morților (Moșii de toamnă)",mosi:true});
+  return out;
+}
+function fastInfo(d){
+  const y=d.getFullYear(), P=pascha(y), off=dayDiff(P,d), k=mdKey(d), wd=d.getDay(), m=d.getMonth(), dd=d.getDate();
+  const fx=fixedSaint(d), mob=mobileFeasts(d);
+  const red = fx.mark==="R" || mob.some(x=>x.mark==="R");
+  const weekend = wd===6||wd===0;
+  const H=t=>({t,lvl:0}), F=(t,l=2)=>({t,lvl:l});
+  if(off>=0&&off<=6) return H("Harți – Săptămâna Luminată");
+  if(off>=50&&off<=55) return H("Harți – săptămâna după Rusalii");
+  if(off>=-69&&off<=-64) return H("Harți – săptămâna Vameșului și a Fariseului");
+  if((m===11&&dd>=25)||(m===0&&dd<=4)) return H("Harți – de la Crăciun la Bobotează");
+  if(k==="01-05") return F("Post – Ajunul Bobotezei");
+  if(k==="01-06") return H("Harți – Boboteaza");
+  if(off>=-55&&off<=-50) return F("Săptămâna albă – fără carne",1);
+  if(off>=-48&&off<=-1){
+    if(off===-7) return F("Post – dezlegare la pește (Floriile)",1);
+    if(k==="03-25" && off<-7) return F("Post – dezlegare la pește (Buna Vestire)",1);
+    if(off===-2) return F("Post negru – ajunare, după putere",3);
+    if(off===-1) return F("Post aspru – Sâmbăta Mare");
+    if(weekend) return F("Postul Mare – dezlegare la ulei și vin");
+    return F("Postul Mare");
+  }
+  const apStart=addDays(P,57), apEnd=new Date(y,5,28);
+  if(d>=apStart && d<=apEnd){
+    if(weekend||k==="06-24") return F("Postul Sf. Apostoli – dezlegare la pește",1);
+    if(wd===2||wd===4) return F("Postul Sf. Apostoli – dezlegare la ulei și vin");
+    return F("Postul Sf. Apostoli Petru și Pavel");
+  }
+  if(m===7 && dd<=14){
+    if(k==="08-06") return F("Post – dezlegare la pește (Schimbarea la Față)",1);
+    if(weekend) return F("Postul Adormirii – dezlegare la ulei și vin");
+    return F("Postul Adormirii Maicii Domnului");
+  }
+  if((m===10&&dd>=15)||(m===11&&dd<=24)){
+    if(k==="12-24") return F("Post – Ajunul Crăciunului");
+    if(k==="11-21"||k==="12-06"||k==="11-30") return F("Postul Crăciunului – dezlegare la pește",1);
+    if(weekend && !(m===11&&dd>=20)) return F("Postul Crăciunului – dezlegare la pește",1);
+    if(wd===2||wd===4) return F("Postul Crăciunului – dezlegare la ulei și vin");
+    return F("Postul Nașterii Domnului");
+  }
+  if(k==="08-29"||k==="09-14") return F(weekend?"Post – dezlegare la ulei și vin":"Post");
+  if(wd===3||wd===5) return red ? F("Dezlegare la pește",1) : F(wd===3?"Post (miercurea)":"Post (vinerea)");
+  return null;
+}
+function churchDay(d){
+  const fx=fixedSaint(d), mob=mobileFeasts(d);
+  const marks=[fx.mark,...mob.map(x=>x.mark)];
+  const mark=marks.includes("R")?"R":(marks.includes("N")?"N":"");
+  return {fixed:fx, mobile:mob, mark, mosi:mob.some(x=>x.mosi), fast:fastInfo(d)};
+}
+
+/* ---- onomastică ---- */
+function nameTokens(p){ return [...new Set(norm(p.prenume).split(/[\s\-]+/).filter(Boolean))]; }
+function nameCodes(p){ const s=new Set(); nameTokens(p).forEach(t=>(NAMEDAYS[t]||[]).forEach(c=>s.add(c))); return [...s]; }
+function codeDate(code,y){
+  if(code[0]==="P") return addDays(pascha(y),parseInt(code.slice(1),10));
+  const [mm,dd]=code.split("-").map(Number); return new Date(y,mm-1,dd);
+}
+function nextNameDays(p,from=TODAY){
+  return nameCodes(p).map(code=>{
+    let d=codeDate(code,from.getFullYear()); if(d<from) d=codeDate(code,from.getFullYear()+1);
+    return {code,date:d,days:dayDiff(from,d),feast:NAME_FEASTS[code]};
+  }).sort((a,b)=>a.days-b.days);
+}
+function nameDaysOn(d,list=people){
+  const out=[];
+  for(const p of list){ for(const code of nameCodes(p)){ if(sameDay(codeDate(code,d.getFullYear()),d)) out.push({p,code,feast:NAME_FEASTS[code]}); } }
+  return out;
+}
+
+/* ---- persoane adormite ---- */
+const isDec = p => !!p.deces;
+function decInfo(p){
+  const b=parse(p.data), x=parse(p.deces);
+  const birth=new Date(b.y,b.m-1,b.d), death=new Date(x.y,x.m-1,x.d);
+  let ageAtDeath=x.y-b.y-((x.m<b.m||(x.m===b.m&&x.d<b.d))?1:0);
+  return {birth,death,ageAtDeath};
+}
+function addMonths(d,n){ const r=new Date(d.getFullYear(),d.getMonth()+n,d.getDate()); if(r.getDate()!==d.getDate()) return new Date(r.getFullYear(),r.getMonth(),0); return r; }
+// evenimentele de pomenire ale unei persoane adormite, în intervalul [from, from+days]
+function memorialEvents(p,from=TODAY,days=365){
+  if(!isDec(p)) return [];
+  const {birth,death}=decInfo(p), to=addDays(from,days), out=[];
+  const push=(date,kind,n,label)=>{ if(date>=from && date<=to) out.push({p,date,kind,n,label,days:dayDiff(from,date)}); };
+  // zi de naștere („ar fi împlinit”)
+  for(const y of [from.getFullYear(),from.getFullYear()+1]){ const d=bdayIn(birth.getMonth()+1,birth.getDate(),y); push(d,"nastere",y-birth.getFullYear(),`ar fi împlinit ${ani(y-birth.getFullYear())}`); }
+  // parastase tradiționale
+  [[3,"d","3 zile"],[9,"d","9 zile"],[40,"d","40 de zile"],[3,"m","3 luni"],[6,"m","6 luni"],[9,"m","9 luni"]].forEach(([n,u,l])=>{
+    const d=u==="d"?addDays(death,n-1):addMonths(death,n); push(d,"parastas",n,`${l} de la trecerea la Domnul`);
+  });
+  // comemorare anuală
+  for(const y of [from.getFullYear(),from.getFullYear()+1]){ const n=y-death.getFullYear(); if(n>=1){ const d=bdayIn(death.getMonth()+1,death.getDate(),y); push(d,"deces",n,`${n===1?"un an":ani(n)} de la trecerea la Domnul`); } }
+  return out.sort((a,b)=>a.date-b.date);
+}
+function mosiDates(y){ const P=pascha(y); return [addDays(P,-57),addDays(P,48),mosiToamna(y)]; }
+function nextMosi(from=TODAY){
+  const all=[...mosiDates(from.getFullYear()),...mosiDates(from.getFullYear()+1)].filter(d=>d>=from).sort((a,b)=>a-b);
+  const d=all[0]; const name=["Moșii de iarnă","Moșii de vară","Moșii de toamnă"][[...mosiDates(d.getFullYear())].findIndex(x=>sameDay(x,d))];
+  return {date:d,name,days:dayDiff(from,d)};
+}
+
+/* ---- legături între persoane adormite și persoanele în viață ---- */
+const POSSESSIVE={mama:"mama ta",tata:"tatăl tău",sot:"soțul tău",sotie:"soția ta",fiu:"fiul tău",fiica:"fiica ta",frate:"fratele tău",sora:"sora ta",
+  bunic:"bunicul tău",bunica:"bunica ta",nepot:"nepotul tău",nepoata:"nepoata ta",unchi:"unchiul tău",matusa:"mătușa ta",var:"vărul tău",verisoara:"verișoara ta",
+  cumnat:"cumnatul tău",cumnata:"cumnata ta",socru:"socrul tău",soacra:"soacra ta",ginere:"ginerele tău",nora:"nora ta",nas:"nașul tău",nasa:"nașa ta",fin:"finul tău",fina:"fina ta"};
+function linksOf(dec){ return (dec.links||[]).map(l=>({...l,person:people.find(x=>x.id===l.id)})).filter(l=>l.person); }
+function linkedDeceased(liv){ const out=[]; for(const d of people){ if(!isDec(d)) continue; for(const l of (d.links||[])) if(l.id===liv.id) out.push({dec:d,rel:l.rel}); } return out; }
+function linkRelLabel(rel,dec){ if(!rel||!REL[rel]) return "persoană dragă"; return dec.gen==="F"?REL[rel].f:REL[rel].m; }
+
+/* ---- texte de pomenire (diferite în fiecare an) ---- */
+function makeMemorial(p,ev,variant=0){
+  const F=p.gen==="F", g=(m,f)=>F?f:m, N=`${tc(p.prenume)} ${tc(p.nume)}`, Y=ev.date.getFullYear();
+  const pick=(a,salt)=>a[(hash(p.id+"|m|"+salt)+Y+variant*3)%a.length];
+  let open;
+  if(ev.kind==="nastere") open=pick([`Astăzi, ${N} ar fi împlinit ${ani(ev.n)}.`,`Azi ne gândim cu drag la ${N}, care ar fi împlinit ${ani(ev.n)}.`,`${ani(ev.n)} s-ar fi împlinit astăzi pentru ${N}.`],"o");
+  else if(ev.kind==="deces") open=pick([`Se ${ev.n===1?"împlinește un an":"împlinesc "+ani(ev.n)} de când ${N} a plecat la Domnul.`,`Astăzi se ${ev.n===1?"împlinește un an":"împlinesc "+ani(ev.n)} de când ne-a părăsit ${N}.`,`${ev.n===1?"Un an":ani(ev.n)} fără ${N}, dar cu ${g("el","ea")} mereu în suflet.`],"o");
+  else if(ev.kind==="parastas") open=`Astăzi se împlinesc ${ev.label.replace(" de la trecerea la Domnul","")} de când ${N} a plecat la Domnul.`;
+  else open=pick([`De ${ev.name||"Moși"}, ne amintim cu recunoștință de ${N}.`,`În această Sâmbătă a morților, aprindem o lumânare pentru ${N}.`],"o");
+  const mid=[
+    `Îi purtăm vie recunoștință pentru tot binele pe care ni l-a dăruit.`,
+    `Amintirea ${g("lui","ei")} rămâne vie în inimile noastre.`,
+    `Ne lipsește în fiecare zi, dar ${g("îl","o")} purtăm mereu în gând și în rugăciune.`,
+    `Tot ce ne-a învățat și tot binele pe care l-a făcut trăiesc mai departe prin noi.`,
+    `Bunătatea și căldura ${g("lui","ei")} ne însoțesc și astăzi.`,
+    `Îi mulțumim pentru dragostea, sfaturile și exemplul ${g("lui","ei")}.`,
+    `Rugăciunea noastră ${g("îl","o")} însoțește mereu.`
+  ];
+  const close=[
+    `Dumnezeu ${g("să-l","s-o")} odihnească în pace!`,
+    `Veșnica ${g("lui","ei")} pomenire!`,
+    `Lumină veșnică și odihnă sufletului său!`,
+    `Dumnezeu ${g("să-l","s-o")} așeze în ceata drepților!`,
+    `Odihnește, Doamne, sufletul ${g("robului Tău","roabei Tale")} ${tc(p.prenume.split(/\s+/)[0])}!`
+  ];
+  return `🕯️ ${open} ${pick(mid,"mid")} ${pick(close,"cl")}`;
+}
+// mesaj de sprijin pentru persoana în viață legată de cel adormit
+function makeSupport(liv,dec,rel,ev,variant=0){
+  const N=callName(liv), D=tc(dec.prenume.split(/\s+/)[0]), gd=(m,f)=>dec.gen==="F"?f:m;
+  const who = POSSESSIVE[rel] ? `${POSSESSIVE[rel]}, ${D},` : `${D}`;
+  const Y=ev.date.getFullYear(); const pick=(a,s)=>a[(hash(liv.id+dec.id+s)+Y+variant*3)%a.length];
+  let what;
+  if(ev.kind==="nastere") what=`astăzi ${who} ar fi împlinit ${ani(ev.n)}.`;
+  else if(ev.kind==="deces") what=`astăzi se ${ev.n===1?"împlinește un an":"împlinesc "+ani(ev.n)} de când ${who} a plecat la Domnul.`;
+  else if(ev.kind==="parastas") what=`astăzi se împlinesc ${ev.label.replace(" de la trecerea la Domnul","")} de când ${who} a plecat la Domnul.`;
+  else what=`azi, de ${ev.name||"Moși"}, ${gd("îl","o")} pomenim și pe ${D}.`;
+  const mid=pick([`Mă gândesc la tine și ${gd("îl","o")} pomenesc cu drag.`,`Sunt alături de tine cu gândul și cu rugăciunea.`,`Îți trimit o îmbrățișare și un gând bun.`],"m");
+  const end=pick([`Dumnezeu ${gd("să-l","s-o")} odihnească în pace!`,`Veșnica ${gd("lui","ei")} pomenire!`,`Lumină și odihnă sufletului său!`],"e");
+  return `Dragă ${N}, ${what} ${mid} ${end}`;
+}
+
+/* ---- urări de ziua numelui (diferite în fiecare an) ---- */
+function makeNameDayWish(p,code,variant=0){
+  const VOC={mama:"mamă",tata:"tată",bunica:"bunico",bunic:"bunicule",nasa:"nașă",nas:"nașule"};
+  const N=VOC[p.rel]||callName(p), f=NAME_FEASTS[code]||{de:"",sf:null}, Y=codeDate(code,TODAY.getFullYear())<TODAY?TODAY.getFullYear()+1:TODAY.getFullYear();
+  const pick=(a,s)=>a[(hash(p.id+"|n|"+s)+Y+variant*3)%a.length];
+  const open=pick([`La mulți ani de ziua numelui, ${N}!`,`${N}, azi e ziua ta onomastică. La mulți ani!`,`Cu ocazia zilei numelui, îți doresc din suflet La mulți ani, ${N}!`,`Un „La mulți ani!” cald ${f.de}, ${N}!`,`${N}, ${f.de} îți trimit cele mai frumoase gânduri. La mulți ani!`],"o");
+  const withSf=f.sf?[`${f.sf} să te ocrotească și să-ți lumineze drumul.`,`Să ai parte de sănătate, liniște și bucurii, iar ${f.sf} să-ți fie mereu aproape.`,`Fie ca ${f.sf} să-ți vegheze casa și pașii.`]:[];
+  const gen=[`Să-ți poarte numele noroc și să te bucuri de oameni dragi alături.`,`Îți doresc să ai mereu inima plină de lumină și credință.`,`Să ai un an cu împliniri, pace în suflet și zâmbete la tot pasul.`,`Să ai un an plin de bucurii, iar tot ce începi să se împlinească.`];
+  const l1=pick(withSf.length?withSf:gen,"a"), l2=pick(gen.filter(x=>x!==l1),"b");
+  const close=pick([`Cu drag! 💐`,`Să ne trăiești! 🥂`,`Numai bine! ✨`,`Toate cele bune! 🌟`],"c");
+  let t=`${open} ${l1} ${l2} ${close}`; t=t.charAt(0).toLocaleUpperCase("ro-RO")+t.slice(1);
+  if(signature.trim()) t+=`\n— ${signature.trim()}`;
+  return t;
+}
+
+/* ---- export calendar (.ics), doar în versiunea independentă ---- */
+function buildICS(hour="09:00",before=true){
+  const [hh,mi]=hour.split(":"); const T=`T${hh}${mi}00`;
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//La multi ani//RO","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:La mulți ani 🎂"];
+  const escI=s=>String(s).replace(/\\/g,"\\\\").replace(/,/g,"\\,").replace(/;/g,"\\;").replace(/\n/g,"\\n");
+  const alarm=t=>["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${escI(t)}`,"TRIGGER:PT0M","END:VALARM"].concat(before?["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:Mâine: ${escI(t)}`,"TRIGGER:-P1D","END:VALARM"]:[]);
+  const ymd=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
+  let n=0;
+  const ev=(date,summary,rrule)=>{ n++; L.push("BEGIN:VEVENT",`UID:lma-${n}-${ymd(date)}@lamultiani`,`DTSTAMP:${ymd(new Date())}T000000Z`,`DTSTART:${ymd(date)}${T}`,"DURATION:PT30M",...(rrule?["RRULE:FREQ=YEARLY"]:[]),`SUMMARY:${escI(summary)}`,"TRANSP:TRANSPARENT",...alarm(summary),"END:VEVENT"); };
+  const y0=TODAY.getFullYear();
+  for(const p of people){
+    const nm=`${tc(p.prenume)} ${tc(p.nume)}`, b=parse(p.data);
+    if(isDec(p)){
+      ev(bdayIn(b.m,b.d,y0),`🕯️ ${nm} — zi de naștere (pomenire)`,true);
+      const x=parse(p.deces); ev(new Date(y0,x.m-1,x.d),`🕯️ Comemorare: ${nm}`,true);
+      memorialEvents(p,TODAY,400).filter(e=>e.kind==="parastas").forEach(e=>ev(e.date,`🕯️ Parastas ${e.label.replace(" de la trecerea la Domnul","")}: ${nm}`,false));
+    } else {
+      ev(bdayIn(b.m,b.d,y0),`🎂 La mulți ani, ${nm}!`,true);
+      for(const code of nameCodes(p)){
+        if(code[0]==="P"){ for(let y=y0;y<y0+10;y++) ev(codeDate(code,y),`📛 Ziua numelui: ${nm} (${NAME_FEASTS[code].de.replace(/^de /,"")})`,false); }
+        else ev(codeDate(code,y0),`📛 Ziua numelui: ${nm} (${NAME_FEASTS[code].de.replace(/^de /,"")})`,true);
+      }
+    }
+  }
+  for(let y=y0;y<y0+5;y++) mosiDates(y).forEach((d,i)=>ev(d,`🕯️ ${["Moșii de iarnă","Moșii de vară","Moșii de toamnă"][i]} — pomenirea celor adormiți`,false));
+  L.push("END:VCALENDAR");
+  const enc=new TextEncoder(), out=[];
+  for(const line of L){ let cur="", bytes=0, first=true;
+    for(const ch of line){ const nb=enc.encode(ch).length; if(bytes+nb>(first?73:72)){ out.push((first?"":" ")+cur); cur=""; bytes=0; first=false; } cur+=ch; bytes+=nb; }
+    out.push((first?"":" ")+cur); }
+  return out.join("\r\n")+"\r\n";
+}
 
 /* ================= GENERATOR DE URĂRI ================= */
 function makeWish(p, variant=0){
@@ -686,30 +1199,71 @@ const ICON_COPY=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const ICON_DICE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>`;
 const ICON_WA=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.7.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>`;
 
-function wishBlock(p, id){
-  const w=makeWish(p, variants[p.id]||0);
-  return `<div class="wish" id="w_${id}">${esc(w).replace(/\n/g,"<br>")}</div>
+/* ================= BLOCURI DE TEXT (urări, pomeniri, mesaje) ================= */
+const TEXTGEN={};
+let tbSeq=0;
+function textBlock(key,gen,opts={}){
+  TEXTGEN[key]=gen;
+  const v=variants[key]||0, t=gen(v), bid="tb"+(++tbSeq);
+  const cls=opts.memorial?"wish memo":"wish";
+  return `<div class="${cls}" id="${bid}">${esc(t).replace(/\n/g,"<br>")}</div>
   <div class="actions">
-    <button class="btn primary" data-act="copy" data-id="${p.id}">${ICON_COPY}Copiază</button>
-    <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(w)}" data-wa="${p.id}">${ICON_WA}WhatsApp</a>
-    <button class="btn" data-act="reroll" data-id="${p.id}" data-target="w_${id}">${ICON_DICE}Altă urare</button>
+    <button class="btn ${opts.memorial?"":"primary"}" data-act="tcopy" data-key="${key}">${ICON_COPY}Copiază</button>
+    <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}" data-wakey="${key}">${ICON_WA}WhatsApp</a>
+    <button class="btn" data-act="treroll" data-key="${key}" data-target="${bid}">${ICON_DICE}${opts.label||(opts.memorial?"Alt text":"Altă urare")}</button>
+  </div>`;
+}
+function wishBlock(p){ return textBlock("w|"+p.id, v=>makeWish(p,v)); }
+function nameDayBlock(p,code){ return textBlock("n|"+p.id+"|"+code, v=>makeNameDayWish(p,code,v)); }
+function memorialBlock(ev){ return textBlock("m|"+ev.p.id+"|"+ev.kind+"|"+ev.n, v=>makeMemorial(ev.p,ev,v),{memorial:true}); }
+function supportBlock(liv,dec,rel,ev){ return textBlock("s|"+liv.id+"|"+dec.id+"|"+ev.kind, v=>makeSupport(liv,dec,rel,ev,v),{label:"Alt mesaj"}); }
+
+const CROSS = mark => mark==="R" ? `<span class="cross red" title="Cruce roșie">✚</span>` : mark==="N" ? `<span class="cross blk" title="Cruce neagră">✚</span>` : "";
+const OFFICIAL_URL="https://calendar.patriarhia.ro/";
+function fastPill(f){ if(!f) return `<span class="fast none">Fără post</span>`; const c=["harti","peste","post","negru"][f.lvl]; const ic=["🍽️","🐟","🌿","⚫"][f.lvl]; return `<span class="fast ${c}">${ic} ${esc(f.t)}</span>`; }
+function churchCardHTML(d,full=false){
+  const c=churchDay(d);
+  const lines=[`<div class="ch-line main">${CROSS(c.fixed.mark)}<span>${esc(c.fixed.text)}</span></div>`]
+    .concat(c.mobile.map(m=>`<div class="ch-line mob">${CROSS(m.mark)}<span>${m.mosi?"🕯️ ":""}${esc(m.text)}</span></div>`));
+  return `<div class="church${c.mark==="R"?" redday":""}">
+    <div class="ch-top"><span class="ch-tag">☦︎ ${full?`${WDAYS[d.getDay()]}, ${fmtDate(d)}`:"Astăzi în calendarul ortodox"}</span></div>
+    ${lines.join("")}
+    <div class="ch-fast">${fastPill(c.fast)}</div>
+    <a class="btn ch-read" target="_blank" rel="noopener" href="${OFFICIAL_URL}">📖 Citește conținutul zilei pe calendar.patriarhia.ro</a>
+    <div class="ch-note">Sfinții și rânduiala postului sunt orientative. Calendarul oficial complet e pe site-ul Patriarhiei Române.</div>
   </div>`;
 }
 
+/* ================= FILE (Acasă / Calendar / Persoane) ================= */
+let TAB="acasa", calMonth=null;
+function setTab(t,push=true){
+  TAB=t; document.body.dataset.tab=t;
+  document.querySelectorAll(".tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  if(t==="calendar") renderCalendar();
+  if(push){ try{ history.replaceState(null,"",t==="acasa"?location.pathname+location.search:"#"+t); }catch(e){} }
+  scrollTo({top:0,behavior:"instant"});
+}
+addEventListener("hashchange",()=>{ const h=location.hash.slice(1); if(["calendar","persoane"].includes(h)) setTab(h,false); else setTab("acasa",false); });
+
+/* ================= ACASĂ ================= */
 function render(){
-  TODAY=todayDate();
-  const all=people.map(p=>({p,i:info(p)})).sort((a,b)=>a.i.days-b.i.days || a.p.nume.localeCompare(b.p.nume,"ro"));
+  TODAY=todayDate(); tbSeq=0;
+  const living=people.filter(p=>!isDec(p)), dec=people.filter(isDec);
+  const all=living.map(p=>({p,i:info(p)})).sort((a,b)=>a.i.days-b.i.days || a.p.nume.localeCompare(b.p.nume,"ro"));
   const todays=all.filter(x=>x.i.isToday);
   const month=all.filter(x=>x.i.m-1===TODAY.getMonth());
   const nextUp=all.find(x=>!x.i.isToday);
+  const ndToday=nameDaysOn(TODAY,living);
+  const memToday=dec.flatMap(p=>memorialEvents(p,TODAY,0));
+  const cdToday=churchDay(TODAY);
+  const mosiToday=cdToday.mosi;
 
   $("#todayLbl").textContent=`${WDAYS[TODAY.getDay()]}, ${fmtDate(TODAY)}`;
   $("#stats").innerHTML=`
-    <div class="stat"><b>${people.length}</b><span>persoane în listă</span></div>
+    <div class="stat"><b>${living.length}</b><span>persoane${dec.length?` · 🕯️ ${dec.length}`:" în listă"}</span></div>
     <div class="stat"><b>${month.length}</b><span>aniversări în ${MONTHS[TODAY.getMonth()]}</span></div>
     <div class="stat"><b>${todays.length?"AZI":(nextUp?nextUp.i.days:"–")}</b><span>${todays.length?"e zi de sărbătoare!":"zile până la următoarea"}</span></div>`;
 
-  // HERO
   let h="";
   if(!people.length){
     h=`<div class="hero calm"><div class="hero-in">${CAKE}<span class="hero-tag"><i></i>Bun venit</span>
@@ -719,13 +1273,20 @@ function render(){
         <input type="file" id="jsonFileHero" class="vh" accept=".json,application/json,text/plain">
         <button class="btn" data-act="add">➕ Adaugă persoană</button>
       </div></div></div>`;
-  } else if(todays.length){
+  } else if(todays.length || ndToday.length){
     h=`<div class="hero"><div class="hero-in">${CAKE}<span class="hero-tag"><i></i>Astăzi sărbătorim</span>`;
-    todays.forEach(({p,i},k)=>{
-      h+=`<div class="celebrant" style="margin-top:${k?16:18}px">
-        <div class="cname">${esc(tc(p.prenume))} ${esc(tc(p.nume))}<small>${relLabel(p)?relPill(p)+"<br>":""}${p.gen==="F"?"Născută":"Născut"} pe ${fmtDate(i.birth)} · ${zodiac(i.m,i.d)}</small></div>
+    let k=0;
+    todays.forEach(({p,i})=>{
+      h+=`<div class="celebrant" style="margin-top:${k++?16:18}px">
+        <div class="cname">${esc(tc(p.prenume))} ${esc(tc(p.nume))}<small>${relLabel(p)?relPill(p)+"<br>":""}🎂 Zi de naștere · ${p.gen==="F"?"născută":"născut"} pe ${fmtDate(i.birth)}</small></div>
         <div class="agebig"><b>${i.turning}</b><span>${i.turning===1?"an":(i.turning%100>=20||i.turning%100===0?"de ani":"ani")} împliniți azi</span></div>
-        ${wishBlock(p,"h"+k)}
+        ${wishBlock(p)}
+      </div>`;
+    });
+    ndToday.forEach(({p,code,feast})=>{
+      h+=`<div class="celebrant" style="margin-top:${k++?16:18}px">
+        <div class="cname">${esc(tc(p.prenume))} ${esc(tc(p.nume))}<small>${relLabel(p)?relPill(p)+"<br>":""}📛 Ziua numelui · ${esc(feast.de.replace(/^de /,""))}</small></div>
+        ${nameDayBlock(p,code)}
       </div>`;
     });
     h+=`<div class="actions" style="margin-top:16px"><button class="btn gold" data-act="party">🎉 Sărbătorește${song?" cu muzică":""}</button>${song?`<button class="btn" data-act="playsong">🎵 Doar melodia</button>`:""}</div></div></div>`;
@@ -737,23 +1298,52 @@ function render(){
         <small>${relLabel(p)?relPill(p)+"<br>":""}${WDAYS[i.next.getDay()]}, ${i.next.getDate()} ${MONTHS[i.next.getMonth()]} · împlinește ${ani(i.turning)}</small></div>
       <div class="actions" style="margin-top:14px"><button class="btn primary" data-act="open" data-id="${p.id}">Vezi urarea pregătită</button></div>`;
     const recent=all.filter(x=>x.i.since>0 && x.i.since<=7).sort((a,b)=>a.i.since-b.i.since);
-    if(recent.length){
-      h+=`<div class="recent">Zilele trecute: ${recent.map(({p,i})=>`<button data-act="open" data-id="${p.id}">${esc(callName(p))} ${esc(tc(p.nume))}</button> (${i.since===1?"ieri":"acum "+zile(i.since)})`).join(", ")}</div>`;
-    }
+    if(recent.length) h+=`<div class="recent">Zilele trecute: ${recent.map(({p,i})=>`<button data-act="open" data-id="${p.id}">${esc(callName(p))} ${esc(tc(p.nume))}</button> (${i.since===1?"ieri":"acum "+zile(i.since)})`).join(", ")}</div>`;
     h+=`</div></div>`;
+  }
+  // pomeniri de azi
+  if(memToday.length || (mosiToday && dec.length)){
+    h+=`<div class="memo-card"><div class="candle-wrap">${CANDLE}</div><span class="hero-tag memo"><i></i>${mosiToday?"Sâmbăta morților · pomenire":"Astăzi pomenim"}</span>`;
+    const evs=memToday.length?memToday:dec.map(p=>({p,date:TODAY,kind:"mosi",n:0,name:cdToday.mobile.find(m=>m.mosi).text.match(/\((.+)\)/)?.[1]||"Moși",label:"",days:0}));
+    if(mosiToday && memToday.length) dec.filter(p=>!memToday.some(e=>e.p.id===p.id)).forEach(p=>evs.push({p,date:TODAY,kind:"mosi",n:0,name:"Moși",label:"",days:0}));
+    evs.forEach((ev,k)=>{
+      const di=decInfo(ev.p);
+      h+=`<div class="celebrant memo" style="margin-top:${k?16:16}px">
+        <div class="cname">${esc(tc(ev.p.prenume))} ${esc(tc(ev.p.nume))}<small>🕯️ ${di.birth.getFullYear()} – ${di.death.getFullYear()} · ${esc(ev.kind==="mosi"?"pomenire de Moși":ev.label)}</small></div>
+        ${memorialBlock(ev)}
+        ${linksOf(ev.p).map(l=>`<div class="support"><div class="sup-h">💬 Un gând pentru ${esc(tc(l.person.prenume))} ${esc(tc(l.person.nume))} <span>· îi era ${esc(linkRelLabel(l.rel,ev.p).toLocaleLowerCase("ro-RO"))}</span></div>${supportBlock(l.person,ev.p,l.rel,ev)}</div>`).join("")}
+      </div>`;
+    });
+    h+=`</div>`;
   }
   $("#hero").innerHTML=h;
   const jh=$("#jsonFileHero");
   if(jh) jh.addEventListener("change",async e=>{ const file=e.target.files&&e.target.files[0]; if(!file) return; try{ askImport(parseImport(await file.text())); }catch(err){ toast("Fișierul nu conține o listă validă"); } });
 
-  // URMĂTOARELE 30 ZILE
-  const soon=all.filter(x=>!x.i.isToday && x.i.days<=30);
-  $("#upcomingWrap").innerHTML = soon.length ? `<div class="sec-h"><h2>În următoarele 30 de zile</h2><span>${soon.length}</span></div><div class="list">${soon.map((x,k)=>itemHTML(x,k)).join("")}</div>` : "";
+  $("#churchWrap").innerHTML=churchCardHTML(TODAY);
 
-  renderAll(all);
+  // următoarele 30 de zile: aniversări, onomastici, pomeniri
+  const soon=all.filter(x=>!x.i.isToday && x.i.days<=30);
+  const nd=[]; living.forEach(p=>nextNameDays(p).forEach(x=>{ if(x.days>0&&x.days<=30) nd.push({p,...x}); })); nd.sort((a,b)=>a.days-b.days);
+  const mem=dec.flatMap(p=>memorialEvents(p,addDays(TODAY,1),29)).sort((a,b)=>a.date-b.date);
+  const nm=nextMosi(addDays(TODAY,1));
+  let up="";
+  if(soon.length) up+=`<div class="sec-h"><h2>🎂 Zile de naștere – 30 de zile</h2><span>${soon.length}</span></div><div class="list">${soon.map((x,k)=>itemHTML(x,k)).join("")}</div>`;
+  if(nd.length) up+=`<div class="sec-h"><h2>📛 Ziua numelui – 30 de zile</h2><span>${nd.length}</span></div><div class="list">${nd.map((x,k)=>ndItemHTML(x,k)).join("")}</div>`;
+  if(mem.length || (dec.length && nm.days<=30)){
+    up+=`<div class="sec-h"><h2>🕯️ Pomeniri apropiate</h2><span>${mem.length}</span></div><div class="list">${mem.map((e,k)=>memItemHTML(e,k)).join("")}`;
+    if(dec.length && nm.days<=30) up+=`<button class="item memo-item" data-act="day" data-date="${isoOf(nm.date)}"><div class="av candle-av">🕯️</div><div class="meta"><div class="n">${esc(nm.name)}</div><div class="s">Sâmbăta morților · pomenirea tuturor celor adormiți</div></div><div class="right"><div class="d">${nm.date.getDate()} ${MON3[nm.date.getMonth()]}</div><span class="badge">în ${zile(nm.days)}</span></div></button>`;
+    up+=`</div>`;
+  }
+  $("#upcomingWrap").innerHTML=up;
+  renderAll();
+  if(TAB==="calendar") renderCalendar();
 }
+const isoOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const CANDLE=`<svg class="candle" viewBox="0 0 60 120" aria-hidden="true"><defs><radialGradient id="cg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/></radialGradient></defs><circle cx="30" cy="26" r="24" fill="url(#cg)"/><path class="flame" d="M30 8c6 9 7 16 0 22-7-6-6-13 0-22z" fill="#ffcf5c"/><path class="flame" d="M30 16c3 5 3 9 0 12-3-3-3-7 0-12z" fill="#fff6d6"/><rect x="27" y="30" width="6" height="6" rx="2" fill="#333"/><rect x="20" y="36" width="20" height="76" rx="5" fill="#f3ead2"/><rect x="20" y="36" width="6" height="76" rx="3" fill="#fff" opacity=".5"/></svg>`;
 
 function itemHTML({p,i},k=0){
+  if(isDec(p)) return decItemHTML(p,k);
   const cls=i.isToday?"badge now":(i.days<=7?"badge hot":"badge");
   const lbl=i.isToday?"AZI 🎉":(i.days===1?"mâine":"în "+zile(i.days));
   const sub=i.isToday?`împlinește azi ${ani(i.turning)}`:`${ani(i.ageNow)} · împlinește ${i.turning}`;
@@ -763,51 +1353,261 @@ function itemHTML({p,i},k=0){
     <div class="right"><div class="d">${i.d} ${MON3[i.m-1]}</div><span class="${cls}">${lbl}</span></div>
   </button>`;
 }
+function decItemHTML(p,k=0){
+  const di=decInfo(p), nx=memorialEvents(p,TODAY,366)[0];
+  return `<button class="item memo-item" data-act="open" data-id="${p.id}" style="animation-delay:${Math.min(k,14)*25}ms">
+    <div class="av candle-av">🕯️</div>
+    <div class="meta"><div class="n">${fullName(p)}</div>${relLabel(p)?`<div style="margin-top:4px">${relPill(p)}</div>`:""}<div class="s">${di.birth.getFullYear()} – ${di.death.getFullYear()}${nx?` · ${esc(nx.label)}`:""}</div></div>
+    <div class="right">${nx?`<div class="d">${nx.date.getDate()} ${MON3[nx.date.getMonth()]}</div><span class="badge">${nx.days===0?"azi":"în "+zile(nx.days)}</span>`:""}</div>
+  </button>`;
+}
+function ndItemHTML(x,k){
+  const {p,date,days,feast}=x;
+  return `<button class="item" data-act="open" data-id="${p.id}" style="animation-delay:${Math.min(k,14)*25}ms">
+    ${avatar(p)}
+    <div class="meta"><div class="n">${fullName(p)}</div><div class="s">📛 ${esc(feast.de.replace(/^de /,""))}</div></div>
+    <div class="right"><div class="d">${date.getDate()} ${MON3[date.getMonth()]}</div><span class="badge ${days<=7?"hot":""}">${days===1?"mâine":"în "+zile(days)}</span></div>
+  </button>`;
+}
+function memItemHTML(e,k){
+  return `<button class="item memo-item" data-act="open" data-id="${e.p.id}" style="animation-delay:${Math.min(k,14)*25}ms">
+    <div class="av candle-av">🕯️</div>
+    <div class="meta"><div class="n">${fullName(e.p)}</div><div class="s">${esc(e.label)}</div></div>
+    <div class="right"><div class="d">${e.date.getDate()} ${MON3[e.date.getMonth()]}</div><span class="badge">${e.days===1?"mâine":"în "+zile(e.days)}</span></div>
+  </button>`;
+}
 
-function renderAll(all){
-  all = all || people.map(p=>({p,i:info(p)})).sort((a,b)=>a.i.days-b.i.days);
+/* ================= TOATE PERSOANELE ================= */
+function renderAll(){
+  const all=people.map(p=>({p,i:info(p)})).sort((a,b)=>(isDec(a.p)-isDec(b.p)) || a.i.days-b.i.days);
   const q=norm($("#q").value.trim());
-  // filtre pe categorii
-  const counts={all:people.length,none:0}; Object.keys(CATS).forEach(c=>counts[c]=0);
-  people.forEach(p=>{ const c=relCat(p); counts[c||"none"]++; });
-  const chipDefs=[["all","Toți"],...Object.entries(CATS).map(([k,v])=>[k,v.icon+" "+v.name]),["none","Fără relație"]];
+  const counts={all:people.length,none:0,dec:0}; Object.keys(CATS).forEach(c=>counts[c]=0);
+  people.forEach(p=>{ if(isDec(p)) counts.dec++; const c=relCat(p); counts[c||"none"]++; });
+  const chipDefs=[["all","Toți"],...Object.entries(CATS).map(([k,v])=>[k,v.icon+" "+v.name]),["dec","🕯️ Adormiți"],["none","Fără relație"]];
   $("#chips").innerHTML=chipDefs.filter(([k])=>k==="all"||counts[k]>0||k===catFilter).map(([k,l])=>`<button class="chip${catFilter===k?" on":""}" data-cat="${k}">${l}<i>${counts[k]}</i></button>`).join("");
   let base=all;
-  if(catFilter!=="all") base=all.filter(({p})=>(relCat(p)||"none")===catFilter);
-  const list=q?base.filter(({p,i})=>norm(p.nume+" "+p.prenume+" "+p.prenume+" "+p.nume+" "+MONTHS[i.m-1]+" "+fmtNum(i)+" "+relLabel(p)).includes(q)):base;
+  if(catFilter==="dec") base=all.filter(({p})=>isDec(p));
+  else if(catFilter!=="all") base=all.filter(({p})=>(relCat(p)||"none")===catFilter);
+  const list=q?base.filter(({p,i})=>norm(p.nume+" "+p.prenume+" "+p.prenume+" "+p.nume+" "+MONTHS[i.m-1]+" "+fmtNum(i)+" "+relLabel(p)+(isDec(p)?" adormit decedat":"")).includes(q)):base;
   $("#countLbl").textContent=`${list.length} din ${people.length}`;
   if(!list.length){ $("#all").innerHTML=`<div class="empty">${people.length?"Nicio persoană găsită.":"Lista e goală deocamdată."}</div>`; return; }
   let html="", cur="", k=0;
   for(const x of list){
-    const key=x.i.next.getFullYear()+"-"+x.i.next.getMonth();
-    if(key!==cur){ if(cur) html+=`</div>`; cur=key; html+=`<div class="month">${MONTHS[x.i.next.getMonth()]} ${x.i.next.getFullYear()}</div><div class="list" style="margin-bottom:6px">`; }
+    const key=isDec(x.p)?"dec":x.i.next.getFullYear()+"-"+x.i.next.getMonth();
+    if(key!==cur){ if(cur) html+=`</div>`; cur=key; html+=`<div class="month">${key==="dec"?"🕯️ Cu recunoștință, în pomenire":MONTHS[x.i.next.getMonth()]+" "+x.i.next.getFullYear()}</div><div class="list" style="margin-bottom:6px">`; }
     html+=itemHTML(x,k++);
   }
   $("#all").innerHTML=html+`</div>`;
 }
 
+/* ================= CALENDAR LUNAR ================= */
+function dayEvents(d){
+  const living=people.filter(p=>!isDec(p)), dec=people.filter(isDec);
+  const bd=living.filter(p=>{ const b=parse(p.data); return sameDay(bdayIn(b.m,b.d,d.getFullYear()),d); });
+  const nd=nameDaysOn(d,living);
+  const mem=dec.flatMap(p=>memorialEvents(p,d,0));
+  return {bd,nd,mem};
+}
+function renderCalendar(){
+  if(!calMonth) calMonth=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);
+  const y=calMonth.getFullYear(), m=calMonth.getMonth();
+  const first=new Date(y,m,1), lead=(first.getDay()+6)%7, n=new Date(y,m+1,0).getDate();
+  let cells="";
+  for(let i=0;i<lead;i++) cells+=`<div class="cd empty"></div>`;
+  for(let dd=1;dd<=n;dd++){
+    const d=new Date(y,m,dd), c=churchDay(d), ev=dayEvents(d);
+    const isT=sameDay(d,TODAY), sun=d.getDay()===0;
+    const dots=(ev.bd.length?`<i class="dt bd" title="zi de naștere"></i>`:"")+(ev.nd.length?`<i class="dt nd" title="ziua numelui"></i>`:"")+(ev.mem.length||(c.mosi&&people.some(isDec))?`<i class="dt mm" title="pomenire"></i>`:"");
+    const fl=c.fast?["","🐟","🌿","⚫"][c.fast.lvl]:"";
+    cells+=`<button class="cd${isT?" today":""}${c.mark==="R"?" red":""}${sun?" sun":""}" data-act="day" data-date="${isoOf(d)}">
+      <span class="cn">${dd}</span>${c.mark?`<span class="cx ${c.mark==="R"?"r":"n"}">✚</span>`:""}
+      <span class="cf">${fl}</span><span class="dots">${dots}</span></button>`;
+  }
+  // lista evenimentelor din lună
+  let evList="";
+  for(let dd=1;dd<=n;dd++){
+    const d=new Date(y,m,dd), ev=dayEvents(d), c=churchDay(d);
+    const parts=[...ev.bd.map(p=>`🎂 ${esc(callName(p))} ${esc(tc(p.nume))}`),...ev.nd.map(x=>`📛 ${esc(callName(x.p))} ${esc(tc(x.p.nume))}`),...ev.mem.map(e=>`🕯️ ${esc(callName(e.p))} ${esc(tc(e.p.nume))}`)];
+    if(c.mark==="R"||parts.length||c.mosi) evList+=`<button class="evrow" data-act="day" data-date="${isoOf(d)}"><span class="evd${c.mark==="R"?" red":""}">${dd}<small>${WDAYS[d.getDay()].slice(0,3)}</small></span><span class="evt">${c.mark==="R"?`<b>${esc((c.mobile.find(x=>x.mark==="R")||c.fixed).text)}</b>`:""}${c.mosi?`<b>🕯️ ${esc(c.mobile.find(x=>x.mosi).text)}</b>`:""}${parts.length?`<span>${parts.join(" · ")}</span>`:""}</span></button>`;
+  }
+  $("#calView").innerHTML=`
+    <div class="cal-head"><button class="iconbtn" data-act="calprev" aria-label="Luna anterioară">‹</button>
+      <div class="cal-title">${MONTHS[m]} <span>${y}</span></div>
+      <button class="iconbtn" data-act="calnext" aria-label="Luna următoare">›</button></div>
+    <div class="cal-grid">${["L","Ma","Mi","J","V","S","D"].map(x=>`<div class="wd">${x}</div>`).join("")}${cells}</div>
+    <div class="legend"><span><i class="dt bd"></i>zi de naștere</span><span><i class="dt nd"></i>ziua numelui</span><span><i class="dt mm"></i>pomenire</span><span><b style="color:#ff4d6d">✚</b> cruce roșie</span><span>🐟 dezlegare la pește</span><span>🌿 post</span></div>
+    ${(y!==TODAY.getFullYear()||m!==TODAY.getMonth())?`<div class="actions" style="justify-content:center;margin:6px 0 14px"><button class="btn" data-act="caltoday">Înapoi la luna curentă</button></div>`:""}
+    <div class="sec-h" style="margin-top:8px"><h2>În ${MONTHS[m]}</h2><span>sărbători și persoane</span></div>
+    <div class="evlist">${evList||`<div class="empty">Nicio sărbătoare mare sau aniversare în această lună.</div>`}</div>`;
+}
+function openDay(iso){
+  const [y,m,d]=iso.split("-").map(Number), dt=new Date(y,m-1,d), ev=dayEvents(dt), c=churchDay(dt);
+  const dec=people.filter(isDec);
+  let h=churchCardHTML(dt,true);
+  if(ev.bd.length) h+=`<div class="sec-h" style="margin:18px 4px 8px"><h2 style="font-size:18px">🎂 Zile de naștere</h2></div><div class="list">${ev.bd.map((p,k)=>itemHTML({p,i:info(p)},k)).join("")}</div>`;
+  if(ev.nd.length) h+=`<div class="sec-h" style="margin:18px 4px 8px"><h2 style="font-size:18px">📛 Ziua numelui</h2></div><div class="list">${ev.nd.map((x,k)=>ndItemHTML({...x,date:dt,days:dayDiff(TODAY,dt)},k)).join("")}</div>`;
+  const mems=[...ev.mem]; if(c.mosi) dec.forEach(p=>{ if(!mems.some(e=>e.p.id===p.id)) mems.push({p,date:dt,kind:"mosi",n:0,label:"pomenire de Moși",days:dayDiff(TODAY,dt)}); });
+  if(mems.length) h+=`<div class="sec-h" style="margin:18px 4px 8px"><h2 style="font-size:18px">🕯️ Pomeniri</h2></div><div class="list">${mems.map(e=>`<button class="item memo-item" data-act="open" data-id="${e.p.id}"><div class="av candle-av">🕯️</div><div class="meta"><div class="n">${fullName(e.p)}</div><div class="s">${esc(e.label)}</div></div></button>`).join("")}</div>`;
+  openSheet(h+`<div class="row"><button class="btn primary" data-act="close">Închide</button></div>`);
+}
+
+/* ================= FIȘA PERSOANEI ================= */
+function openDetail(id){
+  const p=people.find(x=>x.id===id); if(!p) return;
+  tbSeq=100;
+  if(isDec(p)) return openDecDetail(p);
+  const i=info(p), nds=nextNameDays(p), links=linkedDeceased(p);
+  const ndToday=nds.find(x=>x.days===0);
+  openSheet(`
+    <div class="dhead">${avatar(p)}<div><div class="nm">${esc(tc(p.prenume))} ${esc(tc(p.nume))}</div><div class="zd">${relLabel(p)?relPill(p):`<button data-act="edit" data-id="${p.id}" style="color:var(--gold);font-weight:700;padding:0;font-size:13px">+ Adaugă relația</button> · `}${zodiac(i.m,i.d)}</div></div></div>
+    <div class="facts">
+      <div class="fact"><span>Data nașterii</span><b>${fmtNum(i)}</b></div>
+      <div class="fact"><span>Vârsta</span><b>${ani(i.ageNow)}</b></div>
+      <div class="fact"><span>Aniversarea</span><b>${i.isToday?"astăzi 🎉":`${WDAYS[i.next.getDay()]}, ${i.next.getDate()} ${MON3[i.next.getMonth()]}`}</b></div>
+      <div class="fact"><span>${i.isToday?"Împlinește azi":"Va împlini"}</span><b>${ani(i.turning)}${i.isToday?"":" · "+whenLabel(i.days)}</b></div>
+      ${nds.length?`<div class="fact wide"><span>📛 Ziua numelui</span><b>${nds.map(x=>`${x.date.getDate()} ${MON3[x.date.getMonth()]} – ${esc(x.feast.de.replace(/^de /,""))} <em>(${whenLabel(x.days)})</em>`).join("<br>")}</b></div>`:""}
+    </div>
+    ${links.length?`<div class="linkbox">🕯️ Pomenim împreună: ${links.map(l=>`<button data-act="open" data-id="${l.dec.id}">${esc(tc(l.dec.prenume))} ${esc(tc(l.dec.nume))}</button> <span>(${esc(linkRelLabel(l.rel,l.dec).toLocaleLowerCase("ro-RO"))})</span>`).join(", ")}</div>`:""}
+    ${ndToday?`<div class="sec-h" style="margin:18px 4px 4px"><h2 style="font-size:18px">📛 Urare de ziua numelui</h2><span>${esc(ndToday.feast.de)}</span></div>${nameDayBlock(p,ndToday.code)}`:""}
+    <div class="sec-h" style="margin:18px 4px 4px"><h2 style="font-size:18px">Urarea pentru ${esc(callName(p))}</h2><span>ediția ${i.next.getFullYear()} · nouă în fiecare an</span></div>
+    ${wishBlock(p)}
+    ${nds.length&&!ndToday?`<details class="more"><summary>📛 Urare pentru ziua numelui (${nds[0].date.getDate()} ${MON3[nds[0].date.getMonth()]})</summary>${nameDayBlock(p,nds[0].code)}</details>`:""}
+    <div class="hr"></div>
+    <div class="actions">
+      <button class="btn" data-act="edit" data-id="${p.id}">✏️ Editează</button>
+      <button class="btn" data-act="todec" data-id="${p.id}">🕯️ Mută la cei adormiți</button>
+      <button class="btn danger" data-act="del" data-id="${p.id}">Șterge</button>
+    </div>`);
+}
+function openDecDetail(p){
+  const di=decInfo(p), evs=memorialEvents(p,TODAY,366), nx=evs[0], links=linksOf(p);
+  const since=dayDiff(di.death,TODAY), yrs=Math.floor(since/365.2425);
+  const b=parse(p.data), nb=bdayIn(b.m,b.d,TODAY.getFullYear()), nextB=nb<TODAY?bdayIn(b.m,b.d,TODAY.getFullYear()+1):nb;
+  const ev = nx || {p,date:TODAY,kind:"mosi",n:0,label:"",days:0,name:"Moși"};
+  openSheet(`
+    <div class="dhead"><div class="av candle-av big">🕯️</div><div><div class="nm">${esc(tc(p.prenume))} ${esc(tc(p.nume))}</div><div class="zd">${relLabel(p)?relPill(p):""} În pomenire, cu recunoștință</div></div></div>
+    <div class="facts">
+      <div class="fact"><span>${p.gen==="F"?"Născută":"Născut"}</span><b>${fmtDate(di.birth)}</b></div>
+      <div class="fact"><span>Trecut${p.gen==="F"?"ă":""} la Domnul</span><b>${fmtDate(di.death)}</b></div>
+      <div class="fact"><span>A trăit</span><b>${ani(di.ageAtDeath)}</b></div>
+      <div class="fact"><span>De la plecare</span><b>${yrs>=1?ani(yrs):zile(since)}</b></div>
+      <div class="fact"><span>Ar fi împlinit</span><b>${ani(nextB.getFullYear()-b.y)} · ${whenLabel(dayDiff(TODAY,nextB))}</b></div>
+      ${nx?`<div class="fact"><span>Următoarea pomenire</span><b>${nx.date.getDate()} ${MON3[nx.date.getMonth()]} · ${whenLabel(nx.days)}</b></div>`:""}
+    </div>
+    ${evs.length?`<div class="sec-h" style="margin:16px 4px 8px"><h2 style="font-size:17px">Pomeniri în următorul an</h2></div><div class="memlist">${evs.map(e=>`<div><b>${e.date.getDate()} ${MON3[e.date.getMonth()]} ${e.date.getFullYear()}</b><span>${esc(e.label)}</span></div>`).join("")}</div><div class="sub" style="font-size:12px;margin:6px 4px 0">Parastasele sunt calculate după tradiție, socotind și ziua trecerii la Domnul. Confirmați data cu preotul.</div>`:""}
+    <div class="sec-h" style="margin:18px 4px 4px"><h2 style="font-size:18px">Cuvânt de pomenire</h2><span>${nx?esc(nx.label):"pentru zilele de pomenire"}</span></div>
+    ${memorialBlock(ev)}
+    <div class="sec-h" style="margin:18px 4px 8px"><h2 style="font-size:18px">Legături cu cei în viață</h2></div>
+    ${links.length?links.map(l=>`<div class="support"><div class="sup-h"><button data-act="open" data-id="${l.person.id}">${esc(tc(l.person.prenume))} ${esc(tc(l.person.nume))}</button> <span>· îi era ${esc(linkRelLabel(l.rel,p).toLocaleLowerCase("ro-RO"))}</span></div>${supportBlock(l.person,p,l.rel,ev)}</div>`).join(""):`<div class="sub">Nicio legătură încă. Apasă „Editează” ca să legi persoana de cei dragi din listă (de exemplu: tatăl Mariei).</div>`}
+    <div class="hr"></div>
+    <div class="actions">
+      <button class="btn" data-act="edit" data-id="${p.id}">✏️ Editează</button>
+      <button class="btn danger" data-act="del" data-id="${p.id}">Șterge</button>
+    </div>`);
+}
+
+/* ================= FORMULAR ================= */
+function relOptions(sel,emptyLabel="— Fără relație —"){
+  let h=`<option value="">${emptyLabel}</option>`;
+  for(const [cat,c] of Object.entries(CATS)){
+    h+=`<optgroup label="${c.icon} ${c.name}">`;
+    REL_LIST.filter(r=>r[1]===cat && (emptyLabel.startsWith("— Fără")||r[0]!=="altul")).forEach(([k,,m,fm])=>{ h+=`<option value="${k}"${k===sel?" selected":""}>${m===fm?m:m+" / "+fm}</option>`; });
+    h+=`</optgroup>`;
+  }
+  return h;
+}
+function linkRowHTML(l,selfId){
+  const opts=people.filter(x=>x.id!==selfId && !isDec(x)).sort((a,b)=>a.nume.localeCompare(b.nume,"ro")).map(x=>`<option value="${x.id}"${x.id===l.id?" selected":""}>${esc(tc(x.nume))} ${esc(tc(x.prenume))}</option>`).join("");
+  return `<div class="linkrow"><select class="lk-p"><option value="">— Alege persoana —</option>${opts}</select><select class="lk-r">${relOptions(l.rel||"","— Ce îi era —")}</select><button type="button" class="lk-x" aria-label="Elimină">✕</button></div>`;
+}
+function openEdit(id,preset){
+  const p=id?people.find(x=>x.id===id):{nume:"",prenume:"",data:"",gen:"M",rel:"",relText:"",deces:"",links:[]};
+  const maxD=`${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}`;
+  openSheet(`
+    <h3>${id?"Editează persoana":"Persoană nouă"}</h3><div class="sub">Datele rămân salvate pe acest dispozitiv.</div>
+    <form id="f" autocomplete="off">
+      <div class="field"><label>Nume</label><input name="nume" value="${esc(p.nume)}" placeholder="ex. POPESCU" required></div>
+      <div class="field"><label>Prenume</label><input name="prenume" value="${esc(p.prenume)}" placeholder="ex. Ana Maria" required></div>
+      <div class="field"><label>Data nașterii</label><input name="data" type="date" value="${esc(p.data)}" max="${maxD}" required></div>
+      <div class="field"><label>Grad de rudenie / prietenie (față de tine)</label><select name="rel">${relOptions(p.rel||"")}</select></div>
+      <div class="field" id="relTextWrap" style="display:${p.rel==="altul"?"block":"none"}"><label>Descrie relația</label><input name="relText" value="${esc(p.relText||"")}" placeholder="ex. Antrenor, Fostă dirigintă…"></div>
+      <div class="field"><label>Gen (pentru acordul textelor)</label>
+        <div class="seg" id="seg"><button type="button" data-g="M" class="${p.gen!=="F"?"on":""}">Masculin</button><button type="button" data-g="F" class="${p.gen==="F"?"on":""}">Feminin</button></div></div>
+      <div class="field"><label>Situație</label>
+        <div class="seg" id="segDec"><button type="button" data-d="0" class="${!p.deces?"on":""}">În viață</button><button type="button" data-d="1" class="${p.deces?"on":""}">🕯️ Adormit(ă)</button></div></div>
+      <div id="decWrap" style="display:${p.deces?"block":"none"}">
+        <div class="field"><label>Data decesului</label><input name="deces" type="date" value="${esc(p.deces||"")}" max="${maxD}"></div>
+        <div class="field"><label>Legături cu persoanele din listă</label>
+          <div class="sub" style="margin:0 4px 8px;font-size:12.5px">Alege persoana în viață și ce îi era cel adormit (de ex. Maria Popescu → Tată). La zilele de pomenire primești și un mesaj pregătit pentru ea.</div>
+          <div id="links">${(p.links||[]).map(l=>linkRowHTML(l,p.id)).join("")}</div>
+          <button type="button" class="btn" id="addLink" style="margin-top:6px">➕ Adaugă legătură</button>
+        </div>
+      </div>
+      <div class="err" id="ferr"></div>
+      <div class="row"><button type="button" class="btn" data-act="close">Renunță</button><button class="btn primary" type="submit">Salvează</button></div>
+    </form>`);
+  let gen=p.gen||"M", touched=!!id, isD=!!p.deces;
+  const f=$("#f");
+  const setGen=g=>{ gen=g; [...$("#seg").children].forEach(x=>x.classList.toggle("on",x.dataset.g===g)); };
+  $("#seg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; touched=true; setGen(b.dataset.g); });
+  $("#segDec").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; isD=b.dataset.d==="1"; [...$("#segDec").children].forEach(x=>x.classList.toggle("on",x===b)); $("#decWrap").style.display=isD?"block":"none"; });
+  $("#addLink").addEventListener("click",()=>{ $("#links").insertAdjacentHTML("beforeend",linkRowHTML({},p.id)); });
+  $("#links").addEventListener("click",e=>{ if(e.target.closest(".lk-x")) e.target.closest(".linkrow").remove(); });
+  f.prenume.addEventListener("input",()=>{ if(touched) return; setGen(guessGender(f.prenume.value)); });
+  if(preset==="dec" && !isD){ $('#segDec [data-d="1"]').click(); setTimeout(()=>f.deces.focus(),350); }
+  f.rel.addEventListener("change",()=>{
+    const r=REL[f.rel.value];
+    $("#relTextWrap").style.display=f.rel.value==="altul"?"block":"none";
+    if(f.rel.value==="altul") setTimeout(()=>f.relText.focus(),50);
+    if(r && r.gen){ touched=true; setGen(r.gen); }
+  });
+  f.addEventListener("submit",e=>{
+    e.preventDefault();
+    const nume=f.nume.value.trim().toLocaleUpperCase("ro-RO"), prenume=f.prenume.value.trim().toLocaleUpperCase("ro-RO"), data=f.data.value;
+    const rel=f.rel.value, relText=rel==="altul"?f.relText.value.trim():"";
+    const deces=isD?f.deces.value:"";
+    const links=isD?[...document.querySelectorAll("#links .linkrow")].map(r=>({id:r.querySelector(".lk-p").value,rel:r.querySelector(".lk-r").value})).filter(l=>l.id):[];
+    if(!nume||!prenume||!/^\d{4}-\d{2}-\d{2}$/.test(data)){ $("#ferr").textContent="Completează numele, prenumele și data nașterii."; return; }
+    if(rel==="altul" && !relText){ $("#ferr").textContent="Scrie pe scurt care este relația."; return; }
+    if(isD && !/^\d{4}-\d{2}-\d{2}$/.test(deces)){ $("#ferr").textContent="Completează data decesului."; return; }
+    if(isD && deces<data){ $("#ferr").textContent="Data decesului nu poate fi înaintea datei nașterii."; return; }
+    const rec={nume,prenume,data,gen,rel,relText,deces,links};
+    let pid=id;
+    if(id){ Object.assign(p,rec); }
+    else { pid="u"+Date.now().toString(36); people.push({id:pid,...rec}); }
+    save(); render(); closeSheet(); toast(id?"Modificările au fost salvate":(isD?"Persoana a fost adăugată în pomenire 🕯️":"Persoana a fost adăugată 🎈"));
+    setTimeout(()=>openDetail(pid),380);
+  });
+}
+
 /* ================= EXPORT / IMPORT JSON ================= */
+const ddmmyyyy=iso=>{ const {y,m,d}=parse(iso); return `${pad(d)}.${pad(m)}.${y}`; };
 function exportData(){
-  return { aplicatie:"La mulți ani!", versiune:1, exportat:new Date().toISOString(), numar_persoane:people.length,
-    persoane: people.map(p=>{ const {y,m,d}=parse(p.data); return { nume:p.nume, prenume:p.prenume, data_nasterii:`${pad(d)}.${pad(m)}.${y}`, gen:p.gen, relatie:p.rel||"", relatie_text:p.relText||"" }; }) };
+  const idx=Object.fromEntries(people.map(p=>[p.id,p]));
+  return { aplicatie:"La mulți ani!", versiune:2, exportat:new Date().toISOString(), numar_persoane:people.length,
+    persoane: people.map(p=>({ id:p.id, nume:p.nume, prenume:p.prenume, data_nasterii:ddmmyyyy(p.data), gen:p.gen, relatie:p.rel||"", relatie_text:p.relText||"",
+      data_decesului:p.deces?ddmmyyyy(p.deces):"", legaturi:(p.links||[]).filter(l=>idx[l.id]).map(l=>({id:l.id, persoana:`${idx[l.id].nume} ${idx[l.id].prenume}`, relatie:l.rel||""})) })) };
 }
 const personKey = x => norm(x.nume+"|"+x.prenume+"|"+x.data);
+function toISO(v){ if(!v) return ""; v=String(v).trim(); if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const mm=v.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/); return mm?`${mm[3]}-${pad(+mm[2])}-${pad(+mm[1])}`:""; }
 function parseImport(text){
-  const j=JSON.parse(String(text).replace(/^\uFEFF/,""));
+  const j=JSON.parse(String(text).replace(/^﻿/,""));
   const arr=Array.isArray(j)?j:(j&&Array.isArray(j.persoane)?j.persoane:null);
   if(!arr||!arr.length) throw new Error("gol");
   const out=arr.map((x,k)=>{
-    let data=x.data||"";
-    if(!data && x.data_nasterii){ const mm=String(x.data_nasterii).trim().match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/); if(mm) data=`${mm[3]}-${pad(+mm[2])}-${pad(+mm[1])}`; }
+    const data=toISO(x.data||x.data_nasterii);
     const nume=String(x.nume||"").trim().toLocaleUpperCase("ro-RO"), prenume=String(x.prenume||"").trim().toLocaleUpperCase("ro-RO");
-    if(!nume||!prenume||!/^\d{4}-\d{2}-\d{2}$/.test(data)) throw new Error("invalid");
+    if(!nume||!prenume||!data) throw new Error("invalid");
     let rel=x.rel??x.relatie??"", relText=x.relText??x.relatie_text??"";
     if(rel && !REL[rel]){ relText=String(rel); rel="altul"; }
     const gen=(x.gen==="F"||x.gen==="M")?x.gen:((REL[rel]&&REL[rel].gen)||guessGender(prenume));
-    return { id:"i"+k+"_"+hash(nume+prenume+data).toString(36), nume, prenume, data, gen, rel:rel||"", relText:rel==="altul"?String(relText):"" };
+    const deces=toISO(x.deces||x.data_decesului);
+    const links=(x.links||x.legaturi||[]).map(l=>({id:l.id,rel:l.rel??l.relatie??""})).filter(l=>l.id);
+    return { id:x.id||("i"+k+"_"+hash(nume+prenume+data).toString(36)), nume, prenume, data, gen, rel:rel||"", relText:rel==="altul"?String(relText):"", deces, links };
   });
   return out;
 }
+
 let pendingImport=null;
 function askImport(list){
   pendingImport=list;
@@ -837,6 +1637,11 @@ async function saveFile(name,text){
   const ok=await copyText(text); toast(ok?"Nu se poate salva aici; lista a fost copiată ca text":"Salvarea nu este disponibilă aici");
 }
 
+async function saveICS(hour,before){
+  const text=buildICS(hour,before), name="La_multi_ani_calendar.ics";
+  if(STANDALONE){ try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"text/calendar"})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500); toast("Calendarul a fost generat 📅"); return; }catch(e){} }
+  toast("Disponibil în versiunea de pe GitHub sau pe calculator");
+}
 /* ================= SHEET ================= */
 function openSheet(html){ $("#sheetBody").innerHTML=html; $("#backdrop").classList.add("on"); $("#sheet").classList.add("on"); $("#sheet").scrollTop=0; }
 function closeSheet(){ $("#backdrop").classList.remove("on"); $("#sheet").classList.remove("on"); }
@@ -849,78 +1654,14 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
   s.addEventListener("touchend",e=>{ if(y0===null) return; const dy=(e.changedTouches[0].clientY-y0); s.style.transition=""; s.style.transform=""; y0=null; if(dy>110) closeSheet(); });
 })();
 
-function openDetail(id){
-  const p=people.find(x=>x.id===id); if(!p) return;
-  const i=info(p);
-  openSheet(`
-    <div class="dhead">${avatar(p)}<div><div class="nm">${esc(tc(p.prenume))} ${esc(tc(p.nume))}</div><div class="zd">${relLabel(p)?relPill(p):`<button data-act="edit" data-id="${p.id}" style="color:var(--gold);font-weight:700;padding:0;font-size:13px">+ Adaugă relația</button> · `}${zodiac(i.m,i.d)}</div></div></div>
-    <div class="facts">
-      <div class="fact"><span>Data nașterii</span><b>${fmtNum(i)}</b></div>
-      <div class="fact"><span>Vârsta</span><b>${ani(i.ageNow)}</b></div>
-      <div class="fact"><span>Aniversarea</span><b>${i.isToday?"astăzi 🎉":`${WDAYS[i.next.getDay()]}, ${i.next.getDate()} ${MON3[i.next.getMonth()]}`}</b></div>
-      <div class="fact"><span>${i.isToday?"Împlinește azi":"Va împlini"}</span><b>${ani(i.turning)}${i.isToday?"":" · "+whenLabel(i.days)}</b></div>
-    </div>
-    <div class="sec-h" style="margin:18px 4px 4px"><h2 style="font-size:18px">Urarea pentru ${esc(callName(p))}</h2><span>ediția ${i.next.getFullYear()} · nouă în fiecare an</span></div>
-    ${wishBlock(p,"d")}
-    <div class="hr"></div>
-    <div class="actions">
-      <button class="btn" data-act="edit" data-id="${p.id}">✏️ Editează</button>
-      <button class="btn danger" data-act="del" data-id="${p.id}">Șterge</button>
-    </div>`);
-}
-
-function relOptions(sel){
-  let h=`<option value="">— Fără relație —</option>`;
-  for(const [cat,c] of Object.entries(CATS)){
-    h+=`<optgroup label="${c.icon} ${c.name}">`;
-    REL_LIST.filter(r=>r[1]===cat).forEach(([k,,m,fm])=>{ h+=`<option value="${k}"${k===sel?" selected":""}>${m===fm?m:m+" / "+fm}</option>`; });
-    h+=`</optgroup>`;
-  }
-  return h;
-}
-function openEdit(id){
-  const p=id?people.find(x=>x.id===id):{nume:"",prenume:"",data:"",gen:"M",rel:"",relText:""};
-  openSheet(`
-    <h3>${id?"Editează persoana":"Persoană nouă"}</h3><div class="sub">Datele rămân salvate pe acest telefon.</div>
-    <form id="f" autocomplete="off">
-      <div class="field"><label>Nume</label><input name="nume" value="${esc(p.nume)}" placeholder="ex. POPESCU" required></div>
-      <div class="field"><label>Prenume</label><input name="prenume" value="${esc(p.prenume)}" placeholder="ex. Ana Maria" required></div>
-      <div class="field"><label>Data nașterii</label><input name="data" type="date" value="${esc(p.data)}" max="${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}" required></div>
-      <div class="field"><label>Grad de rudenie / prietenie</label><select name="rel">${relOptions(p.rel||"")}</select></div>
-      <div class="field" id="relTextWrap" style="display:${p.rel==="altul"?"block":"none"}"><label>Descrie relația</label><input name="relText" value="${esc(p.relText||"")}" placeholder="ex. Antrenor, Fostă dirigintă…"></div>
-      <div class="field"><label>Gen (pentru acordul urării)</label>
-        <div class="seg" id="seg"><button type="button" data-g="M" class="${p.gen!=="F"?"on":""}">Masculin</button><button type="button" data-g="F" class="${p.gen==="F"?"on":""}">Feminin</button></div></div>
-      <div class="err" id="ferr"></div>
-      <div class="row"><button type="button" class="btn" data-act="close">Renunță</button><button class="btn primary" type="submit">Salvează</button></div>
-    </form>`);
-  let gen=p.gen||"M", touched=!!id;
-  const f=$("#f");
-  const setGen=g=>{ gen=g; [...$("#seg").children].forEach(x=>x.classList.toggle("on",x.dataset.g===g)); };
-  $("#seg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; touched=true; setGen(b.dataset.g); });
-  f.prenume.addEventListener("input",()=>{ if(touched) return; setGen(guessGender(f.prenume.value)); });
-  f.rel.addEventListener("change",()=>{
-    const r=REL[f.rel.value];
-    $("#relTextWrap").style.display=f.rel.value==="altul"?"block":"none";
-    if(f.rel.value==="altul") setTimeout(()=>f.relText.focus(),50);
-    if(r && r.gen){ touched=true; setGen(r.gen); }
-  });
-  f.addEventListener("submit",e=>{
-    e.preventDefault();
-    const nume=f.nume.value.trim().toLocaleUpperCase("ro-RO"), prenume=f.prenume.value.trim().toLocaleUpperCase("ro-RO"), data=f.data.value;
-    const rel=f.rel.value, relText=rel==="altul"?f.relText.value.trim():"";
-    if(!nume||!prenume||!/^\d{4}-\d{2}-\d{2}$/.test(data)){ $("#ferr").textContent="Completează numele, prenumele și data nașterii."; return; }
-    if(rel==="altul" && !relText){ $("#ferr").textContent="Scrie pe scurt care este relația."; return; }
-    if(id){ Object.assign(p,{nume,prenume,data,gen,rel,relText}); }
-    else people.push({id:"u"+Date.now().toString(36),nume,prenume,data,gen,rel,relText});
-    save(); render(); closeSheet(); toast(id?"Modificările au fost salvate":"Persoana a fost adăugată 🎈");
-    if(id) setTimeout(()=>openDetail(id),380);
-  });
-}
-
 function openSettings(){
   openSheet(`
     <h3>Setări</h3><div class="sub">Melodie, notificări, semnătură și copie de siguranță.</div>
-    <div class="note">🔔 <b>Notificări:</b> pe iPhone, notificările sigure vin din aplicația <b>Calendar</b>. Importă fișierul de calendar (.ics) cu zilele de naștere și primești alertă în ziua fiecărei aniversări și cu o zi înainte. Melodia și vibrația alertelor le alegi din Configurări → Sunete și haptice → Alerte calendar.<br><br>Când deschizi aplicația, vezi imediat sărbătoriții zilei, cu urarea gata de trimis.</div>
+    <div class="note">🔔 <b>Notificări:</b> pe iPhone, alertele sigure vin din aplicația <b>Calendar</b>. ${STANDALONE?`Generează mai jos fișierul de calendar cu zilele de naștere, ziua numelui, pomenirile și Moșii, la ora pe care o alegi. Deschide-l și apasă „Adaugă tot”.`:`Importă fișierul de calendar (.ics) cu zilele de naștere. În versiunea de pe GitHub îl poți genera direct din aplicație, la ora dorită.`} Melodia și vibrația alertelor le alegi din Configurări → Sunete și haptice → Alerte calendar.</div>
+    ${STANDALONE?`<div class="field"><label>Fișier de calendar cu alerte</label>
+      <div class="linkrow" style="grid-template-columns:1fr 1fr"><input id="icsHour" type="time" value="09:00" style="height:46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);padding:0 12px;font-size:16px;color-scheme:dark">
+      <label class="toggle" style="margin:0;padding:8px 12px"><span style="font-size:13px">Și cu o zi înainte</span><input id="icsBefore" type="checkbox" checked style="width:22px;height:22px;accent-color:#ff5fa2"></label></div>
+      <button class="btn primary" data-act="saveics" style="margin-top:8px">📅 Generează calendarul (.ics)</button></div><div class="hr"></div>`:""}
     <div class="field"><label>Melodia de sărbătoare</label>
       <div class="songbox"><div class="disc${audioEl&&!audioEl.paused?" spin":""}" id="disc">🎵</div>
         <div class="t"><b>${song?esc(song.name):"Nicio melodie încărcată"}</b><span>${song?fmtSize(song.size)+" · salvată în aplicație":"Se folosește clinchetul de sărbătoare"}</span></div></div>
@@ -936,7 +1677,7 @@ function openSettings(){
     <div class="field"><label>Semnătură la finalul urării (opțional)</label><input id="sig" value="${esc(signature)}" placeholder="ex. Mihăiță"></div>
     <div class="hr"></div>
     <div class="field"><label>Transfer pe alt telefon sau calculator</label>
-      <div class="sub" style="margin:0 4px 10px;font-size:13px">Salvează lista (${people.length} persoane, cu relațiile lor) ca fișier JSON. Pe celălalt dispozitiv îl încarci de aici, cu „Încarcă fișier JSON”.</div>
+      <div class="sub" style="margin:0 4px 10px;font-size:13px">Salvează lista (${people.length} persoane, cu relațiile, cei adormiți și legăturile lor) ca fișier JSON. Pe celălalt dispozitiv îl încarci de aici, cu „Încarcă fișier JSON”.</div>
       <div class="actions" style="margin-top:0">
         <button class="btn primary" data-act="savejson">⬇︎ Salvează fișier JSON</button>
         <label class="btn" for="jsonFile">⬆︎ Încarcă fișier JSON</label>
@@ -947,7 +1688,7 @@ function openSettings(){
         <div class="actions"><button class="btn" data-act="export">${ICON_COPY}Copiază lista</button><button class="btn" data-act="import">Importă textul</button></div>
       </details>
     </div>
-    <div class="actions"><button class="btn danger" data-act="reset">Șterge toată lista</button></div>
+    <div class="actions"><button class="btn danger" data-act="reset">${SEED.length?"Restaurează lista inițială":"Șterge toată lista"}</button></div>
     <div class="row"><button class="btn primary" data-act="close">Gata</button></div>`);
   $("#jsonFile").addEventListener("change",async e=>{
     const file=e.target.files&&e.target.files[0]; if(!file) return;
@@ -979,9 +1720,24 @@ document.addEventListener("click",async e=>{
   const el=e.target.closest("[data-act]"); if(!el) return;
   const act=el.dataset.act, id=el.dataset.id, p=id&&people.find(x=>x.id===id);
   if(act==="open") openDetail(id);
+  else if(act==="add") openEdit(null);
+  else if(act==="todec") openEdit(id,"dec");
+  else if(act==="day") openDay(el.dataset.date);
+  else if(act==="calprev"){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1); renderCalendar(); }
+  else if(act==="calnext"){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,1); renderCalendar(); }
+  else if(act==="caltoday"){ calMonth=new Date(TODAY.getFullYear(),TODAY.getMonth(),1); renderCalendar(); }
+  else if(act==="tcopy"){ const k=el.dataset.key, g=TEXTGEN[k]; if(!g) return; const ok=await copyText(g(variants[k]||0)); toast(ok?"Textul a fost copiat 💌":"Nu s-a putut copia"); if(ok && !k.startsWith("m|")) confetti(60); }
+  else if(act==="treroll"){
+    const k=el.dataset.key, g=TEXTGEN[k]; if(!g) return;
+    variants[k]=(variants[k]||0)+1; const w=g(variants[k]);
+    document.querySelectorAll(`[data-act="treroll"]`).forEach(b=>{ if(b.dataset.key!==k) return;
+      const box=document.getElementById(b.dataset.target); if(!box) return;
+      box.innerHTML=esc(w).replace(/\n/g,"<br>"); box.classList.remove("fade"); void box.offsetWidth; box.classList.add("fade"); });
+    document.querySelectorAll(`[data-wakey]`).forEach(a=>{ if(a.dataset.wakey===k) a.href="https://wa.me/?text="+encodeURIComponent(w); });
+  }
+  else if(act==="saveics"){ const h=($("#icsHour")||{}).value||"09:00", bf=!!($("#icsBefore")||{}).checked; await saveICS(h,bf); }
   else if(act==="close") closeSheet();
   else if(act==="edit") openEdit(id);
-  else if(act==="add") openEdit(null);
   else if(act==="party"){ confetti(); playSong(); }
   else if(act==="playsong"){ playSong(); }
   else if(act==="stopsong"){ stopSong(); }
@@ -1003,7 +1759,7 @@ document.addEventListener("click",async e=>{
   }
   else if(act==="del"){
     if(!el.classList.contains("armed")){ el.classList.add("armed"); el.textContent="Apasă din nou pentru a șterge"; clearTimeout(armTimer); armTimer=setTimeout(()=>{el.classList.remove("armed");el.textContent="Șterge";},3000); return; }
-    people=people.filter(x=>x.id!==id); save(); render(); closeSheet(); toast("Persoana a fost ștearsă");
+    people=people.filter(x=>x.id!==id); people.forEach(x=>{ if(x.links) x.links=x.links.filter(l=>l.id!==id); }); save(); render(); closeSheet(); toast("Persoana a fost ștearsă");
   }
   else if(act==="export"){ const ok=await copyText(JSON.stringify(exportData(),null,2)); toast(ok?"Lista a fost copiată":"Nu s-a putut copia"); }
   else if(act==="import"){ try{ askImport(parseImport($("#bk").value)); }catch(_){ toast("Textul lipit nu este o listă validă"); } }
@@ -1015,11 +1771,12 @@ document.addEventListener("click",async e=>{
     save(); render(); closeSheet(); toast(act==="imp-replace"?`Lista are acum ${people.length} persoane`:`Lista are acum ${people.length} persoane`);
   }
   else if(act==="reset"){
-    if(!el.classList.contains("armed")){ el.classList.add("armed"); el.textContent="Confirmi? Apasă din nou"; clearTimeout(armTimer); armTimer=setTimeout(()=>{el.classList.remove("armed");el.textContent="Șterge toată lista";},3000); return; }
-    people=[]; save(); render(); closeSheet(); toast("Lista a fost golită");
+    if(!el.classList.contains("armed")){ el.classList.add("armed"); el.textContent="Confirmi? Apasă din nou"; clearTimeout(armTimer); armTimer=setTimeout(()=>{el.classList.remove("armed");el.textContent=SEED.length?"Restaurează lista inițială":"Șterge toată lista";},3000); return; }
+    people=seedPeople(); save(); render(); closeSheet(); toast(SEED.length?"Lista inițială a fost restaurată":"Lista a fost golită");
   }
 });
 $("#fab").addEventListener("click",()=>openEdit(null));
+document.querySelector(".tabbar").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) setTab(b.dataset.tab); });
 $("#btnSettings").addEventListener("click",openSettings);
 $("#q").addEventListener("input",()=>renderAll());
 $("#chips").addEventListener("click",e=>{ const b=e.target.closest("[data-cat]"); if(!b) return; catFilter=b.dataset.cat; renderAll(); });
@@ -1135,12 +1892,15 @@ function chime(){
 
 
 /* ================= PORNIRE ================= */
+document.body.dataset.tab="acasa";
 render();
+{ const h=location.hash.slice(1); if(["calendar","persoane"].includes(h)) setTab(h,false); }
 initSong();
 if("serviceWorker" in navigator && location.protocol==="https:"){ addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
-if(people.some(p=>info(p).isToday)) setTimeout(()=>confetti(),700);
+const _hasParty=()=>people.some(p=>!isDec(p)&&info(p).isToday)||nameDaysOn(TODAY,people.filter(p=>!isDec(p))).length>0;
+if(_hasParty()) setTimeout(()=>confetti(),700);
 // reîmprospătare la miezul nopții și la revenirea în aplicație
-document.addEventListener("visibilitychange",()=>{ if(!document.hidden && todayDate().getTime()!==TODAY.getTime()){ render(); if(people.some(p=>info(p).isToday)) confetti(); } });
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && todayDate().getTime()!==TODAY.getTime()){ render(); if(_hasParty()) confetti(); } });
 setInterval(()=>{ if(todayDate().getTime()!==TODAY.getTime()) render(); },60000);
 </script>
 </body>
