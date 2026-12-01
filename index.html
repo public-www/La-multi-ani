@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="La mulți ani">
+<meta name="theme-color" content="#160829">
+<title>La mulți ani!</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#0f0520;--bg1:#160829;--bg2:#2a1050;
+  --card:rgba(255,255,255,.065);--card2:rgba(255,255,255,.1);--line:rgba(255,255,255,.12);
+  --txt:#fff7fb;--muted:rgba(255,236,248,.62);--faint:rgba(255,236,248,.38);
+  --gold:#ffcf5c;--pink:#ff5fa2;--violet:#9b6bff;--teal:#3ee0c8;--coral:#ff8a5c;
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:Manrope,system-ui,-apple-system,sans-serif;color:var(--txt);
+  background:radial-gradient(130% 70% at 50% -8%,#53208a 0%,var(--bg2) 32%,var(--bg1) 62%,var(--bg0) 100%) fixed;
+  min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;position:relative;z-index:2;
+  padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 120px)}
+
+/* ===== Sky: balloons & sparkles ===== */
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.balloon{position:absolute;bottom:-180px;animation:rise linear infinite;will-change:transform}
+.balloon svg{display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+@keyframes rise{
+  0%{transform:translate3d(0,0,0) rotate(-5deg)}
+  25%{transform:translate3d(18px,-32vh,0) rotate(4deg)}
+  50%{transform:translate3d(-12px,-64vh,0) rotate(-3deg)}
+  75%{transform:translate3d(14px,-96vh,0) rotate(5deg)}
+  100%{transform:translate3d(-6px,-130vh,0) rotate(-2deg)}
+}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:.9;transform:scale(1.3)}}
+
+/* ===== Header ===== */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted);text-transform:capitalize}
+h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:40px;line-height:1.08;margin:4px 0 0;letter-spacing:-.02em}
+h1 .gt{background:linear-gradient(100deg,#fff 0%,#ffd9ec 40%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .em{display:inline-block;font-size:34px;animation:wiggle 2.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wiggle{0%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}30%{transform:rotate(-6deg)}40%{transform:rotate(0)}}
+.iconbtn{width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .15s}
+.iconbtn:active{transform:scale(.92)}
+.iconbtn svg{width:22px;height:22px}
+
+/* ===== Stats ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 11px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.stat b{display:block;font-family:Fraunces,serif;font-size:26px;font-weight:800;line-height:1}
+.stat span{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600;line-height:1.25}
+.stat:nth-child(1) b{color:var(--gold)}.stat:nth-child(2) b{color:var(--pink)}.stat:nth-child(3) b{color:var(--teal)}
+
+/* ===== Hero ===== */
+.hero{position:relative;border-radius:28px;padding:2px;margin-bottom:26px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-60%;z-index:-2;
+  background:conic-gradient(from 0deg,var(--pink),var(--gold),var(--teal),var(--violet),var(--pink));animation:spin 6s linear infinite}
+.hero.calm::before{opacity:.55;animation-duration:12s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-in{position:relative;border-radius:26px;padding:22px 20px 20px;
+  background:linear-gradient(160deg,rgba(43,16,82,.96),rgba(22,8,41,.97))}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 11px;border-radius:999px;background:rgba(255,207,92,.14);color:var(--gold);border:1px solid rgba(255,207,92,.3)}
+.hero-tag i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.cake{position:absolute;right:14px;top:10px;width:96px;height:96px}
+.flame{transform-origin:50% 100%;animation:flick .18s ease-in-out infinite alternate}
+.flame:nth-of-type(2){animation-delay:.07s}.flame:nth-of-type(3){animation-delay:.12s}
+@keyframes flick{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(1.18) rotate(3deg)}}
+.celebrant{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.14)}
+.celebrant:first-of-type{border-top:0;padding-top:0}
+.cname{font-family:Fraunces,serif;font-size:30px;font-weight:800;line-height:1.08;letter-spacing:-.01em;padding-right:96px}
+.cname small{display:block;font-family:Manrope,sans-serif;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:6px}
+.agebig{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px}
+.agebig b{font-family:Fraunces,serif;font-size:58px;line-height:.9;font-weight:800;
+  background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.agebig span{font-size:15px;color:var(--muted);font-weight:600}
+.wish{position:relative;margin-top:14px;padding:16px 16px 14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line);
+  font-size:15.5px;line-height:1.55;color:#fff3fa}
+.wish::before{content:"“";position:absolute;top:-18px;left:12px;font-family:Fraunces,serif;font-size:64px;color:var(--pink);opacity:.7;line-height:1}
+.wish.fade{animation:fadein .45s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 15px;border-radius:13px;font-weight:700;font-size:14px;
+  background:var(--card2);border:1px solid var(--line);text-decoration:none;color:var(--txt);transition:transform .12s,background .2s}
+.btn:active{transform:scale(.95)}
+.btn.primary{background:linear-gradient(135deg,var(--pink),#ff7b6b);border-color:transparent;color:#fff;box-shadow:0 8px 22px -8px rgba(255,95,162,.7)}
+.btn.ms{background:linear-gradient(135deg,#00b2ff,#a334fa 60%,#ff5c87);border-color:transparent;color:#fff}
+.btn.wa{background:#1faa59;border-color:transparent;color:#fff}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#ffa94d);color:#3a1600;border-color:transparent}
+.btn.danger{color:#ff8fa8}
+.btn.danger.armed{background:#e2335d;color:#fff;border-color:transparent}
+.btn svg{width:17px;height:17px}
+.next-days{font-family:Fraunces,serif;font-size:64px;font-weight:800;line-height:.9;margin:14px 0 2px;
+  background:linear-gradient(180deg,#fff,#ffb3d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.next-days small{font-family:Manrope,sans-serif;font-size:16px;font-weight:700;-webkit-text-fill-color:var(--muted);margin-left:6px}
+.recent{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.5}
+.recent button{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0}
+
+/* ===== Sections & list ===== */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:6px 4px 10px}
+.sec-h h2{font-family:Fraunces,serif;font-size:21px;font-weight:800;margin:0}
+.sec-h span{font-size:12.5px;color:var(--faint);font-weight:600}
+.search{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:5;margin:0 0 12px}
+.search input{width:100%;height:48px;border-radius:16px;border:1px solid var(--line);background:rgba(28,10,52,.82);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:0 16px 0 44px;font-size:16px;outline:none}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{border-color:rgba(255,95,162,.6)}
+.search svg{position:absolute;left:15px;top:14px;width:20px;height:20px;opacity:.55;z-index:1;pointer-events:none}
+.month{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:16px 6px 8px}
+.list{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);
+  text-align:left;width:100%;transition:transform .12s,background .2s;animation:pop .4s both}
+.item:active{transform:scale(.98);background:var(--card2)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.item.today{background:linear-gradient(120deg,rgba(255,95,162,.22),rgba(255,207,92,.16));border-color:rgba(255,207,92,.45)}
+.av{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.meta{flex:1;min-width:0}
+.meta .n{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .n b{font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.meta .s{font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:500}
+.right{text-align:right;flex:none}
+.right .d{font-weight:800;font-size:14px}
+.badge{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+.badge.hot{background:rgba(255,95,162,.2);color:#ffb3d6}
+.badge.now{background:var(--gold);color:#3a1600}
+.rel{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--rc) 18%,transparent);color:color-mix(in srgb,var(--rc) 70%,#fff);border:1px solid color-mix(in srgb,var(--rc) 35%,transparent);margin-right:6px;vertical-align:1px;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.chip.on{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;border-color:transparent}
+.chip i{font-style:normal;opacity:.7;margin-left:4px;font-weight:600}
+.field select{width:100%;height:50px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:0 14px;font-size:16px;outline:none;color:var(--txt);-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field select option,.field select optgroup{background:#2b1150;color:#fff}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+
+/* ===== FAB ===== */
+.fab{position:fixed;right:max(18px,calc(50% - 262px));bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:20;width:62px;height:62px;border-radius:21px;
+  background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(255,95,162,.8);transition:transform .15s}
+.fab:active{transform:scale(.9)}
+.fab svg{width:28px;height:28px}
+
+/* ===== Sheet ===== */
+.backdrop{position:fixed;inset:0;background:rgba(6,2,14,.6);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.backdrop.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,#2b1150,#1a0932);border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;
+  padding:10px 20px calc(env(safe-area-inset-bottom) + 24px);transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.9,.25,1)}
+.sheet.on{transform:none}
+.handle{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:0 auto 16px}
+.sheet h3{font-family:Fraunces,serif;font-size:24px;margin:0 0 4px}
+.sheet .sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.dhead{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.dhead .av{width:64px;height:64px;border-radius:20px;font-size:22px}
+.dhead .nm{font-family:Fraunces,serif;font-size:24px;font-weight:800;line-height:1.1}
+.dhead .zd{font-size:13px;color:var(--muted);margin-top:4px;font-weight:600}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px}
+.fact span{display:block;font-size:11.5px;color:var(--faint);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.fact b{display:block;font-size:16px;margin-top:4px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:0 0 6px 4px}
+.field input,.field textarea{width:100%;height:50px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:0 14px;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.field textarea{height:110px;padding:12px 14px;resize:vertical;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.field input:focus,.field textarea:focus{border-color:rgba(255,95,162,.6)}
+.field input[type=date]{color-scheme:dark}
+.seg{display:flex;gap:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:15px;padding:4px}
+.seg button{flex:1;height:40px;border-radius:11px;font-weight:700;color:var(--muted)}
+.seg button.on{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff}
+.row{display:flex;gap:8px;margin-top:16px}
+.row .btn{flex:1;height:50px;font-size:15px}
+.note{background:rgba(62,224,200,.08);border:1px solid rgba(62,224,200,.25);border-radius:16px;padding:13px 14px;font-size:13.5px;line-height:1.55;color:#d9fff8;margin-bottom:14px}
+.note b{color:#fff}
+.hr{height:1px;background:var(--line);margin:18px 0}
+.err{color:#ff9db4;font-size:13px;margin:-4px 4px 10px;min-height:0}
+
+/* ===== Melodie ===== */
+.songbox{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.songbox .disc{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:20px;
+  background:radial-gradient(circle,#2b1150 18%,transparent 19%),conic-gradient(var(--pink),var(--violet),var(--teal),var(--gold),var(--pink))}
+.songbox .disc.spin{animation:spin 2.4s linear infinite}
+.songbox .t{flex:1;min-width:0}
+.songbox .t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.songbox .t span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.field input[type=checkbox]{width:22px;height:22px;flex:none;padding:0;margin:0;border-radius:5px;-webkit-appearance:checkbox;appearance:auto;accent-color:#ff5fa2;background:none;border:0}
+.field label.songtoggle,.field label.toggle{display:flex;text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:700;color:#fff1cf;margin-left:0;margin-right:0}
+.field label.toggle{color:var(--txt)}
+.field label.btn{display:inline-flex;font-size:14px;text-transform:none;letter-spacing:0;color:#fff;margin:0;font-weight:700}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-top:10px;font-size:14px;font-weight:600}
+.sw{position:relative;width:50px;height:30px;flex:none;border-radius:99px;background:rgba(255,255,255,.18);transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:linear-gradient(135deg,var(--pink),var(--violet))}.sw.on::after{left:23px}
+#nowPlaying{position:fixed;left:50%;transform:translate(-50%,30px);bottom:calc(env(safe-area-inset-bottom) + 24px);z-index:30;opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(30,10,58,.92);border:1px solid rgba(255,207,92,.4);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:700;font-size:13.5px;max-width:calc(100% - 120px);transition:.3s}
+#nowPlaying.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#nowPlaying span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nowPlaying button{flex:none;height:34px;padding:0 12px;border-radius:999px;background:var(--gold);color:#3a1600;font-weight:800}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;flex:none}
+.eq i{width:3px;background:var(--gold);border-radius:2px;animation:eq .8s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+
+/* ===== Toast & confetti ===== */
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 160px);transform:translate(-50%,20px);z-index:60;opacity:0;pointer-events:none;
+  background:#fff;color:#2a1050;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:.3s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;z-index:55;pointer-events:none}
+/* ===== File ===== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-around;gap:4px;
+  padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:rgba(22,8,41,.9);border-top:1px solid var(--line);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tabbar button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;font-size:11.5px;font-weight:800;color:var(--muted)}
+.tabbar button span{font-size:20px;filter:grayscale(.6);opacity:.8}
+.tabbar button.on{color:#fff;background:rgba(255,255,255,.08)}
+.tabbar button.on span{filter:none;opacity:1}
+.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)!important}
+.fab{bottom:calc(env(safe-area-inset-bottom) + 86px)!important}
+#calView{display:none}
+body[data-tab="calendar"] .grid{display:none}
+body[data-tab="calendar"] #calView{display:block}
+body[data-tab="calendar"] .fab{display:none}
+@media (max-width:999px){
+  body:not([data-tab="persoane"]) .colR{display:none}
+  body[data-tab="persoane"] .colL{display:none}
+}
+/* ===== Calendar ortodox ===== */
+.church{position:relative;margin:0 0 24px;padding:18px 18px 16px;border-radius:24px;background:linear-gradient(160deg,rgba(255,236,190,.09),rgba(255,255,255,.04));border:1px solid rgba(255,207,92,.28)}
+.church.redday{border-color:rgba(255,77,109,.5);background:linear-gradient(160deg,rgba(255,77,109,.14),rgba(255,207,92,.06))}
+.ch-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.ch-line{display:flex;gap:9px;align-items:flex-start;margin-top:10px;line-height:1.45}
+.ch-line.main{font-family:Fraunces,serif;font-size:19px;font-weight:600}
+.ch-line.mob{font-size:15px;font-weight:700;color:#ffe3b0}
+.cross{flex:none;font-size:18px;line-height:1.2}
+.cross.red{color:#ff4d6d;text-shadow:0 0 12px rgba(255,77,109,.6)}
+.cross.blk{color:#1a0f14;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.ch-fast{margin-top:12px}
+.fast{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.fast.post{background:rgba(62,224,200,.1);border-color:rgba(62,224,200,.3);color:#c9fff5}
+.fast.peste{background:rgba(122,184,255,.12);border-color:rgba(122,184,255,.35);color:#d6e8ff}
+.fast.negru{background:rgba(0,0,0,.35);color:#fff}
+.fast.harti,.fast.none{color:var(--muted)}
+.ch-read{margin-top:14px;width:100%;height:46px;background:linear-gradient(135deg,rgba(255,207,92,.22),rgba(255,138,92,.18));border-color:rgba(255,207,92,.4);color:#fff3d6}
+.ch-note{margin-top:9px;font-size:11.5px;color:var(--faint);line-height:1.45}
+/* ===== Pomenire ===== */
+.memo-card{position:relative;margin:-8px 0 26px;padding:20px 18px 18px;border-radius:26px;background:linear-gradient(170deg,rgba(255,236,190,.08),rgba(12,6,24,.6));border:1px solid rgba(255,236,190,.22)}
+.memo-card .candle-wrap{position:absolute;right:16px;top:10px;width:46px;height:92px}
+.candle{width:100%;height:100%}
+.hero-tag.memo{background:rgba(255,236,190,.1);color:#ffeec4;border-color:rgba(255,236,190,.3)}
+.celebrant.memo .cname{font-size:25px;padding-right:56px}
+.wish.memo{background:rgba(255,236,190,.06);border-color:rgba(255,236,190,.2);color:#fff6e6}
+.wish.memo::before{color:#ffeec4}
+.support{margin-top:14px;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18)}
+.sup-h{font-size:13.5px;font-weight:800;margin:0 2px 2px}
+.sup-h span{font-weight:600;color:var(--muted)}
+.sup-h button{color:var(--gold);font-weight:800;padding:0}
+.support .wish{margin-top:10px;font-size:14.5px}
+.candle-av{background:linear-gradient(160deg,#3a2b4f,#1c1230)!important;border:1px solid rgba(255,236,190,.25);font-size:22px}
+.candle-av.big{width:64px;height:64px;border-radius:20px;font-size:30px;display:grid;place-items:center;flex:none}
+.item.memo-item{background:linear-gradient(120deg,rgba(255,236,190,.06),rgba(255,255,255,.03));border-color:rgba(255,236,190,.16)}
+.memlist{display:flex;flex-direction:column;gap:6px}
+.memlist div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13.5px}
+.memlist span{color:var(--muted);text-align:right}
+.linkbox{margin:12px 2px 0;padding:11px 13px;border-radius:14px;background:rgba(255,236,190,.06);border:1px solid rgba(255,236,190,.2);font-size:13.5px;line-height:1.6}
+.linkbox button{color:var(--gold);font-weight:800;padding:0}
+.linkbox span{color:var(--muted)}
+.fact.wide{grid-column:1 / -1}
+.fact em{font-style:normal;color:var(--muted);font-size:13px;font-weight:600}
+details.more{margin-top:14px}
+details.more summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--gold);padding:8px 2px}
+.songtoggle{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,207,92,.08);border:1px solid rgba(255,207,92,.28);font-size:13.5px;font-weight:700;color:#fff1cf;cursor:pointer}
+.songtoggle input{width:22px;height:22px;flex:none;accent-color:#ff5fa2}
+.implist{display:flex;flex-direction:column;gap:5px;max-height:46vh;overflow-y:auto;margin-bottom:6px}
+.improw{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.improw input{width:20px;height:20px;flex:none;accent-color:#ff5fa2}
+.improw .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.improw .d{flex:none;color:var(--muted);font-size:12.5px;font-weight:700;text-align:right}
+.improw em{font-style:normal;color:var(--gold);font-weight:700;margin-left:4px}
+.songbox2{margin-top:10px}
+.songbox2 .songtoggle{margin-top:0}
+.songpick{margin-top:8px}
+.songpick select,.songnew input{width:100%;height:46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);padding:0 12px;font-size:15px;outline:none;-webkit-appearance:none;appearance:none}
+.songpick select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.songpick select option{background:#2b1150}
+.songnew{margin-top:8px;padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2)}
+.songnew input{margin-bottom:6px}
+.songnew-row{display:flex;gap:6px}
+.songnew-row input{flex:1}
+.songnew-row .btn{height:46px;flex:none}
+.songrow{display:grid;grid-template-columns:34px 1fr 40px;gap:6px;align-items:center;margin-bottom:6px}
+.songrow .star{height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:16px}
+.songrow .star.on{background:rgba(255,207,92,.2);border-color:rgba(255,207,92,.5)}
+.songrow .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.songrow .t a{font-size:11.5px;color:var(--muted);word-break:break-all}
+.ytlink{color:#ffcf5c;word-break:break-all;text-decoration:underline;text-underline-offset:3px}
+.linkrow{display:grid;grid-template-columns:1fr 1fr 40px;gap:6px;margin-bottom:6px}
+.linkrow select{height:46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);padding:0 10px;font-size:14px;-webkit-appearance:none;appearance:none}
+.linkrow select option,.linkrow select optgroup{background:#2b1150}
+.lk-x{height:46px;border-radius:13px;background:rgba(255,77,109,.15);color:#ff9db4;font-weight:800}
+/* ===== Grila calendarului ===== */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.cal-head .iconbtn{font-size:26px;font-weight:700}
+.cal-title{font-family:Fraunces,serif;font-size:28px;font-weight:800;text-transform:capitalize}
+.cal-title span{color:var(--muted);font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-grid .wd{text-align:center;font-size:11.5px;font-weight:800;color:var(--faint);padding:4px 0}
+.cd{position:relative;aspect-ratio:1/1.12;border-radius:13px;background:var(--card);border:1px solid var(--line);padding:5px 5px 4px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.cd.empty{background:none;border:0}
+.cd .cn{font-weight:800;font-size:14px}
+.cd.sun .cn{color:#ffb3c4}
+.cd.red{background:linear-gradient(160deg,rgba(255,77,109,.2),rgba(255,255,255,.04));border-color:rgba(255,77,109,.4)}
+.cd.red .cn{color:#ff6b86}
+.cd.today{outline:2px solid var(--gold);outline-offset:1px}
+.cd .cx{position:absolute;top:4px;right:5px;font-size:10px}
+.cd .cx.r{color:#ff4d6d}.cd .cx.n{color:rgba(255,255,255,.55)}
+.cd .cf{font-size:10px;line-height:1;height:11px}
+.cd .dots{display:flex;gap:3px;height:7px}
+.dt{display:inline-block;width:7px;height:7px;border-radius:50%}
+.dt.bd{background:var(--pink)}.dt.nd{background:var(--gold)}.dt.mm{background:#d9cfb8}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 2px 6px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.evlist{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.evrow{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:15px;background:var(--card);border:1px solid var(--line);width:100%}
+.evd{flex:none;width:40px;text-align:center;font-family:Fraunces,serif;font-size:20px;font-weight:800;line-height:1}
+.evd small{display:block;font-family:Manrope,sans-serif;font-size:10.5px;color:var(--faint);font-weight:700;margin-top:3px}
+.evd.red{color:#ff6b86}
+.evt{display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.4}
+.evt b{font-weight:800}
+.evt span{color:var(--muted)}
+
+/* ===== Calculator (ecran lat) ===== */
+@media (min-width:1000px){
+  .wrap{max-width:1200px;padding-left:36px;padding-right:36px;padding-top:32px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+  h1{font-size:54px}
+  .search{top:12px}
+  .fab{right:36px;bottom:32px}
+  .item{cursor:pointer}
+  .item:hover{background:var(--card2);transform:translateY(-1px)}
+  .btn:hover{filter:brightness(1.08)}
+  .tabbar{left:50%;right:auto;bottom:22px;transform:translateX(-50%);width:auto;border:1px solid var(--line);border-radius:999px;padding:6px;gap:6px}
+  .tabbar button{flex-direction:row;gap:8px;padding:9px 18px;border-radius:999px;font-size:14px;max-width:none}
+  .tabbar button span{font-size:17px}
+  .tabbar .tb-pers{display:none}
+  .cal-grid{gap:8px}
+  .cd{aspect-ratio:1.25/1;padding:8px}
+  #calView{max-width:900px;margin:0 auto}
+  .sheet{top:50%;bottom:auto;left:50%;right:auto;width:540px;max-height:86vh;border-radius:28px;border-bottom:1px solid var(--line);
+    transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.9,.25,1),opacity .2s;
+    padding-bottom:26px;box-shadow:0 40px 90px -20px rgba(0,0,0,.6)}
+  .sheet.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+  .handle{display:none}
+  #nowPlaying{bottom:36px}
+}
+@media (prefers-reduced-motion:reduce){.balloon,.spark,.hero::before,h1 .em,.flame{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<canvas id="confetti"></canvas>
+
+<main class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="todayLbl"></div>
+      <h1><span class="gt">La mulți ani</span> <span class="em">🎉</span></h1>
+    </div>
+    <button class="iconbtn" id="btnSettings" aria-label="Setări">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <div class="grid"><div class="colL">
+  <section class="stats" id="stats"></section>
+  <section id="hero"></section>
+  <section id="churchWrap"></section>
+
+  <div id="upcomingWrap"></div>
+  </div><div class="colR">
+
+  <div class="sec-h"><h2>Toate persoanele</h2><span id="countLbl"></span></div>
+  <div class="chips" id="chips"></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Caută după nume, lună sau relație…" autocomplete="off">
+  </div>
+  <div id="all"></div>
+  </div></div>
+  <section id="calView"></section>
+</main>
+
+<nav class="tabbar" aria-label="Navigare">
+  <button data-tab="acasa" class="on"><span>🏠</span>Acasă</button>
+  <button data-tab="calendar"><span>📅</span>Calendar</button>
+  <button data-tab="persoane" class="tb-pers"><span>👥</span>Persoane</button>
+</nav>
+
+<button class="fab" id="fab" aria-label="Adaugă persoană">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="handle"></div><div id="sheetBody"></div></div>
+<div id="toast"></div>
+<div id="nowPlaying"><span class="eq"><i></i><i></i><i></i></span><span id="npName"></span><button data-act="stopsong">Oprește</button></div>
+
+<script>
+/* ================= DATE INIȚIALE ================= */
+const SEED = []; // lista se încarcă din fișierul JSON, nu e publicată pe internet
+
+/* ================= UTILITARE ================= */
+const $ = s => document.querySelector(s);
+const MONTHS = ["ianuarie","februarie","martie","aprilie","mai","iunie","iulie","august","septembrie","octombrie","noiembrie","decembrie"];
+const MON3 = ["ian","feb","mar","apr","mai","iun","iul","aug","sep","oct","noi","dec"];
+const WDAYS = ["duminică","luni","marți","miercuri","joi","vineri","sâmbătă"];
+const pad = n => String(n).padStart(2,"0");
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tc = s => s.toLocaleLowerCase("ro-RO").replace(/(^|[\s\-])(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase("ro-RO"));
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const isLeap = y => (y%4===0 && y%100!==0) || y%400===0;
+// numerale românești: 1 an, 19 ani, 20 de ani, 101 ani…
+function nr(n, sg, pl){ if(n===1) return "1 "+sg; const r=n%100; return n+" "+((r===0||r>=20)?"de ":"")+pl; }
+const ani = n => nr(n,"an","ani");
+const zile = n => nr(n,"zi","zile");
+function hash(str){ let h=2166136261; for(const c of str){ h^=c.codePointAt(0); h=Math.imul(h,16777619);} return h>>>0; }
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+const FEMALE_EXTRA = ["ANI","CARMEN","ALIS","BEATRICE","ALICE","INES","MIRIAM","NICOLE","DORIS"];
+const MALE_A = ["LUCA","MIHAITA","NICHITA","TOMA","ILIESCU","SAVA","COSTEA","MIRCEA","MILEA","BOGDANA_X"];
+function guessGender(prenume){
+  const first = prenume.trim().split(/[\s\-]+/)[0].toUpperCase();
+  const plain = norm(first).toUpperCase();
+  if(FEMALE_EXTRA.includes(plain)) return "F";
+  if(MALE_A.includes(plain)) return "M";
+  return /A$/.test(plain) ? "F" : "M";
+}
+
+/* ================= RELAȚII ================= */
+// [cheie, categorie, etichetă masculin, etichetă feminin, gen impus]
+const REL_LIST = [
+  ["sot","familie","Soț","Soț","M"],["sotie","familie","Soție","Soție","F"],
+  ["mama","familie","Mamă","Mamă","F"],["tata","familie","Tată","Tată","M"],
+  ["fiu","familie","Fiu","Fiu","M"],["fiica","familie","Fiică","Fiică","F"],
+  ["frate","familie","Frate","Frate","M"],["sora","familie","Soră","Soră","F"],
+  ["bunic","familie","Bunic","Bunic","M"],["bunica","familie","Bunică","Bunică","F"],
+  ["nepot","familie","Nepot","Nepot","M"],["nepoata","familie","Nepoată","Nepoată","F"],
+  ["unchi","familie","Unchi","Unchi","M"],["matusa","familie","Mătușă","Mătușă","F"],
+  ["var","familie","Văr","Văr","M"],["verisoara","familie","Verișoară","Verișoară","F"],
+  ["cumnat","familie","Cumnat","Cumnat","M"],["cumnata","familie","Cumnată","Cumnată","F"],
+  ["socru","familie","Socru","Socru","M"],["soacra","familie","Soacră","Soacră","F"],
+  ["ginere","familie","Ginere","Ginere","M"],["nora","familie","Noră","Noră","F"],
+  ["nas","familie","Naș","Naș","M"],["nasa","familie","Nașă","Nașă","F"],
+  ["fin","familie","Fin","Fin","M"],["fina","familie","Fină","Fină","F"],
+  ["ruda","familie","Rudă","Rudă",""],
+  ["prieten_bun","prieteni","Prieten apropiat","Prietenă apropiată",""],
+  ["prieten","prieteni","Prieten","Prietenă",""],
+  ["copilarie","prieteni","Prieten din copilărie","Prietenă din copilărie",""],
+  ["coleg","colegi","Coleg","Colegă",""],
+  ["sef","colegi","Șef","Șefă",""],
+  ["colaborator","colegi","Colaborator","Colaboratoare",""],
+  ["fost_elev","colegi","Fost elev","Fostă elevă",""],
+  ["vecin","altii","Vecin","Vecină",""],
+  ["cunostinta","altii","Cunoștință","Cunoștință",""],
+  ["client","altii","Client","Clientă",""],
+  ["altul","altii","Altă relație…","Altă relație…",""]
+];
+const REL = Object.fromEntries(REL_LIST.map(r=>[r[0],{key:r[0],cat:r[1],m:r[2],f:r[3],gen:r[4]}]));
+const CATS = {familie:{name:"Familie",icon:"❤️",color:"#ff5fa2"},prieteni:{name:"Prieteni",icon:"⭐",color:"#ffcf5c"},colegi:{name:"Colegi",icon:"💼",color:"#3ee0c8"},altii:{name:"Alții",icon:"🤝",color:"#a98bff"}};
+function relLabel(p){
+  if(!p.rel || !REL[p.rel]) return "";
+  if(p.rel==="altul") return (p.relText||"").trim();
+  const r=REL[p.rel]; return p.gen==="F"?r.f:r.m;
+}
+const relCat = p => (p.rel && REL[p.rel]) ? REL[p.rel].cat : "";
+function relPill(p){
+  const l=relLabel(p); if(!l) return "";
+  const c=CATS[relCat(p)];
+  return `<span class="rel" style="--rc:${c.color}">${c.icon} ${esc(l)}</span>`;
+}
+
+/* ================= STOCARE ================= */
+const KEY="lma_people_v1", KEY_SIG="lma_sig_v1";
+function seedPeople(){
+  return SEED.map(([n,p,d],i)=>{ const [dd,mm,yy]=d.split("."); return {id:"p"+i+"_"+hash(n+p+d).toString(36), nume:n, prenume:p, data:`${yy}-${mm}-${dd}`, gen:guessGender(p)}; });
+}
+function load(){ try{ const s=localStorage.getItem(KEY); if(s){ const a=JSON.parse(s); if(Array.isArray(a)) return a; } }catch(e){} return seedPeople(); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(people)); }catch(e){} }
+let people = load();
+let signature = ""; try{ signature = localStorage.getItem(KEY_SIG)||""; }catch(e){}
+const variants = {};
+/* Urări editate exclusiv pentru hero, păstrate pe persoană și an. */
+const HERO_EDIT_KEY="lma_hero_edits_v1";
+let heroEdits={};
+try { heroEdits=JSON.parse(localStorage.getItem(HERO_EDIT_KEY)||"{}")||{}; } catch(e){ heroEdits={}; }
+const heroYearKey=k=>k+"|"+TODAY.getFullYear();
+function heroText(k,generated){ return Object.prototype.hasOwnProperty.call(heroEdits,heroYearKey(k))?heroEdits[heroYearKey(k)]:generated; }
+function saveHeroEdits(){ try{localStorage.setItem(HERO_EDIT_KEY,JSON.stringify(heroEdits));}catch(e){toast("Nu s-a putut salva permanent urarea");} }
+
+/* melodia proprie de pe YouTube, atașată opțional la urări */
+const KEY_YT="lma_yt_v1";
+const MY_SONG={title:"La Mulți Ani din Inimă",url:"https://www.youtube.com/watch?v=99TGICDb5ac"};
+let yt={on:false,def:0,list:[MY_SONG]};
+try{ const v=JSON.parse(localStorage.getItem(KEY_YT)||"null");
+  if(v){ if(Array.isArray(v.list)&&v.list.length) yt={on:!!v.on,def:Math.min(v.def||0,v.list.length-1),list:v.list}; else yt.on=!!v.on; } }catch(e){}
+function saveYT(){ try{ localStorage.setItem(KEY_YT,JSON.stringify(yt)); }catch(e){} }
+const songChoice={}; // alegerea melodiei pentru fiecare mesaj în parte
+function songFor(key){ const i=songChoice[key]; return yt.list[(i!=null&&yt.list[i])?i:yt.def]||yt.list[0]; }
+function withSong(t,key){ const sg=songFor(key); return (yt.on && sg && sg.url) ? `${t}\n\n🎵 O melodie pentru tine: „${sg.title||"La mulți ani"}”\n${sg.url}` : t; }
+function ytId(u){ const m=String(u).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m?m[1]:null; }
+function cleanYT(u){ u=String(u||"").trim(); const m=u.match(/https?:\/\/\S+/); if(m) u=m[0]; const id=ytId(u); return id?`https://www.youtube.com/watch?v=${id}`:null; }
+function addSong(url,title){ const u=cleanYT(url); if(!u) return -1; const ex=yt.list.findIndex(x=>ytId(x.url)===ytId(u)); if(ex>=0){ if(title&&title.trim()) yt.list[ex].title=title.trim(); saveYT(); return ex; } yt.list.push({title:(title||"").trim()||"Melodie de pe YouTube",url:u}); saveYT(); return yt.list.length-1; }
+let catFilter = "all";
+
+/* ================= CALCUL ZILE / VÂRSTĂ ================= */
+function todayDate(){ const n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
+let TODAY = todayDate();
+function parse(iso){ const [y,m,d]=iso.split("-").map(Number); return {y,m,d}; }
+function bdayIn(m,d,year){ if(m===2&&d===29&&!isLeap(year)) d=28; return new Date(year,m-1,d); }
+const dayDiff = (a,b) => Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+function info(p){
+  const {y,m,d}=parse(p.data);
+  let next=bdayIn(m,d,TODAY.getFullYear());
+  if(next<TODAY) next=bdayIn(m,d,TODAY.getFullYear()+1);
+  const days=dayDiff(TODAY,next);
+  const thisYear=bdayIn(m,d,TODAY.getFullYear());
+  const ageNow=TODAY.getFullYear()-y-(TODAY<thisYear?1:0);
+  const turning=next.getFullYear()-y;
+  const since=dayDiff(thisYear,TODAY); // >0 dacă a trecut anul acesta
+  const birth=new Date(y,m-1,d);
+  return {y,m,d,next,days,ageNow,turning,isToday:days===0,since,birth,nyear:!!p.nyear};
+}
+function zodiac(m,d){
+  const Z=[["Capricorn","♑",20],["Vărsător","♒",19],["Pești","♓",20],["Berbec","♈",20],["Taur","♉",20],["Gemeni","♊",21],["Rac","♋",22],["Leu","♌",22],["Fecioară","♍",22],["Balanță","♎",22],["Scorpion","♏",21],["Săgetător","♐",21]];
+  const z = d<=Z[m-1][2] ? Z[m-1] : Z[m%12];
+  return z[1]+" "+z[0];
+}
+const fullName = p => `<b>${esc(tc(p.nume))}</b> ${esc(tc(p.prenume))}`;
+const plainName = p => `${tc(p.nume)} ${tc(p.prenume)}`;
+const callName = p => tc(p.prenume.trim().split(/\s+/)[0]);
+const fmtDate = dt => `${dt.getDate()} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`;
+const fmtNum = i => i.nyear?`${pad(i.d)}.${pad(i.m)}`:`${pad(i.d)}.${pad(i.m)}.${i.y}`;
+const fmtDM = dt => `${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
+function whenLabel(days){ if(days===0) return "astăzi"; if(days===1) return "mâine"; if(days===2) return "poimâine"; return "peste "+zile(days); }
+
+/* ================= CALENDAR ORTODOX — SFINȚI PE ZILE FIXE =================
+   Marcaj: R = cruce roșie, N = cruce neagră, gol = fără cruce.
+   Informație orientativă; pentru calendarul oficial complet: calendar.patriarhia.ro */
+const SF = {
+1:["R|Tăierea Împrejur cea după trup a Domnului; Sf. Ierarh Vasile cel Mare","|Sf. Ierarh Silvestru, episcopul Romei; Sf. Cuv. Serafim de Sarov","|Sf. Proroc Maleahi; Sf. Mc. Gordie","|Soborul Sfinților 70 de Apostoli; Sf. Cuv. Teoctist","|Sf. Mc. Teopempt și Teona; Sf. Cuv. Sinclitichia (Ajunul Bobotezei)","R|Botezul Domnului (Boboteaza)","R|Soborul Sf. Proroc Ioan Botezătorul","|Sf. Cuv. Gheorghe Hozevitul; Sf. Cuv. Domnica","|Sf. Mc. Polieuct; Sf. Cuv. Eustratie","|Sf. Ierarh Grigorie de Nyssa; Sf. Cuv. Antipa de la Calapodești","|Sf. Cuv. Teodosie cel Mare, începătorul vieții de obște","|Sf. Mc. Tatiana diaconița; Sf. Mc. Mertie","N|Sf. Mc. Ermil și Stratonic","|Sf. Cuv. Părinți uciși în Sinai și Rait; Sf. Nina, luminătoarea Georgiei","|Sf. Cuv. Pavel Tebeul și Ioan Colibașul","|Cinstirea lanțului Sf. Apostol Petru","N|Sf. Cuv. Antonie cel Mare","|Sf. Ierarhi Atanasie și Chiril, arhiepiscopii Alexandriei","|Sf. Cuv. Macarie cel Mare; Sf. Ierarh Marcu al Efesului","N|Sf. Cuv. Eftimie cel Mare","|Sf. Cuv. Maxim Mărturisitorul; Sf. Mc. Neofit","|Sf. Apostol Timotei; Sf. Cuv. Mc. Anastasie Persul","|Sf. Sfințit Mc. Clement, episcopul Ancirei; Sf. Mc. Agatanghel","|Sf. Cuv. Xenia; Sf. Sfințit Mc. Vavila","N|Sf. Ierarh Grigorie Teologul","|Sf. Cuv. Xenofont, soția sa Maria și fiii lor, Arcadie și Ioan","N|Aducerea moaștelor Sf. Ierarh Ioan Gură de Aur","|Sf. Cuv. Efrem Sirul; Sf. Cuv. Paladie","|Aducerea moaștelor Sf. Sfințit Mc. Ignatie Teoforul","R|Sfinții Trei Ierarhi: Vasile cel Mare, Grigorie Teologul și Ioan Gură de Aur","|Sf. Doctori fără de arginți Chir și Ioan"],
+2:["|Sf. Mc. Trifon; Sf. Mc. Perpetua","R|Întâmpinarea Domnului","|Sf. și Dreptul Simeon, primitorul de Dumnezeu, și Sf. Proorociță Ana","|Sf. Cuv. Isidor Pelusiotul; Sf. Cuv. Nicolae Mărturisitorul","|Sf. Mc. Agata","|Sf. Ierarh Vucol, episcopul Smirnei; Sf. Ierarh Fotie al Constantinopolului","|Sf. Ierarh Partenie, episcopul Lampsacului; Sf. Cuv. Luca","|Sf. Mare Mc. Teodor Stratilat; Sf. Proroc Zaharia","|Sf. Mc. Nichifor","N|Sf. Sfințit Mc. Haralambie","|Sf. Sfințit Mc. Vlasie; Sf. Împărăteasă Teodora","|Sf. Ierarh Meletie, arhiepiscopul Antiohiei","|Sf. Cuv. Martinian; Sf. Ap. Acvila și Priscila","|Sf. Cuv. Auxentie; Sf. Chiril, luminătorul slavilor","|Sf. Ap. Onisim; Sf. Cuv. Eusebiu","|Sf. Mc. Pamfil, Valent, Pavel și cei împreună cu ei","|Sf. Mare Mc. Teodor Tiron","|Sf. Ierarh Leon, episcopul Romei","|Sf. Ap. Arhip, Filimon și Apfia","|Sf. Ierarh Leon, episcopul Cataniei; Sf. Cuv. Visarion","|Sf. Cuv. Timotei; Sf. Ierarh Eustatie al Antiohiei","|Aflarea moaștelor Sf. Mucenici din Evghenia","|Sf. Sfințit Mc. Policarp, episcopul Smirnei","N|Întâia și a doua aflare a capului Sf. Ioan Botezătorul","|Sf. Ierarh Tarasie, patriarhul Constantinopolului","|Sf. Ierarh Porfirie, episcopul Gazei","|Sf. Cuv. Procopie Decapolitul","N|Sf. Cuv. Ioan Casian și Gherman; Sf. Cuv. Vasile Mărturisitorul","N|Sf. Cuv. Ioan Casian și Gherman"],
+3:["|Sf. Cuv. Mc. Evdochia; Sf. Cuv. Domnina","|Sf. Sfințit Mc. Teodot, episcopul Cirenei","|Sf. Mc. Eutropiu, Cleonic și Vasilisc","|Sf. Cuv. Gherasim de la Iordan","|Sf. Mc. Conon Isaurul","|Sf. 42 de Mucenici din Amoreea","N|Sf. Sfințiți Mc. Efrem, episcopul Tomisului, și cei din Cherson","|Sf. Cuv. Teofilact Mărturisitorul","N|Sfinții 40 de Mucenici din Sevastia","|Sf. Mc. Codrat din Corint","|Sf. Ierarh Sofronie, patriarhul Ierusalimului","|Sf. Cuv. Teofan Mărturisitorul; Sf. Ierarh Grigorie Dialogul","|Aducerea moaștelor Sf. Ierarh Nichifor","|Sf. Cuv. Benedict de Nursia","|Sf. Mc. Agapie și cei împreună cu el","|Sf. Mc. Sabin","|Sf. Cuv. Alexie, omul lui Dumnezeu","|Sf. Ierarh Chiril, arhiepiscopul Ierusalimului","|Sf. Mc. Hrisant și Daria","|Sf. Cuv. Mucenici uciși în mănăstirea Sf. Sava","|Sf. Cuv. Iacob Mărturisitorul","|Sf. Sfințit Mc. Vasile, preotul Ancirei","|Sf. Cuv. Mc. Nicon și cei 199 de ucenici ai săi","|Sf. Cuv. Zaharia; Înainteprăznuirea Bunei Vestiri","R|Buna Vestire","|Soborul Sf. Arhanghel Gavriil","|Sf. Mc. Matroana din Tesalonic","|Sf. Cuv. Ilarion cel Nou; Sf. Ap. Irodion","|Sf. Mc. Marcu, episcopul Aretuselor, și Chiril diaconul","|Sf. Cuv. Ioan Scărarul","|Sf. Sfințit Mc. Ipatie, episcopul Gangrelor"],
+4:["|Sf. Cuv. Maria Egipteanca","|Sf. Cuv. Tit, făcătorul de minuni","|Sf. Cuv. Nichita Mărturisitorul","|Sf. Cuv. Iosif, scriitorul de cântări, și Gheorghe din Maleon","|Sf. Mc. Teodul și Agatopod","|Sf. Ierarh Eutihie, patriarhul Constantinopolului","|Sf. Mc. Caliopie; Sf. Ierarh Gheorghe Mărturisitorul","|Sf. Ap. Irodion, Agav, Rufus, Flegont, Asincrit și Herma","|Sf. Mc. Eupsihie","|Sf. Mc. Terentie, Pompie și cei împreună cu ei","N|Sf. Ierarh Calinic de la Cernica; Sf. Sfințit Mc. Antipa","|Sf. Ierarh Vasile Mărturisitorul, episcopul Pariei","|Sf. Ierarh Martin Mărturisitorul, papa Romei","|Sf. Ap. Aristarh, Pud și Trofim","|Sf. Mc. Crescent","|Sf. Mc. Agapi, Irina și Hionia","|Sf. Sfințit Mc. Simeon din Persia","|Sf. Cuv. Ioan, ucenicul Sf. Grigorie Decapolitul","|Sf. Sfințit Mc. Pafnutie","|Sf. Cuv. Teodor Trihina","|Sf. Sfințit Mc. Ianuarie; Sf. Mc. Alexandra","|Sf. Cuv. Teodor Siceotul","R|Sf. Mare Mc. Gheorghe, purtătorul de biruință","N|Sf. Mc. Sava Stratilatul; Sf. Ierarhi Ilie Iorest și Sava Brancovici; Sf. Cuv. Iosif Mărturisitorul","N|Sf. Ap. și Evanghelist Marcu","|Sf. Sfințit Mc. Vasile, episcopul Amasiei; Sf. Glafira","|Sf. Sfințit Mc. Simeon, ruda Domnului","|Sf. Ap. Iason și Sosipatru","|Sf. 9 Mucenici din Cizic; Sf. Cuv. Memnon","|Sf. Ap. Iacob, fratele Sf. Ioan Evanghelistul"],
+5:["|Sf. Proroc Ieremia; Sf. Mc. Tamara","|Aducerea moaștelor Sf. Ierarh Atanasie cel Mare","|Sf. Mc. Timotei și Mavra","|Sf. Mc. Pelaghia","N|Sf. Mare Mc. Irina","|Sf. și Dreptul Iov cel mult-pătimitor","|Arătarea semnului Sfintei Cruci la Ierusalim","N|Sf. Ap. și Evanghelist Ioan; Sf. Cuv. Arsenie cel Mare","|Sf. Proroc Isaia; Sf. Mc. Hristofor","|Sf. Ap. Simon Zilotul","|Sf. Ierarhi Chiril și Metodie, luminătorii slavilor","N|Sf. Ierarhi Epifanie al Ciprului și Gherman al Constantinopolului; Sf. Mc. Ioan Valahul","|Sf. Mc. Glicheria","|Sf. Mc. Isidor din Hios","|Sf. Cuv. Pahomie cel Mare","|Sf. Cuv. Teodor cel Sfințit","|Sf. Ap. Andronic și Iunia","|Sf. Mc. Petru, Dionisie și cei împreună cu ei","|Sf. Sfințit Mc. Patrichie","|Sf. Mc. Talaleu","R|Sf. Împărați Constantin și mama sa, Elena","|Sf. Mc. Vasilisc","|Sf. Cuv. Mihail Mărturisitorul; Sf. Mironosiță Maria a lui Cleopa","|Sf. Cuv. Simeon din Muntele Minunat","N|A treia aflare a capului Sf. Ioan Botezătorul","|Sf. Ap. Carp și Alfeu","|Sf. Sfințit Mc. Terapont","|Sf. Ierarh Nichita, episcopul Calcedonului","|Sf. Cuv. Mc. Teodosia","|Sf. Cuv. Isaachie","|Sf. Mc. Ermie"],
+6:["|Sf. Mc. Iustin Martirul și Filosoful","N|Sf. Ierarh Nichifor Mărturisitorul; Sf. Mare Mc. Ioan cel Nou de la Suceava","|Sf. Mc. Luchilian","N|Sf. Ierarh Mitrofan, patriarhul Constantinopolului","|Sf. Sfințit Mc. Dorotei, episcopul Tirului","|Sf. Cuv. Visarion și Ilarion cel Nou","|Sf. Sfințit Mc. Teodot al Ancirei","N|Aducerea moaștelor Sf. Mare Mc. Teodor Stratilat","|Sf. Ierarh Chiril, arhiepiscopul Alexandriei","|Sf. Sfințiți Mc. Alexandru și Antonina","N|Sf. Ap. Bartolomeu și Barnaba","|Sf. Cuv. Onufrie cel Mare și Petru Athonitul","|Sf. Mc. Acvilina","|Sf. Proroc Elisei; Sf. Ierarh Metodie","N|Sf. Proroc Amos; Fericitul Augustin","N|Sf. Ierarh Tihon, făcătorul de minuni","|Sf. Mc. Manuil, Savel și Ismail","|Sf. Mc. Leontie","|Sf. Ap. Iuda, ruda Domnului","|Sf. Sfințit Mc. Metodie, episcopul Patarelor","|Sf. Mc. Iulian din Tars","N|Sf. Sfințit Mc. Eusebiu, episcopul Samosatei","|Sf. Mc. Agripina","R|Nașterea Sf. Proroc Ioan Botezătorul (Sânzienele)","|Sf. Cuv. Mc. Fevronia","|Sf. Cuv. David din Tesalonic","|Sf. Cuv. Samson, primitorul de străini","|Aducerea moaștelor Sf. Doctori fără de arginți Chir și Ioan","R|Sf. Ap. Petru și Pavel","N|Soborul Sfinților 12 Apostoli"],
+7:["|Sf. Doctori fără de arginți Cosma și Damian (cei din Roma)","N|Așezarea veșmântului Maicii Domnului în Vlaherne; Sf. Voievod Ștefan cel Mare","|Sf. Mc. Iachint","|Sf. Ierarh Andrei Criteanul; Sf. Cuv. Marta","|Sf. Cuv. Atanasie Athonitul; Sf. Cuv. Lampadie","|Sf. Cuv. Sisoe cel Mare","|Sf. Cuv. Toma din Maleon; Sf. Mc. Chiriachi","N|Sf. Mare Mc. Procopie","|Sf. Sfințit Mc. Pangratie","|Sf. 45 de Mucenici din Nicopolea Armeniei","N|Sf. Mare Mc. Eufimia (minunea de la Sinodul IV)","|Sf. Mc. Proclu și Ilarie","|Soborul Sf. Arhanghel Gavriil; Sf. Cuv. Ștefan Savaitul","|Sf. Ap. Acvila; Sf. Cuv. Nicodim Aghioritul","|Sf. Mc. Chiric și Iulita; Sf. Cneaz Vladimir","|Sf. Sfințit Mc. Atinoghen","N|Sf. Mare Mc. Marina","|Sf. Mc. Emilian de la Durostor; Sf. Mc. Iachint","|Sf. Cuv. Macrina; Sf. Cuv. Dia","R|Sf. Proroc Ilie Tesviteanul","|Sf. Cuv. Simeon și Ioan; Sf. Proroc Iezechiel","N|Sf. Mironosiță și întocmai cu Apostolii Maria Magdalena","|Sf. Mc. Trofim și Teofil","|Sf. Mare Mc. Hristina","N|Adormirea Sf. Ana, mama Maicii Domnului","N|Sf. Sfințit Mc. Ermolae; Sf. Cuv. Mc. Parascheva","N|Sf. Mare Mc. și Tămăduitor Pantelimon","|Sf. Ap. Prohor, Nicanor, Timon și Parmena","|Sf. Mc. Calinic; Sf. Mc. Teodota","|Sf. Ap. Sila, Silvan, Crescent, Epenet și Andronic","|Sf. și Dreptul Evdochim; Înainteprăznuirea Scoaterii Sfintei Cruci"],
+8:["N|Scoaterea Sfintei Cruci; Sf. 7 Mucenici Macabei (începutul Postului Adormirii)","|Aducerea moaștelor Sf. Arhidiacon Ștefan","|Sf. Cuv. Isachie, Dalmat și Faust","|Sf. 7 tineri din Efes","N|Sf. Cuv. Ioan Iacob Hozevitul; Sf. Mc. Eusignie","R|Schimbarea la Față a Domnului","|Sf. Cuv. Mc. Dometie","|Sf. Ierarh Emilian Mărturisitorul, episcopul Cizicului","|Sf. Ap. Matia","|Sf. Mc. Lavrentie arhidiaconul","|Sf. Mc. Evplu diaconul","|Sf. Mc. Fotie și Anicet","|Sf. Cuv. Maxim Mărturisitorul; Odovania Schimbării la Față","|Sf. Proroc Miheia; Înainteprăznuirea Adormirii","R|Adormirea Maicii Domnului","N|Sf. Martiri Brâncoveni: Constantin Vodă cu fiii săi și sfetnicul Ianache","|Sf. Mc. Miron","|Sf. Mc. Flor și Lavru","|Sf. Mc. Andrei Stratilat","|Sf. Proroc Samuel","|Sf. Ap. Tadeu; Sf. Mc. Vasa","|Sf. Mc. Agatonic","|Sf. Mc. Lup; Odovania Adormirii Maicii Domnului","|Sf. Sfințit Mc. Eutihie; Sf. Cuv. Cosma Etolianul","|Întoarcerea moaștelor Sf. Ap. Bartolomeu; Sf. Ap. Tit","N|Sf. Mc. Adrian și Natalia","N|Sf. Cuv. Pimen cel Mare; Sf. Mc. Fanurie","|Sf. Cuv. Moise Arapul","N|Tăierea capului Sf. Proroc Ioan Botezătorul","|Sf. Ierarhi Alexandru, Ioan și Pavel cel Nou, patriarhii Constantinopolului","|Punerea în raclă a brâului Maicii Domnului"],
+9:["N|Începutul anului bisericesc; Sf. Cuv. Simeon Stâlpnicul","|Sf. Mc. Mamant; Sf. Ierarh Ioan Postitorul","|Sf. Sfințit Mc. Antim, episcopul Nicomidiei; Sf. Cuv. Teoctist","|Sf. Sfințit Mc. Vavila; Sf. Proroc Moise","|Sf. Proroc Zaharia și Dreapta Elisabeta","|Pomenirea minunii Sf. Arhanghel Mihail din Colose","|Sf. Mc. Sozont; Înainteprăznuirea Nașterii Maicii Domnului","R|Nașterea Maicii Domnului","N|Sf. și Drepții Părinți Ioachim și Ana","|Sf. Mc. Minodora, Mitrodora și Nimfodora","|Sf. Cuv. Teodora din Alexandria","|Sf. Sfințit Mc. Autonom; Odovania Nașterii Maicii Domnului","|Înnoirea Bisericii Învierii; Sf. Sfințit Mc. Corneliu Sutașul","R|Înălțarea Sfintei Cruci","N|Sf. Mare Mc. Nichita; Sf. Cuv. Iosif cel Nou de la Partoș","|Sf. Mare Mc. Eufimia","|Sf. Mc. Sofia și fiicele sale: Pistis, Elpis și Agapis","|Sf. Ierarh Eumenie, episcopul Gortinei","|Sf. Mc. Trofim, Savatie și Dorimedont","N|Sf. Mare Mc. Eustatie și soția sa, Teopista","|Sf. Ap. Codrat; Sf. Proroc Iona","|Sf. Sfințit Mc. Foca","|Zămislirea Sf. Proroc Ioan Botezătorul","|Sf. Întocmai cu Apostolii Mc. Tecla; Sf. Cuv. Siluan Athonitul","|Sf. Cuv. Eufrosina","N|Mutarea Sf. Ap. și Evanghelist Ioan","N|Sf. Mc. Calistrat; Sf. Ierarh Antim Ivireanul","|Sf. Cuv. Hariton Mărturisitorul","|Sf. Cuv. Chiriac Sihastrul","|Sf. Sfințit Mc. Grigorie, luminătorul Armeniei"],
+10:["N|Acoperământul Maicii Domnului; Sf. Ap. Anania; Sf. Cuv. Roman Melodul","|Sf. Sfințit Mc. Ciprian și Sf. Mc. Iustina","|Sf. Sfințit Mc. Dionisie Areopagitul","|Sf. Sfințit Mc. Ierotei, episcopul Atenei","|Sf. Mc. Haritina","N|Sf. Ap. Toma","|Sf. Mc. Serghie și Vah","|Sf. Cuv. Pelaghia; Sf. Cuv. Taisia","|Sf. Ap. Iacob al lui Alfeu; Sf. Cuv. Andronic","|Sf. Mc. Evlampie și Evlampia","|Sf. Ap. Filip, unul din cei 7 diaconi; Sf. Cuv. Teofan Mărturisitorul","|Sf. Mc. Prov, Tarah și Andronic; Sf. Cuv. Cosma de la Maiuma","|Sf. Mc. Carp, Papil, Agatodor și Agatonica","R|Sf. Cuv. Parascheva de la Iași","|Sf. Sfințit Mc. Lucian, preotul Antiohiei; Sf. Cuv. Varsanufie","|Sf. Mc. Longhin Sutașul","|Sf. Proroc Osea; Sf. Cuv. Mc. Andrei Criteanul","N|Sf. Ap. și Evanghelist Luca","|Sf. Proroc Ioil; Sf. Mc. Uar; Sf. Cuv. Ioan de la Rila","|Sf. Mare Mc. Artemie","N|Sf. Cuv. Ilarion cel Mare; Sf. Cuv. Mărturisitori Visarion și Sofronie, Sf. Mc. Oprea","|Sf. Întocmai cu Apostolii Averchie; Sf. 7 tineri din Efes","N|Sf. Ap. Iacob, ruda Domnului","|Sf. Mare Mc. Areta","|Sf. Mc. Marcian și Martirie notarii","R|Sf. Mare Mc. Dimitrie, izvorâtorul de mir","N|Sf. Cuv. Dimitrie cel Nou, ocrotitorul Bucureștilor","|Sf. Mc. Terentie și Neonila; Sf. Cuv. Mc. Paraschevi","|Sf. Cuv. Mc. Anastasia Romana; Sf. Cuv. Avramie","|Sf. Sfințiți Mc. Zenovie și Zenovia; Sf. Ap. Cleopa","|Sf. Ap. Stahie, Amplie, Urban și Narcis; Sf. Mc. Epimah"],
+11:["|Sf. Doctori fără de arginți Cosma și Damian","|Sf. Mc. Achindin, Pigasie, Aftonie, Elpidifor și Anempodist","|Sf. Mc. Achepsima, Iosif și Aitala","|Sf. Cuv. Ioanichie cel Mare","|Sf. Mc. Galaction și Epistimia","|Sf. Ierarh Pavel Mărturisitorul, arhiepiscopul Constantinopolului","|Sf. 33 de Mucenici din Melitina; Sf. Cuv. Lazăr","R|Soborul Sf. Arhangheli Mihail și Gavriil și al tuturor puterilor cerești","N|Sf. Mc. Onisifor și Porfirie; Sf. Cuv. Matrona; Sf. Ierarh Nectarie de la Eghina","|Sf. Ap. Olimp, Rodion, Erast și Sosipatru","N|Sf. Mc. Mina, Victor și Vichentie; Sf. Cuv. Teodor Studitul","|Sf. Ierarh Ioan cel Milostiv; Sf. Cuv. Nil Sinaitul","N|Sf. Ierarh Ioan Gură de Aur","N|Sf. Ap. Filip; Sf. Ierarh Grigorie Palama","N|Sf. Mc. Gurie, Samona și Aviv; Sf. Cuv. Paisie de la Neamț (începutul Postului Nașterii Domnului)","N|Sf. Ap. și Evanghelist Matei","|Sf. Ierarh Grigorie Taumaturgul","|Sf. Mc. Platon și Roman","|Sf. Proroc Avdie; Sf. Mc. Varlaam","|Sf. Cuv. Grigorie Decapolitul; Sf. Ierarh Proclu","R|Intrarea în Biserică a Maicii Domnului (Ovidenia)","|Sf. Ap. Filimon și cei împreună cu el; Sf. Mc. Cecilia","|Sf. Ierarh Amfilohie; Sf. Ierarh Grigorie de Acragas","|Sf. Sfințiți Mc. Clement, episcopul Romei, și Petru al Alexandriei","N|Sf. Mare Mc. Ecaterina; Sf. Mare Mc. Mercurie","|Sf. Cuv. Alipie Stâlpnicul; Sf. Cuv. Nicon","|Sf. Mare Mc. Iacob Persul","|Sf. Cuv. Mc. Ștefan cel Nou","|Sf. Mc. Paramon și Filumen","R|Sf. Ap. Andrei, cel întâi chemat, ocrotitorul României"],
+12:["|Sf. Proroc Naum; Sf. Cuv. Filaret Milostivul","|Sf. Proroc Avacum","|Sf. Proroc Sofonie; Sf. Cuv. Ioan Tăcutul","N|Sf. Mare Mc. Varvara; Sf. Cuv. Ioan Damaschin","N|Sf. Cuv. Sava cel Sfințit","R|Sf. Ierarh Nicolae, arhiepiscopul Mirelor Lichiei","N|Sf. Ierarh Ambrozie, episcopul Mediolanului","|Sf. Cuv. Patapie; Sf. Ap. Sosten, Apollo și Tihic","|Zămislirea Sf. Ana, mama Maicii Domnului","|Sf. Mc. Mina, Ermoghen și Eugraf","|Sf. Cuv. Daniil Stâlpnicul","N|Sf. Ierarh Spiridon, episcopul Trimitundei","N|Sf. Mc. Eustratie, Auxentie, Eugeniu, Mardarie și Orest; Sf. Ierarh Dosoftei al Moldovei","|Sf. Mc. Tirs, Leucie și Calinic","|Sf. Sfințit Mc. Elefterie","|Sf. Proroc Agheu; Sf. Împărăteasă Teofana","|Sf. Proroc Daniel și Sf. 3 tineri: Anania, Azaria și Misail","N|Sf. Mc. Sebastian; Sf. Cuv. Daniil Sihastrul","|Sf. Mc. Bonifatie","|Sf. Sfințit Mc. Ignatie Teoforul","|Sf. Mc. Iuliana","N|Sf. Mare Mc. Anastasia; Sf. Ierarh Petru Movilă","|Sf. 10 Mucenici din Creta","|Sf. Cuv. Mc. Eugenia (Ajunul Nașterii Domnului)","R|Nașterea Domnului (Crăciunul)","R|Soborul Maicii Domnului","R|Sf. Ap., întâiul Mucenic și Arhidiacon Ștefan","|Sf. 20.000 de Mucenici arși în Nicomidia","|Sf. 14.000 de prunci uciși de Irod; Sf. Cuv. Marcel","|Sf. Mc. Anisia; Sf. Cuv. Zotic","|Sf. Cuv. Melania Romana; Odovania praznicului Nașterii Domnului"]
+};
+
+/* Sărbători cu dată schimbătoare, față de ziua de Paști (P) */
+const MOBILE = [
+  [-70,"","Duminica Vameșului și a Fariseului"],
+  [-63,"","Duminica Fiului Risipitor"],
+  [-57,"","Sâmbăta morților (Moșii de iarnă)","mosi"],
+  [-56,"","Duminica Lăsatului sec de carne (a Înfricoșătoarei Judecăți)"],
+  [-49,"","Duminica Lăsatului sec de brânză (Izgonirea lui Adam din Rai)"],
+  [-48,"","Începutul Postului Mare"],
+  [-43,"","Sâmbăta Sf. Mare Mc. Teodor Tiron"],
+  [-42,"","Duminica Ortodoxiei"],
+  [-35,"","Duminica Sf. Grigorie Palama"],
+  [-28,"","Duminica Sfintei Cruci"],
+  [-21,"","Duminica Sf. Ioan Scărarul"],
+  [-14,"","Duminica Sf. Maria Egipteanca"],
+  [-8,"","Sâmbăta lui Lazăr"],
+  [-7,"R","Intrarea Domnului în Ierusalim (Floriile)"],
+  [-3,"N","Joia Mare"],
+  [-2,"N","Vinerea Mare (Prohodul Domnului)"],
+  [-1,"","Sâmbăta Mare"],
+  [0,"R","Învierea Domnului (Sfintele Paști)"],
+  [1,"R","A doua zi de Paști"],
+  [2,"R","A treia zi de Paști"],
+  [5,"N","Izvorul Tămăduirii (Vinerea Luminată)"],
+  [7,"","Duminica Tomii"],
+  [14,"","Duminica Mironosițelor"],
+  [21,"","Duminica Slăbănogului"],
+  [24,"","Înjumătățirea Praznicului Cincizecimii"],
+  [28,"","Duminica Samarinencei"],
+  [35,"","Duminica Orbului"],
+  [39,"R","Înălțarea Domnului (Ziua Eroilor)"],
+  [42,"","Duminica Sf. Părinți de la Sinodul I Ecumenic"],
+  [48,"","Sâmbăta morților (Moșii de vară)","mosi"],
+  [49,"R","Pogorârea Sfântului Duh (Rusaliile)"],
+  [50,"R","Sfânta Treime (a doua zi de Rusalii)"],
+  [56,"","Duminica Tuturor Sfinților"],
+  [63,"","Duminica Sfinților Români"]
+];
+
+/* Onomastică: prenume → sărbători (cod "LL-ZZ" sau "P±n" față de Paști) */
+const NAME_FEASTS = {
+  "01-01":{de:"de Sfântul Vasile",sf:"Sfântul Vasile cel Mare"},
+  "01-07":{de:"de Sfântul Ioan",sf:"Sfântul Ioan Botezătorul"},
+  "01-12":{de:"de Sfânta Tatiana",sf:"Sfânta Tatiana"},
+  "01-17":{de:"de Sfântul Antonie",sf:"Sfântul Antonie cel Mare"},
+  "01-18":{de:"de Sfântul Atanasie",sf:"Sfântul Atanasie cel Mare"},
+  "01-24":{de:"de Sfânta Xenia",sf:"Sfânta Xenia"},
+  "01-25":{de:"de Sfântul Grigorie",sf:"Sfântul Grigorie Teologul"},
+  "02-01":{de:"de Sfântul Trifon",sf:"Sfântul Trifon"},
+  "02-03":{de:"de Sfântul Simeon",sf:"Sfântul Simeon"},
+  "02-10":{de:"de Sfântul Haralambie",sf:"Sfântul Haralambie"},
+  "03-04":{de:"de Sfântul Gherasim",sf:"Sfântul Gherasim"},
+  "03-17":{de:"de Sfântul Alexie",sf:"Sfântul Alexie, omul lui Dumnezeu"},
+  "03-26":{de:"de Sfântul Arhanghel Gavriil",sf:"Sfântul Arhanghel Gavriil"},
+  "04-23":{de:"de Sfântul Gheorghe",sf:"Sfântul Mare Mucenic Gheorghe"},
+  "04-25":{de:"de Sfântul Marcu",sf:"Sfântul Evanghelist Marcu"},
+  "05-04":{de:"de Sfânta Pelaghia",sf:"Sfânta Pelaghia"},
+  "05-05":{de:"de Sfânta Irina",sf:"Sfânta Mare Muceniță Irina"},
+  "05-06":{de:"de Sfântul Iov",sf:"Sfântul Iov"},
+  "05-21":{de:"de Sfinții Constantin și Elena",sf:"Sfinții Împărați Constantin și Elena"},
+  "06-15":{de:"de Fericitul Augustin",sf:"Fericitul Augustin"},
+  "06-21":{de:"de Sfântul Iulian",sf:"Sfântul Mucenic Iulian"},
+  "06-24":{de:"de Sânziene",sf:"Sfântul Ioan Botezătorul"},
+  "06-29":{de:"de Sfinții Petru și Pavel",sf:"Sfinții Apostoli Petru și Pavel"},
+  "07-01":{de:"de Sfinții Cosma și Damian",sf:"Sfinții Doctori Cosma și Damian"},
+  "07-08":{de:"de Sfântul Procopie",sf:"Sfântul Mare Mucenic Procopie"},
+  "07-11":{de:"de Sfânta Eufimia",sf:"Sfânta Eufimia"},
+  "07-15":{de:"de Sfântul Vladimir",sf:"Sfântul Cneaz Vladimir"},
+  "07-17":{de:"de Sfânta Marina",sf:"Sfânta Mare Muceniță Marina"},
+  "07-18":{de:"de Sfântul Emilian",sf:"Sfântul Mucenic Emilian"},
+  "07-19":{de:"de Sfânta Macrina",sf:"Sfânta Cuvioasă Macrina"},
+  "07-20":{de:"de Sfântul Ilie",sf:"Sfântul Proroc Ilie"},
+  "07-22":{de:"de Sfânta Maria Magdalena",sf:"Sfânta Maria Magdalena"},
+  "07-24":{de:"de Sfânta Cristina",sf:"Sfânta Muceniță Hristina"},
+  "07-25":{de:"de Sfânta Ana",sf:"Sfânta Ana"},
+  "07-27":{de:"de Sfântul Pantelimon",sf:"Sfântul Mare Mucenic Pantelimon"},
+  "08-15":{de:"de Sfânta Maria",sf:"Maica Domnului"},
+  "08-26":{de:"de Sfinții Adrian și Natalia",sf:"Sfinții Mucenici Adrian și Natalia"},
+  "08-27":{de:"de Sfântul Fanurie",sf:"Sfântul Mucenic Fanurie"},
+  "08-30":{de:"de Sfântul Alexandru",sf:"Sfântul Ierarh Alexandru"},
+  "09-08":{de:"de Sfânta Maria Mică",sf:"Maica Domnului"},
+  "09-09":{de:"de Sfinții Ioachim și Ana",sf:"Sfinții Ioachim și Ana"},
+  "09-13":{de:"de Sfântul Corneliu",sf:"Sfântul Corneliu Sutașul"},
+  "09-15":{de:"de Sfântul Nichita",sf:"Sfântul Mare Mucenic Nichita"},
+  "09-17":{de:"de Sfânta Sofia",sf:"Sfânta Muceniță Sofia"},
+  "09-25":{de:"de Sfânta Eufrosina",sf:"Sfânta Cuvioasă Eufrosina"},
+  "10-02":{de:"de Sfântul Ciprian",sf:"Sfântul Ciprian"},
+  "10-03":{de:"de Sfântul Dionisie",sf:"Sfântul Dionisie Areopagitul"},
+  "10-05":{de:"de Sfânta Haritina",sf:"Sfânta Muceniță Haritina"},
+  "10-06":{de:"de Sfântul Apostol Toma",sf:"Sfântul Apostol Toma"},
+  "10-07":{de:"de Sfântul Serghie",sf:"Sfântul Mucenic Serghie"},
+  "10-14":{de:"de Sfânta Parascheva",sf:"Sfânta Cuvioasă Parascheva"},
+  "10-15":{de:"de Sfântul Lucian",sf:"Sfântul Mucenic Lucian"},
+  "10-18":{de:"de Sfântul Luca",sf:"Sfântul Evanghelist Luca"},
+  "10-23":{de:"de Sfântul Iacob",sf:"Sfântul Apostol Iacob"},
+  "10-26":{de:"de Sfântul Dumitru",sf:"Sfântul Mare Mucenic Dimitrie"},
+  "11-01":{de:"de Sfinții Cosma și Damian",sf:"Sfinții Doctori Cosma și Damian"},
+  "11-08":{de:"de Sfinții Mihail și Gavriil",sf:"Sfinții Arhangheli Mihail și Gavriil"},
+  "11-09":{de:"de Sfântul Nectarie",sf:"Sfântul Ierarh Nectarie"},
+  "11-11":{de:"de Sfântul Mina",sf:"Sfântul Mare Mucenic Mina"},
+  "11-14":{de:"de Sfântul Filip",sf:"Sfântul Apostol Filip"},
+  "11-16":{de:"de Sfântul Matei",sf:"Sfântul Evanghelist Matei"},
+  "11-25":{de:"de Sfânta Ecaterina",sf:"Sfânta Mare Muceniță Ecaterina"},
+  "11-30":{de:"de Sfântul Andrei",sf:"Sfântul Apostol Andrei"},
+  "12-04":{de:"de Sfânta Varvara",sf:"Sfânta Mare Muceniță Varvara"},
+  "12-05":{de:"de Sfântul Sava",sf:"Sfântul Cuvios Sava"},
+  "12-06":{de:"de Sfântul Nicolae",sf:"Sfântul Ierarh Nicolae"},
+  "12-12":{de:"de Sfântul Spiridon",sf:"Sfântul Ierarh Spiridon"},
+  "12-13":{de:"de Sfânta Lucia",sf:"Sfânta Muceniță Lucia"},
+  "12-17":{de:"de Sfântul Daniel",sf:"Sfântul Proroc Daniel"},
+  "12-18":{de:"de Sfântul Sebastian",sf:"Sfântul Mucenic Sebastian"},
+  "12-20":{de:"de Sfântul Ignatie",sf:"Sfântul Ignatie Teoforul"},
+  "12-21":{de:"de Sfânta Iuliana",sf:"Sfânta Muceniță Iuliana"},
+  "12-22":{de:"de Sfânta Anastasia",sf:"Sfânta Mare Muceniță Anastasia"},
+  "12-24":{de:"de Sfânta Eugenia",sf:"Sfânta Muceniță Eugenia"},
+  "12-25":{de:"de Crăciun",sf:null},
+  "12-27":{de:"de Sfântul Ștefan",sf:"Sfântul Arhidiacon Ștefan"},
+  "12-31":{de:"de Sfânta Melania",sf:"Sfânta Cuvioasă Melania"},
+  "P-43":{de:"de Sfântul Toader",sf:"Sfântul Mare Mucenic Teodor Tiron"},
+  "P-7":{de:"de Florii",sf:null},
+  "P+7":{de:"de Duminica Tomii",sf:"Sfântul Apostol Toma"}
+};
+const NAMEDAYS = {
+  vasile:["01-01"],vasilica:["01-01"],vasilica_:["01-01"],
+  ion:["01-07"],ioan:["01-07"],ionel:["01-07"],ionut:["01-07"],ionela:["01-07"],ioana:["01-07"],ionica:["01-07"],nelu:["01-07"],ianis:["01-07"],
+  tatiana:["01-12"],antonie:["01-17"],anton:["01-17"],antonia:["01-17"],atanasie:["01-18"],tanase:["01-18"],xenia:["01-24"],
+  grigore:["01-25"],grigorie:["01-25"],trifon:["02-01"],simion:["02-03"],simeon:["02-03"],simona:["02-03"],
+  haralambie:["02-10"],haralamb:["02-10"],gherasim:["03-04"],alexie:["03-17"],
+  gheorghe:["04-23"],george:["04-23"],georgel:["04-23"],georgiana:["04-23"],georgeta:["04-23"],gica:["04-23"],gigel:["04-23"],
+  marcu:["04-25"],pelaghia:["05-04"],irina:["05-05"],irinel:["05-05"],iov:["05-06"],
+  constantin:["05-21"],costel:["05-21"],costica:["05-21"],costin:["05-21"],elena:["05-21"],ileana:["05-21"],lenuta:["05-21"],
+  augustin:["06-15"],iulian:["06-21"],sanziana:["06-24"],
+  petru:["06-29"],petre:["06-29"],petrica:["06-29"],petruta:["06-29"],paul:["06-29"],paula:["06-29"],pavel:["06-29"],paulina:["06-29"],
+  cosmin:["11-01","07-01"],cosma:["11-01","07-01"],damian:["11-01","07-01"],
+  procopie:["07-08"],eufimia:["07-11"],vladimir:["07-15"],marina:["07-17"],emilian:["07-18"],macrina:["07-19"],
+  ilie:["07-20"],iliuta:["07-20"],magdalena:["07-22"],madalina:["07-22"],cristina:["07-24","12-25"],
+  ana:["07-25","09-09"],anca:["07-25","09-09"],anuta:["07-25","09-09"],anisoara:["07-25","09-09"],anica:["07-25","09-09"],
+  pantelimon:["07-27"],
+  maria:["08-15","09-08"],marian:["08-15"],mariana:["08-15"],marioara:["08-15"],maricica:["08-15"],mariuca:["08-15"],mara:["08-15"],
+  adrian:["08-26"],adriana:["08-26"],natalia:["08-26"],fanurie:["08-27"],
+  alexandru:["08-30"],alexandra:["08-30"],sandu:["08-30"],sandra:["08-30"],
+  ioachim:["09-09"],corneliu:["09-13"],cornel:["09-13"],cornelia:["09-13"],nichita:["09-15"],sofia:["09-17"],eufrosina:["09-25"],
+  ciprian:["10-02"],dionisie:["10-03"],haritina:["10-05"],toma:["P+7","10-06"],serghie:["10-07"],sergiu:["10-07"],
+  parascheva:["10-14"],paraschiva:["10-14"],lucian:["10-15"],luciana:["10-15"],luca:["10-18"],iacob:["10-23"],
+  dumitru:["10-26"],dimitrie:["10-26"],dumitrita:["10-26"],mitica:["10-26"],
+  mihai:["11-08"],mihail:["11-08"],mihaela:["11-08"],mihaiela:["11-08"],mihaita:["11-08"],gabriel:["11-08","03-26"],gabriela:["11-08","03-26"],gavril:["11-08","03-26"],
+  nectarie:["11-09"],mina:["11-11"],filip:["11-14"],matei:["11-16"],
+  ecaterina:["11-25"],catalina:["11-25"],catalin:["11-25"],
+  andrei:["11-30"],andreea:["11-30"],andra:["11-30"],
+  varvara:["12-04"],barbara:["12-04"],sava:["12-05"],
+  nicolae:["12-06"],neculai:["12-06"],nicu:["12-06"],nicusor:["12-06"],nicoleta:["12-06"],niculina:["12-06"],
+  spiridon:["12-12"],lucia:["12-13"],daniel:["12-17"],daniela:["12-17"],dan:["12-17"],dana:["12-17"],sebastian:["12-18"],
+  ignat:["12-20"],ignatie:["12-20"],iuliana:["12-21"],anastasia:["12-22"],eugenia:["12-24"],eugen:["12-24"],
+  cristian:["12-25"],cristi:["12-25"],
+  stefan:["12-27"],stefania:["12-27"],stefana:["12-27"],fanel:["12-27"],fanica:["12-27"],melania:["12-31"],
+  teodor:["P-43"],tudor:["P-43"],teodora:["P-43"],tudora:["P-43"],
+  florin:["P-7"],florina:["P-7"],florentina:["P-7"],florica:["P-7"],floarea:["P-7"],viorica:["P-7"],viorel:["P-7"],
+  liliana:["P-7"],crina:["P-7"],camelia:["P-7"],violeta:["P-7"],margareta:["P-7"],narcisa:["P-7"],iasmina:["P-7"]
+};
+
+
+/* ================= PASCALIA, POSTURI, ONOMASTICĂ ================= */
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const mdKey=d=>`${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const _paschaCache={};
+function pascha(y){ // Paștele ortodox (calcul iulian + diferența față de calendarul gregorian)
+  if(_paschaCache[y]) return _paschaCache[y];
+  const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7;
+  const m=Math.floor((d+e+114)/31), day=((d+e+114)%31)+1;
+  const shift=y>=2100?14:13;
+  return _paschaCache[y]=new Date(y,m-1,day+shift);
+}
+function mosiToamna(y){ const d=new Date(y,9,26); return addDays(d,-(((d.getDay()+1)%7)||7)); }
+function fixedSaint(d){
+  const m=d.getMonth()+1, dd=d.getDate();
+  let s=SF[m][dd-1];
+  if(m===2 && dd===28 && isLeap(d.getFullYear())) s="N|Sf. Cuv. Vasile Mărturisitorul";
+  const [mark,text]=s.split("|"); return {mark,text};
+}
+function mobileFeasts(d){
+  const P=pascha(d.getFullYear()), off=dayDiff(P,d), out=[];
+  for(const [o,mark,text,flag] of MOBILE) if(o===off) out.push({mark,text,mosi:flag==="mosi"});
+  if(sameDay(d,mosiToamna(d.getFullYear()))) out.push({mark:"",text:"Sâmbăta morților (Moșii de toamnă)",mosi:true});
+  return out;
+}
+function fastInfo(d){
+  const y=d.getFullYear(), P=pascha(y), off=dayDiff(P,d), k=mdKey(d), wd=d.getDay(), m=d.getMonth(), dd=d.getDate();
+  const fx=fixedSaint(d), mob=mobileFeasts(d);
+  const red = fx.mark==="R" || mob.some(x=>x.mark==="R");
+  const weekend = wd===6||wd===0;
+  const H=t=>({t,lvl:0}), F=(t,l=2)=>({t,lvl:l});
+  if(off>=0&&off<=6) return H("Harți – Săptămâna Luminată");
+  if(off>=50&&off<=55) return H("Harți – săptămâna după Rusalii");
+  if(off>=-69&&off<=-64) return H("Harți – săptămâna Vameșului și a Fariseului");
+  if((m===11&&dd>=25)||(m===0&&dd<=4)) return H("Harți – de la Crăciun la Bobotează");
+  if(k==="01-05") return F("Post – Ajunul Bobotezei");
+  if(k==="01-06") return H("Harți – Boboteaza");
+  if(off>=-55&&off<=-50) return F("Săptămâna albă – fără carne",1);
+  if(off>=-48&&off<=-1){
+    if(off===-7) return F("Post – dezlegare la pește (Floriile)",1);
+    if(k==="03-25" && off<-7) return F("Post – dezlegare la pește (Buna Vestire)",1);
+    if(off===-2) return F("Post negru – ajunare, după putere",3);
+    if(off===-1) return F("Post aspru – Sâmbăta Mare");
+    if(weekend) return F("Postul Mare – dezlegare la ulei și vin");
+    return F("Postul Mare");
+  }
+  const apStart=addDays(P,57), apEnd=new Date(y,5,28);
+  if(d>=apStart && d<=apEnd){
+    if(weekend||k==="06-24") return F("Postul Sf. Apostoli – dezlegare la pește",1);
+    if(wd===2||wd===4) return F("Postul Sf. Apostoli – dezlegare la ulei și vin");
+    return F("Postul Sf. Apostoli Petru și Pavel");
+  }
+  if(m===7 && dd<=14){
+    if(k==="08-06") return F("Post – dezlegare la pește (Schimbarea la Față)",1);
+    if(weekend) return F("Postul Adormirii – dezlegare la ulei și vin");
+    return F("Postul Adormirii Maicii Domnului");
+  }
+  if((m===10&&dd>=15)||(m===11&&dd<=24)){
+    if(k==="12-24") return F("Post – Ajunul Crăciunului");
+    if(k==="11-21"||k==="12-06"||k==="11-30") return F("Postul Crăciunului – dezlegare la pește",1);
+    if(weekend && !(m===11&&dd>=20)) return F("Postul Crăciunului – dezlegare la pește",1);
+    if(wd===2||wd===4) return F("Postul Crăciunului – dezlegare la ulei și vin");
+    return F("Postul Nașterii Domnului");
+  }
+  if(k==="08-29"||k==="09-14") return F(weekend?"Post – dezlegare la ulei și vin":"Post");
+  if(wd===3||wd===5) return red ? F("Dezlegare la pește",1) : F(wd===3?"Post (miercurea)":"Post (vinerea)");
+  return null;
+}
+function churchDay(d){
+  const fx=fixedSaint(d), mob=mobileFeasts(d);
+  const marks=[fx.mark,...mob.map(x=>x.mark)];
+  const mark=marks.includes("R")?"R":(marks.includes("N")?"N":"");
+  return {fixed:fx, mobile:mob, mark, mosi:mob.some(x=>x.mosi), fast:fastInfo(d)};
+}
+
+/* ---- onomastică ---- */
+function nameTokens(p){ return [...new Set(norm(p.prenume).split(/[\s\-]+/).filter(Boolean))]; }
+function nameCodes(p){ const s=new Set(); nameTokens(p).forEach(t=>(NAMEDAYS[t]||[]).forEach(c=>s.add(c))); return [...s]; }
+function codeDate(code,y){
+  if(code[0]==="P") return addDays(pascha(y),parseInt(code.slice(1),10));
+  const [mm,dd]=code.split("-").map(Number); return new Date(y,mm-1,dd);
+}
+function nextNameDays(p,from=TODAY){
+  return nameCodes(p).map(code=>{
+    let d=codeDate(code,from.getFullYear()); if(d<from) d=codeDate(code,from.getFullYear()+1);
+    return {code,date:d,days:dayDiff(from,d),feast:NAME_FEASTS[code]};
+  }).sort((a,b)=>a.days-b.days);
+}
+function nameDaysOn(d,list=people){
+  const out=[];
+  for(const p of list){ for(const code of nameCodes(p)){ if(sameDay(codeDate(code,d.getFullYear()),d)) out.push({p,code,feast:NAME_FEASTS[code]}); } }
+  return out;
+}
+
+/* ---- persoane adormite ---- */
+const isDec = p => !!p.deces;
+function decInfo(p){
+  const b=parse(p.data), x=parse(p.deces);
+  const birth=new Date(b.y,b.m-1,b.d), death=new Date(x.y,x.m-1,x.d);
+  let ageAtDeath=x.y-b.y-((x.m<b.m||(x.m===b.m&&x.d<b.d))?1:0);
+  return {birth,death,ageAtDeath};
+}
+function addMonths(d,n){ const r=new Date(d.getFullYear(),d.getMonth()+n,d.getDate()); if(r.getDate()!==d.getDate()) return new Date(r.getFullYear(),r.getMonth(),0); return r; }
+// evenimentele de pomenire ale unei persoane adormite, în intervalul [from, from+days]
+function memorialEvents(p,from=TODAY,days=365){
+  if(!isDec(p)) return [];
+  const {birth,death}=decInfo(p), to=addDays(from,days), out=[];
+  const push=(date,kind,n,label)=>{ if(date>=from && date<=to) out.push({p,date,kind,n,label,days:dayDiff(from,date)}); };
+  // zi de naștere („ar fi împlinit”)
+  for(const y of [from.getFullYear(),from.getFullYear()+1]){ const d=bdayIn(birth.getMonth()+1,birth.getDate(),y); push(d,"nastere",y-birth.getFullYear(),`ar fi împlinit ${ani(y-birth.getFullYear())}`); }
+  // parastase tradiționale
+  [[3,"d","3 zile"],[9,"d","9 zile"],[40,"d","40 de zile"],[3,"m","3 luni"],[6,"m","6 luni"],[9,"m","9 luni"]].forEach(([n,u,l])=>{
+    const d=u==="d"?addDays(death,n-1):addMonths(death,n); push(d,"parastas",n,`${l} de la trecerea la Domnul`);
+  });
+  // comemorare anuală
+  for(const y of [from.getFullYear(),from.getFullYear()+1]){ const n=y-death.getFullYear(); if(n>=1){ const d=bdayIn(death.getMonth()+1,death.getDate(),y); push(d,"deces",n,`${n===1?"un an":ani(n)} de la trecerea la Domnul`); } }
+  return out.sort((a,b)=>a.date-b.date);
+}
+function mosiDates(y){ const P=pascha(y); return [addDays(P,-57),addDays(P,48),mosiToamna(y)]; }
+function nextMosi(from=TODAY){
+  const all=[...mosiDates(from.getFullYear()),...mosiDates(from.getFullYear()+1)].filter(d=>d>=from).sort((a,b)=>a-b);
+  const d=all[0]; const name=["Moșii de iarnă","Moșii de vară","Moșii de toamnă"][[...mosiDates(d.getFullYear())].findIndex(x=>sameDay(x,d))];
+  return {date:d,name,days:dayDiff(from,d)};
+}
+
+/* ---- legături între persoane adormite și persoanele în viață ---- */
+const POSSESSIVE={mama:"mama ta",tata:"tatăl tău",sot:"soțul tău",sotie:"soția ta",fiu:"fiul tău",fiica:"fiica ta",frate:"fratele tău",sora:"sora ta",
+  bunic:"bunicul tău",bunica:"bunica ta",nepot:"nepotul tău",nepoata:"nepoata ta",unchi:"unchiul tău",matusa:"mătușa ta",var:"vărul tău",verisoara:"verișoara ta",
+  cumnat:"cumnatul tău",cumnata:"cumnata ta",socru:"socrul tău",soacra:"soacra ta",ginere:"ginerele tău",nora:"nora ta",nas:"nașul tău",nasa:"nașa ta",fin:"finul tău",fina:"fina ta"};
+function linksOf(dec){ return (dec.links||[]).map(l=>({...l,person:people.find(x=>x.id===l.id)})).filter(l=>l.person); }
+function linkedDeceased(liv){ const out=[]; for(const d of people){ if(!isDec(d)) continue; for(const l of (d.links||[])) if(l.id===liv.id) out.push({dec:d,rel:l.rel}); } return out; }
+function linkRelLabel(rel,dec){ if(!rel||!REL[rel]) return "persoană dragă"; return dec.gen==="F"?REL[rel].f:REL[rel].m; }
+
+/* ---- texte de pomenire (diferite în fiecare an) ---- */
+function makeMemorial(p,ev,variant=0){
+  const F=p.gen==="F", g=(m,f)=>F?f:m, N=`${tc(p.prenume)} ${tc(p.nume)}`, Y=ev.date.getFullYear();
+  const pick=(a,salt)=>a[(hash(p.id+"|m|"+salt)+Y+variant*3)%a.length];
+  let open;
+  if(ev.kind==="nastere") open=pick([`Astăzi, ${N} ar fi împlinit ${ani(ev.n)}.`,`Azi ne gândim cu drag la ${N}, care ar fi împlinit ${ani(ev.n)}.`,`${ani(ev.n)} s-ar fi împlinit astăzi pentru ${N}.`],"o");
+  else if(ev.kind==="deces") open=pick([`Se ${ev.n===1?"împlinește un an":"împlinesc "+ani(ev.n)} de când ${N} a plecat la Domnul.`,`Astăzi se ${ev.n===1?"împlinește un an":"împlinesc "+ani(ev.n)} de când ne-a părăsit ${N}.`,`${ev.n===1?"Un an":ani(ev.n)} fără ${N}, dar cu ${g("el","ea")} mereu în suflet.`],"o");
+  else if(ev.kind==="parastas") open=`Astăzi se împlinesc ${ev.label.replace(" de la trecerea la Domnul","")} de când ${N} a plecat la Domnul.`;
+  else open=pick([`De ${ev.name||"Moși"}, ne amintim cu recunoștință de ${N}.`,`În această Sâmbătă a morților, aprindem o lumânare pentru ${N}.`],"o");
+  const mid=[
+    `Îi purtăm vie recunoștință pentru tot binele pe care ni l-a dăruit.`,
+    `Amintirea ${g("lui","ei")} rămâne vie în inimile noastre.`,
+    `Ne lipsește în fiecare zi, dar ${g("îl","o")} purtăm mereu în gând și în rugăciune.`,
+    `Tot ce ne-a învățat și tot binele pe care l-a făcut trăiesc mai departe prin noi.`,
+    `Bunătatea și căldura ${g("lui","ei")} ne însoțesc și astăzi.`,
+    `Îi mulțumim pentru dragostea, sfaturile și exemplul ${g("lui","ei")}.`,
+    `Rugăciunea noastră ${g("îl","o")} însoțește mereu.`
+  ];
+  const close=[
+    `Dumnezeu ${g("să-l","s-o")} odihnească în pace!`,
+    `Veșnica ${g("lui","ei")} pomenire!`,
+    `Lumină veșnică și odihnă sufletului său!`,
+    `Dumnezeu ${g("să-l","s-o")} așeze în ceata drepților!`,
+    `Odihnește, Doamne, sufletul ${g("robului Tău","roabei Tale")} ${tc(p.prenume.split(/\s+/)[0])}!`
+  ];
+  return `🕯️ ${open} ${pick(mid,"mid")} ${pick(close,"cl")}`;
+}
+// mesaj de sprijin pentru persoana în viață legată de cel adormit
+function makeSupport(liv,dec,rel,ev,variant=0){
+  const N=callName(liv), D=tc(dec.prenume.split(/\s+/)[0]), gd=(m,f)=>dec.gen==="F"?f:m;
+  const who = POSSESSIVE[rel] ? `${POSSESSIVE[rel]}, ${D},` : `${D}`;
+  const Y=ev.date.getFullYear(); const pick=(a,s)=>a[(hash(liv.id+dec.id+s)+Y+variant*3)%a.length];
+  let what;
+  if(ev.kind==="nastere") what=`astăzi ${who} ar fi împlinit ${ani(ev.n)}.`;
+  else if(ev.kind==="deces") what=`astăzi se ${ev.n===1?"împlinește un an":"împlinesc "+ani(ev.n)} de când ${who} a plecat la Domnul.`;
+  else if(ev.kind==="parastas") what=`astăzi se împlinesc ${ev.label.replace(" de la trecerea la Domnul","")} de când ${who} a plecat la Domnul.`;
+  else what=`azi, de ${ev.name||"Moși"}, ${gd("îl","o")} pomenim și pe ${D}.`;
+  const mid=pick([`Mă gândesc la tine și ${gd("îl","o")} pomenesc cu drag.`,`Sunt alături de tine cu gândul și cu rugăciunea.`,`Îți trimit o îmbrățișare și un gând bun.`],"m");
+  const end=pick([`Dumnezeu ${gd("să-l","s-o")} odihnească în pace!`,`Veșnica ${gd("lui","ei")} pomenire!`,`Lumină și odihnă sufletului său!`],"e");
+  return `Dragă ${N}, ${what} ${mid} ${end}`;
+}
+
+/* ---- urări de ziua numelui (diferite în fiecare an) ---- */
+function makeNameDayWish(p,code,variant=0){
+  const VOC={mama:"mamă",tata:"tată",bunica:"bunico",bunic:"bunicule",nasa:"nașă",nas:"nașule"};
+  const N=VOC[p.rel]||callName(p), f=NAME_FEASTS[code]||{de:"",sf:null}, Y=codeDate(code,TODAY.getFullYear())<TODAY?TODAY.getFullYear()+1:TODAY.getFullYear();
+  const pick=(a,s)=>a[(hash(p.id+"|n|"+s)+Y+variant*3)%a.length];
+  const open=pick([`La mulți ani de ziua numelui, ${N}!`,`${N}, azi e ziua ta onomastică. La mulți ani!`,`Cu ocazia zilei numelui, îți doresc din suflet La mulți ani, ${N}!`,`Un „La mulți ani!” cald ${f.de}, ${N}!`,`${N}, ${f.de} îți trimit cele mai frumoase gânduri. La mulți ani!`],"o");
+  const withSf=f.sf?[`${f.sf} să te ocrotească și să-ți lumineze drumul.`,`Să ai parte de sănătate, liniște și bucurii, iar ${f.sf} să-ți fie mereu aproape.`,`Fie ca ${f.sf} să-ți vegheze casa și pașii.`]:[];
+  const gen=[`Să-ți fie numele purtat cu bucurie și fiecare zi cu speranță!`,
+    `De onomastica ta, îți trimit un gând cald și o îmbrățișare!`,
+    `Să ai parte de liniște în casă și lumină în suflet!`,
+    `Fie ca această zi a numelui să-ți aducă vești frumoase!`,
+    `Îți doresc sănătate, răbdare și multe motive de recunoștință!`,
+    `Să te însoțească norocul și oamenii dragi oriunde mergi!`,
+    `Astăzi îți sărbătorim numele cu drag și voie bună!`,
+    `Să ai parte de împliniri mici în fiecare zi și de bucurii mari când te aștepți mai puțin!`,
+    `Ziua numelui să-ți aducă pace, zâmbete și amintiri plăcute!`,
+    `Să-ți fie pașii călăuziți de înțelepciune și inima de bunătate!`,
+    `Să-ți poarte numele binecuvântare și să te bucuri de oameni dragi alături.`,`Îți doresc să ai mereu inima plină de lumină și credință.`,`Să ai un an cu împliniri, pace în suflet și zâmbete la tot pasul.`,`Să ai un an plin de bucurii, iar tot ce începi să se împlinească.`];
+  const l1=pick(withSf.length?withSf:gen,"a"), l2=pick(gen.filter(x=>x!==l1),"b");
+  const close=pick([`Cu drag! 💐`,`Să ne trăiești! 🥂`,`Numai bine! ✨`,`Toate cele bune! 🌟`],"c");
+  let t=`${open} ${l1} ${l2} ${close}`; t=t.charAt(0).toLocaleUpperCase("ro-RO")+t.slice(1);
+  if(signature.trim()) t+=`\n— ${signature.trim()}`;
+  return t;
+}
+
+/* ---- export calendar (.ics), doar în versiunea independentă ---- */
+function buildICS(hour="09:00",before=true){
+  const [hh,mi]=hour.split(":"); const T=`T${hh}${mi}00`;
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//La multi ani//RO","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:La mulți ani 🎂"];
+  const escI=s=>String(s).replace(/\\/g,"\\\\").replace(/,/g,"\\,").replace(/;/g,"\\;").replace(/\n/g,"\\n");
+  const alarm=t=>["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${escI(t)}`,"TRIGGER:PT0M","END:VALARM"].concat(before?["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:Mâine: ${escI(t)}`,"TRIGGER:-P1D","END:VALARM"]:[]);
+  const ymd=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
+  let n=0;
+  const ev=(date,summary,rrule)=>{ n++; L.push("BEGIN:VEVENT",`UID:lma-${n}-${ymd(date)}@lamultiani`,`DTSTAMP:${ymd(new Date())}T000000Z`,`DTSTART:${ymd(date)}${T}`,"DURATION:PT30M",...(rrule?["RRULE:FREQ=YEARLY"]:[]),`SUMMARY:${escI(summary)}`,"TRANSP:TRANSPARENT",...alarm(summary),"END:VEVENT"); };
+  const y0=TODAY.getFullYear();
+  for(const p of people){
+    const nm=`${tc(p.prenume)} ${tc(p.nume)}`, b=parse(p.data);
+    if(isDec(p)){
+      ev(bdayIn(b.m,b.d,y0),`🕯️ ${nm} — zi de naștere (pomenire)`,true);
+      const x=parse(p.deces); ev(new Date(y0,x.m-1,x.d),`🕯️ Comemorare: ${nm}`,true);
+      memorialEvents(p,TODAY,400).filter(e=>e.kind==="parastas").forEach(e=>ev(e.date,`🕯️ Parastas ${e.label.replace(" de la trecerea la Domnul","")}: ${nm}`,false));
+    } else {
+      ev(bdayIn(b.m,b.d,y0),`🎂 La mulți ani, ${nm}!`,true);
+      for(const code of nameCodes(p)){
+        if(code[0]==="P"){ for(let y=y0;y<y0+10;y++) ev(codeDate(code,y),`📛 Ziua numelui: ${nm} (${NAME_FEASTS[code].de.replace(/^de /,"")})`,false); }
+        else ev(codeDate(code,y0),`📛 Ziua numelui: ${nm} (${NAME_FEASTS[code].de.replace(/^de /,"")})`,true);
+      }
+    }
+  }
+  for(let y=y0;y<y0+5;y++) mosiDates(y).forEach((d,i)=>ev(d,`🕯️ ${["Moșii de iarnă","Moșii de vară","Moșii de toamnă"][i]} — pomenirea celor adormiți`,false));
+  L.push("END:VCALENDAR");
+  const enc=new TextEncoder(), out=[];
+  for(const line of L){ let cur="", bytes=0, first=true;
+    for(const ch of line){ const nb=enc.encode(ch).length; if(bytes+nb>(first?73:72)){ out.push((first?"":" ")+cur); cur=""; bytes=0; first=false; } cur+=ch; bytes+=nb; }
+    out.push((first?"":" ")+cur); }
+  return out.join("\r\n")+"\r\n";
+}
+
+/* ================= GENERATOR DE URĂRI ================= */
+function makeWish(p, variant=0){
+  const VOC={mama:"mamă",tata:"tată",bunica:"bunico",bunic:"bunicule",nasa:"nașă",nas:"nașule"};
+  const i=info(p), F=p.gen==="F", N=VOC[p.rel]||callName(p), A=ani(i.turning);
+  const g=(m,f)=>F?f:m;
+  // Rotație pe ani: fiecare componentă avansează cu o poziție în fiecare an,
+  // deci urarea de anul acesta nu repetă fraze din cea de anul trecut.
+  const Y=i.next.getFullYear();
+  const pick=(a,salt)=>a[(hash(p.id+"|"+salt)+Y+variant*3)%a.length];
+
+  /* ---------- deschideri ---------- */
+  const openA=[ // conțin „La mulți ani”
+    `La mulți ani, ${N}!`,
+    `Cu toată căldura, îți spun azi: La mulți ani, ${N}!`,
+    `${N}, La mulți ani și bine ai venit într-un an nou al vieții tale!`,
+    `La mulți ani cu bine, ${N}!`,
+    `Un „La mulți ani!” din toată inima pentru tine, ${N}!`,
+    `${N}, azi îți spun cu drag: La mulți ani!`
+  ];
+  const openB=[
+    `Să ai un an în care dorințele să prindă curaj și planurile să prindă contur!`,
+    `Să te bucuri de fiecare reușită și să găsești frumusețe în lucrurile simple!`,
+    `Îți doresc dimineți senine, prieteni sinceri și seri liniștite!`,
+    `Fie ca noul an din viața ta să-ți aducă întâlniri frumoase și vești bune!`,
+    `Să păstrezi aproape tot ce te face fericit și să descoperi mereu ceva nou!`,
+    `Să ai sănătate pentru toate planurile și timp pentru tot ce iubești!`,
+    `Îți doresc zile pline de energie și clipe în care să simți cât de mult contezi!`,
+    `Să nu-ți lipsească niciodată curajul de a începe din nou!`,
+    `Să primești astăzi atâtea zâmbete câte ai dăruit celor din jur!`,
+    `Să fie anul acesta o colecție de amintiri pe care să le povestești cu drag!`,
+        `Dragă ${N}, azi e ziua ta și merită sărbătorită cum se cuvine!`,
+    `${N}, astăzi lumea e puțin mai frumoasă, pentru că e ziua ta.`,
+    `Un an nou începe azi pentru tine, ${N}!`,
+    `${N}, azi toate gândurile bune se îndreaptă spre tine.`,
+    `Să trăiești, ${N}! Azi e ziua ta și e o zi cu adevărat specială.`,
+    `Dragă ${N}, îți trimit azi cele mai calde gânduri de bine.`,
+    `${N}, azi sărbătorim omul minunat care ești.`,
+    `${N}, să ai o zi de naștere plină de zâmbete și surprize frumoase!`,
+    `Azi e zi de sărbătoare, pentru că e ziua ta, ${N}!`,
+    `${N}, primește azi cele mai frumoase urări, din tot sufletul.`
+  ];
+
+  /* ---------- vârsta ---------- */
+  const ageL = i.nyear ? [
+      `Să ai un an nou de viață plin de lumină și bucurii.`,
+      `Fie ca noul an al vieții tale să fie cel mai frumos de până acum.`,
+      `Îți doresc ca fiecare zi a noului an să-ți aducă motive de zâmbet.`,
+      `Un an nou începe pentru tine, cu pagini albe pe care să scrii numai lucruri frumoase.`
+    ] : (i.turning%10===0) ? [
+      `O aniversare rotundă: ${A}! Un prag frumos, care merită o sărbătoare pe măsură.`,
+      `${A} — o cifră rotundă și un nou început. Să fie cel mai frumos deceniu de până acum!`,
+      `Azi împlinești ${A}, o aniversare rotundă care deschide un deceniu nou, plin de lucruri bune.`
+    ] : (i.turning%5===0) ? [
+      `Împlinești ${A} și fiecare an te-a făcut mai ${g("puternic","puternică")} și mai ${g("înțelept","înțeleaptă")}.`,
+      `${A} trăiți din plin, iar cei mai frumoși abia de acum încolo urmează.`,
+      `Împlinești ${A}, o vârstă la care știi ce contează cu adevărat — și asta e un dar.`
+    ] : [
+      `Împlinești ${A} și fiecare dintre ei te-a făcut omul minunat care ești azi.`,
+      `La ${A}, ai înțelepciunea anilor trăiți și energia celor care abia urmează.`,
+      `Cei ${A} pe care îi împlinești azi sunt doar începutul celor mai frumoase capitole.`,
+      `${A} trăiți din plin, iar cei mai frumoși abia de acum încolo urmează.`,
+      `Să porți cei ${A} cu aceeași lumină în priviri și cu aceeași poftă de viață.`,
+      `Fiecare dintre cei ${A} a adus ceva frumos, iar anul care începe să fie cel mai bun de până acum.`,
+      `${A} — o vârstă frumoasă, pe care să o trăiești cu bucurie și liniște.`
+    ];
+
+  /* ---------- urări generale ---------- */
+  const body1=[
+    `Îți doresc multă sănătate, liniște sufletească și bucurii mari în fiecare zi.`,
+    `Să ai parte de sănătate, de oameni dragi aproape și de motive de zâmbet la fiecare pas.`,
+    `Să fii mereu ${g("sănătos","sănătoasă")}, ${g("iubit","iubită")} și ${g("înconjurat","înconjurată")} de oameni care te prețuiesc.`,
+    `Fie ca anul care vine să-ți aducă pace, putere și tot ce îți dorești din suflet.`,
+    `Să te bucuri de fiecare clipă și să nu-ți lipsească niciodată căldura celor dragi.`,
+    `Îți doresc zile senine, nopți liniștite și un suflet mereu tânăr.`,
+    `Să ai o sănătate de fier, răbdare cu tot ce contează și bucurii care să te țină ${g("fericit","fericită")} tot anul.`,
+    `Să-ți fie casa plină de lumină, iar inima plină de iubire.`,
+    `Să ai parte de liniște, de zile bune și de oameni care să-ți aducă zâmbetul pe buze.`,
+    `Să nu-ți lipsească sănătatea, voia bună și prietenii adevărați.`,
+    `Să te trezești în fiecare dimineață cu un motiv de bucurie.`,
+    `Să ai putere pentru tot ce îți propui și răbdare pentru tot ce nu se poate grăbi.`,
+    `Să-ți fie anul plin de momente frumoase, de liniște și de iubire.`,
+    `Fie ca binecuvântările lui Dumnezeu să-ți bată la ușă mai des decât te aștepți.`
+  ];
+  const body2=[
+    `Fie ca toate planurile tale să prindă viață, iar munca să-ți fie răsplătită pe măsură.`,
+    `Să ai curaj pentru visurile mari și înțelepciune pentru alegerile bune.`,
+    `Îți doresc reușite frumoase, oameni de încredere alături și succes în tot ce începi.`,
+    `Să găsești mereu drumul cel bun și să ajungi exact acolo unde îți dorești.`,
+    `Să-ți împlinești visurile, pe cele mari și pe cele mici deopotrivă.`,
+    `Să ai parte de împliniri, de recunoaștere și de bucuria lucrului bine făcut.`,
+    `Fie ca fiecare zi a noului an să-ți aducă un motiv de mândrie și unul de bucurie.`,
+    `Să ai mereu entuziasmul de a începe lucruri noi și puterea de a merge mai departe.`,
+    `Să ai parte de drumuri frumoase, de călătorii de neuitat și de întoarceri acasă cu bucurie.`,
+    `Fie ca eforturile tale să dea roade, iar visurile să devină realitate.`,
+    `Să-ți găsești mereu timp pentru lucrurile care îți fac sufletul fericit.`,
+    `Să ai parte de surprize plăcute și de oameni care să te prețuiască exact așa cum ești.`
+  ];
+
+  /* ---------- încheieri ---------- */
+  const closeA=[`Mulți ani frumoși înainte! 🎉`,`Să ne trăiești și la anul! 🥂`,`Toate cele bune, azi și mereu! ✨`,`Cu tot dragul! 🎂`,`Te îmbrățișez cu drag! 🤗`,`O zi minunată și un an pe măsură! 🌟`,`Să fie un an de poveste! 🎁`];
+  const closeB=[`La mulți ani cu sănătate și fericire! 🎂`,`La mulți și fericiți ani! 🎈`,`Cu drag, La mulți ani! 🎉`,`Toate cele bune și La mulți ani! ✨`,`La mulți ani, cu toată dragostea! 💐`,`Încă o dată, La mulți ani! 🎊`];
+
+  /* ---------- urări pe relații ---------- */
+  const R={
+    parinti:[
+      `Îți mulțumesc din suflet pentru tot ce ai făcut și faci pentru mine.`,
+      `Tot ce am frumos în viață poartă ceva din dragostea și grija ta.`,
+      `Ești stâlpul familiei noastre și îți mulțumim pentru fiecare zi în care ne ești alături.`,
+      `Pentru mine vei rămâne mereu ${g("cel mai bun tată","cea mai bună mamă")} din lume.`,
+      `Mulțumesc pentru fiecare sfat, pentru fiecare îmbrățișare și pentru că ai crezut mereu în mine.`,
+      `Oricât de mult ar trece anii, lângă tine mă simt mereu acasă.`,
+      `Îți doresc să primești înapoi, înzecit, toată bucuria pe care ne-ai dăruit-o nouă.`,
+      `Să te bucuri de fiecare clipă alături de cei care te iubesc, pentru că o meriți din plin.`,
+      `Lecțiile tale de viață mă însoțesc în fiecare zi.`,
+      `Nu există cuvinte destule pentru a-ți mulțumi pentru tot ce ești pentru mine.`
+    ],
+    socri:[
+      `Îți mulțumim pentru căldura cu care ne-ai primit în familie.`,
+      `Mă bucur din suflet că ești parte din familia mea.`,
+      `Îți mulțumim pentru sprijinul și sfaturile tale, mereu date cu drag.`,
+      `Să ne strângem cât mai des, cu toții, la aceeași masă, în sănătate și voie bună.`,
+      `Casa ta e mereu un loc în care ne simțim bineveniți, iar pentru asta îți mulțumim.`
+    ],
+    bunici:[
+      `Îți mulțumesc pentru poveștile, sfaturile și căldura cu care ne-ai crescut.`,
+      `Ești comoara familiei noastre și ne bucurăm de fiecare clipă petrecută cu tine.`,
+      `Casa ta a fost și va rămâne locul cu cele mai frumoase amintiri.`,
+      `Îți mulțumim pentru răbdare, pentru dragoste și pentru cele mai bune bunătăți din lume.`,
+      `Să ai sănătate, ca să ne mai spui povești încă mulți ani de acum încolo.`,
+      `Ești rădăcina din care a crescut toată familia noastră.`,
+      `Fiecare vizită la tine e o întoarcere în cel mai cald loc din lume.`
+    ],
+    partener:[
+      `Îți mulțumesc că ești alături de mine la fiecare pas.`,
+      `Fiecare zi lângă tine e un dar, iar azi e cea mai frumoasă dintre ele.`,
+      `Ești cel mai frumos lucru care mi s-a întâmplat.`,
+      `Îți mulțumesc pentru fiecare zâmbet, fiecare îmbrățișare și fiecare zi împreună.`,
+      `Cu tine, totul are mai mult sens. Abia aștept următoarele noastre aventuri.`,
+      `Îți promit să fiu alături de tine la bine și la greu, azi și mereu.`,
+      `Ești ${g("bărbatul","femeia")} alături de care vreau să îmbătrânesc.`
+    ],
+    copii:[
+      `Ești bucuria și mândria noastră, azi și în fiecare zi.`,
+      `Să crești mereu ${g("frumos","frumoasă")}, cu inima deschisă și cu visuri mari.`,
+      `Te-am văzut crescând și fiecare an ne-a umplut sufletul de mândrie.`,
+      `Să nu-ți pierzi niciodată curiozitatea, bunătatea și curajul.`,
+      `Orice ai alege să faci în viață, vei avea mereu sprijinul nostru.`,
+      `Ești cel mai frumos dar pe care ni l-a făcut viața.`,
+      `Să ai prieteni buni, zile senine și visuri care să te poarte departe.`
+    ],
+    frati:[
+      g(`Ești fratele pe care l-aș alege din nou, de fiecare dată.`,`Ești sora pe care aș alege-o din nou, de fiecare dată.`),
+      `De la joaca și certurile din copilărie la sfaturi și sprijin — ce binecuvântare că te am!`,
+      `Mulțumesc că ești mereu acolo, chiar și atunci când nu-ți cer.`,
+      `Niciun drum nu e prea greu când știu că ești alături.`,
+      `Să ne amintim mereu de copilăria noastră cu zâmbetul pe buze.`,
+      `Ești ${g("primul meu prieten și cel mai de încredere","prima mea prietenă și cea mai de încredere")}.`,
+      `Oricât de departe am fi, ești mereu aproape de sufletul meu.`
+    ],
+    nasi:[
+      `Îți mulțumim pentru dragostea și sprijinul de până acum; ești o binecuvântare pentru familia noastră.`,
+      `Îți mulțumim că ne ești alături ca un adevărat părinte spiritual.`,
+      `Îți mulțumim pentru sfaturile înțelepte și pentru că ne-ai fost mereu un exemplu.`,
+      `Ne bucurăm din suflet că te avem ${g("naș","nașă")}.`,
+      `Să ai parte de sănătate și bucurii, așa cum ne-ai dăruit și nouă la fiecare pas.`
+    ],
+    fini:[
+      `Mă bucur să văd cum crești și cum devii un om tot mai frumos.`,
+      `Să ai mereu credință, curaj și oameni buni alături.`,
+      `Îți doresc să ai parte de toate binecuvântările pe care le meriți.`,
+      `Sunt alături de tine, azi și oricând vei avea nevoie.`
+    ],
+    rude:[
+      `Familia noastră e mai bogată și mai frumoasă pentru că te avem.`,
+      `Ești ${g("unul dintre oamenii cei mai dragi","una dintre persoanele cele mai dragi")} sufletului meu.`,
+      `Să ne strângem cât mai des în jurul mesei, cu sănătate și voie bună.`,
+      `Mă bucur de fiecare întâlnire de familie la care ești și tu.`,
+      `Ești un om drag întregii familii, iar azi toți ne gândim la tine.`,
+      `Îți doresc să primești aceeași căldură pe care o aduci de fiecare dată când suntem împreună.`,
+      `Să ne vedem cât mai des, nu doar la sărbători!`
+    ],
+    prieten_bun:[
+      `Mă bucur enorm că te am ${g("prieten","prietenă")}. Prietenia noastră e unul dintre cele mai frumoase daruri ale vieții.`,
+      `Ești ${g("omul","persoana")} pe care pot conta oricând, zi sau noapte.`,
+      `Îți mulțumesc pentru toate momentele frumoase, pentru râsete și pentru că ești mereu acolo când contează.`,
+      `Prietenii adevărați sunt rari, iar tu ești pentru mine o adevărată binecuvântare.`,
+      `Cu tine, și zilele grele devin mai ușoare. Mulțumesc că exiști!`,
+      `Îți doresc să ai mereu alături oameni la fel de buni cum ești tu pentru mine.`,
+      `Ești familia pe care mi-am ales-o.`
+    ],
+    prieteni:[
+      `Abia aștept să sărbătorim împreună, ca de fiecare dată!`,
+      `Să ne vedem cât mai des și să adunăm cât mai multe amintiri frumoase.`,
+      `Mă bucur că drumurile noastre s-au întâlnit și că ne-am păstrat prietenia.`,
+      `Ridicăm un pahar în cinstea ta și a tuturor clipelor frumoase care urmează!`,
+      `Ești genul de om care face orice petrecere mai frumoasă.`,
+      `Îți mulțumesc pentru prietenia ta sinceră și pentru voia bună pe care o aduci mereu.`
+    ],
+    copilarie:[
+      `Din copilărie și până azi, ai rămas ${g("același prieten","aceeași prietenă")} de nădejde.`,
+      `Câte amintiri avem împreună… și câte frumoase mai urmează!`,
+      `Ne cunoaștem de o viață și mă bucur că suntem în continuare aproape.`
+    ],
+    colegi:[
+      `Mă bucur să lucrez alături de un om ca tine.`,
+      `E o plăcere să facem echipă, iar azi e o ocazie bună să-ți spun asta.`,
+      `Îți doresc succes în tot ce îți propui, la serviciu și dincolo de el.`,
+      `Ai un fel de a face orice zi de lucru mai ușoară și mai frumoasă.`,
+      `Îți mulțumesc pentru colaborare, pentru răbdare și pentru voia bună de fiecare zi.`,
+      `Să ai parte de proiecte frumoase, de recunoaștere și de un echilibru bun între muncă și viața personală.`,
+      `Echipa noastră e mai bună cu tine în ea.`,
+      `Să ai mereu cafeaua caldă, termenele ușoare și colegii buni!`
+    ],
+    sef:[
+      `Îți mulțumesc pentru încrederea, sprijinul și exemplul pe care ni-l oferi.`,
+      `E o plăcere să lucrăm sub îndrumarea ta.`,
+      `Să ai parte de succes, de o echipă unită și de rezultate pe măsura muncii tale.`,
+      `Îți doresc ca anul care vine să-ți aducă împliniri profesionale și multă liniște acasă.`
+    ],
+    parteneri:[
+      `Îți mulțumesc pentru încredere și pentru colaborarea frumoasă de până acum.`,
+      `Îți doresc un an plin de reușite și de proiecte de succes.`,
+      `Mă bucur că lucrăm împreună și sper să continuăm la fel de frumos.`
+    ],
+    elevi:[
+      `Mă bucur să văd omul frumos care ai devenit și îți doresc să ajungi cât mai departe.`,
+      `Cu siguranță, drumul tău abia acum începe să fie cu adevărat frumos.`,
+      `E o bucurie să văd cât de departe ai ajuns.`,
+      `Să nu încetezi niciodată să înveți și să visezi.`,
+      `Îți doresc să ai mereu curajul de a merge pe drumul tău.`
+    ],
+    vecini:[
+      `E o bucurie să te avem ${g("vecin","vecină")}.`,
+      `Mulțumim pentru vorbele bune și pentru că ne ești mereu de ajutor.`,
+      `Să ai parte de liniște, sănătate și bucurii în casa ta.`
+    ],
+    altii:[
+      `Mă bucur că drumurile noastre s-au întâlnit.`,
+      `Îți doresc să ai mereu în jur oameni buni, așa cum ești și tu.`,
+      `Îți doresc un an plin de lucruri bune și de oameni frumoși.`
+    ]
+  };
+  R.prieten_bun=R.prieten_bun.concat(R.prieteni);
+  R.copilarie=R.copilarie.concat(R.prieteni);
+  const RCLOSE={
+    parinti:[`Te iubesc mult! ❤️`,`Te îmbrățișez cu tot dragul! 🤗`,`Cu toată dragostea mea! 💐`],
+    bunici:[`Te pupăm și te iubim! ❤️`,`Cu tot dragul! 💐`],
+    partener:[`Te iubesc! ❤️`,`Cu toată iubirea mea! 💕`],
+    copii:[`Te iubim nespus! ❤️`,`Cu toată dragostea noastră! 💐`],
+    frati:[`Te îmbrățișez cu drag! 🤗`,`Te iubesc, ${g("frate","surioară")}! ❤️`],
+    prieten_bun:[`Hai să sărbătorim! 🥂`,`Te îmbrățișez cu drag! 🤗`,`Multă sănătate și numai bine! 🙏`],
+    prieteni:[`Hai să sărbătorim! 🥂`,`Multă sănătate și numai bine! 🙏`],
+    copilarie:[`Hai să sărbătorim! 🥂`,`Te îmbrățișez cu drag! 🤗`],
+    colegi:[`Succes și numai bine! 🌟`,`Toate cele bune! ✨`],
+    sef:[`Toate cele bune! ✨`,`Mult succes și numai bine! 🌟`]
+  };
+  const GROUP={mama:"parinti",tata:"parinti",socru:"socri",soacra:"socri",bunic:"bunici",bunica:"bunici",sot:"partener",sotie:"partener",
+    fiu:"copii",fiica:"copii",frate:"frati",sora:"frati",nas:"nasi",nasa:"nasi",fin:"fini",fina:"fini",
+    nepot:"rude",nepoata:"rude",unchi:"rude",matusa:"rude",var:"rude",verisoara:"rude",cumnat:"rude",cumnata:"rude",ginere:"rude",nora:"rude",ruda:"rude",
+    prieten_bun:"prieten_bun",prieten:"prieteni",copilarie:"copilarie",coleg:"colegi",colaborator:"colegi",sef:"sef",fost_elev:"elevi",
+    vecin:"vecini",client:"parteneri",cunostinta:"altii",altul:"altii"};
+  const grp=GROUP[p.rel]||"";
+
+  /* ---------- asamblare ---------- */
+  const open=pick([...openA,...openB],"open");
+  const useA=openA.includes(open);
+  let close=useA?pick(closeA,"close"):pick(closeB,"close");
+  if(RCLOSE[grp] && (hash(p.id+"rc")+Y+variant)%2===0) close=pick(RCLOSE[grp],"rclose");
+  const ag=pick(ageL,"age"), b1=pick(body1,"b1"), b2=pick(body2,"b2");
+  const relLine = R[grp] ? pick(R[grp],"rel") : "";
+  let text = relLine ? `${open} ${ag} ${relLine} ${b1} ${close}` : `${open} ${ag} ${b1} ${b2} ${close}`;
+  text = text.charAt(0).toLocaleUpperCase("ro-RO") + text.slice(1);
+  if(signature.trim()) text+=`\n— ${signature.trim()}`;
+  return text;
+}
+
+/* ================= AVATAR ================= */
+const GRADS=[["#ff5fa2","#ff9a5c"],["#9b6bff","#ff5fa2"],["#3ee0c8","#4b8bff"],["#ffcf5c","#ff7b6b"],["#7b5cff","#3ee0c8"],["#ff7b9c","#c45cff"],["#46d18c","#2fb3ff"],["#ff9f43","#ff5f6d"]];
+function avatar(p,cls=""){
+  const g=GRADS[hash(p.nume+p.prenume)%GRADS.length];
+  const ini=(tc(p.prenume)[0]||"")+(tc(p.nume)[0]||"");
+  return `<div class="av ${cls}" style="background:linear-gradient(135deg,${g[0]},${g[1]})">${esc(ini)}</div>`;
+}
+
+/* ================= RANDARE ================= */
+const CAKE=`<svg class="cake" viewBox="0 0 100 100" aria-hidden="true">
+<defs><linearGradient id="ck1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd1e6"/><stop offset="1" stop-color="#ff7bb5"/></linearGradient>
+<linearGradient id="ck2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff2c7"/><stop offset="1" stop-color="#ffc94d"/></linearGradient></defs>
+<ellipse cx="50" cy="92" rx="40" ry="5" fill="rgba(0,0,0,.25)"/>
+<rect x="14" y="58" width="72" height="32" rx="8" fill="url(#ck1)"/>
+<path d="M14 66q9 8 18 0t18 0 18 0 18 0v-4H14z" fill="#fff" opacity=".9"/>
+<rect x="24" y="40" width="52" height="22" rx="7" fill="url(#ck2)"/>
+<path d="M24 47q6.5 6 13 0t13 0 13 0 13 0v-3H24z" fill="#fff" opacity=".85"/>
+<rect x="34" y="24" width="5" height="17" rx="2" fill="#9b6bff"/><rect x="47.5" y="22" width="5" height="19" rx="2" fill="#3ee0c8"/><rect x="61" y="24" width="5" height="17" rx="2" fill="#ff5fa2"/>
+<path class="flame" d="M36.5 12c3 4 3 8 0 10-3-2-3-6 0-10z" fill="#ffcf5c"/><path class="flame" d="M50 10c3 4 3 8 0 10-3-2-3-6 0-10z" fill="#ffb347"/><path class="flame" d="M63.5 12c3 4 3 8 0 10-3-2-3-6 0-10z" fill="#ffcf5c"/>
+<circle cx="30" cy="76" r="2" fill="#fff"/><circle cx="50" cy="80" r="2" fill="#9b6bff"/><circle cx="70" cy="75" r="2" fill="#3ee0c8"/></svg>`;
+
+const ICON_COPY=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
+const ICON_DICE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>`;
+const ICON_MS=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.15.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.87.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2zm6 7.46-2.93 4.66a1.5 1.5 0 0 1-2.17.4l-2.33-1.75a.6.6 0 0 0-.72 0l-3.15 2.4c-.42.32-.97-.18-.69-.63l2.93-4.66a1.5 1.5 0 0 1 2.17-.4l2.33 1.75a.6.6 0 0 0 .72 0l3.15-2.4c.42-.32.97.18.69.63z"/></svg>`;
+const ICON_SHARE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`;
+const ICON_WA=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.7.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>`;
+
+/* ================= BLOCURI DE TEXT (urări, pomeniri, mesaje) ================= */
+const TEXTGEN={};
+let tbSeq=0;
+const TEXTTO={};
+function msButton(to,key){
+  const h=to&&fbHandle(to.fb), num=h&&/^\d+$/.test(h);
+  // pe telefon, fără ID numeric: meniul de partajare al telefonului (Messenger alege persoana din prieteni)
+  if(IS_MOBILE && CAN_SHARE && !(num && STANDALONE_EARLY())) return `<button class="btn ms" data-act="msshare" data-key="${key}">${ICON_MS}Messenger</button>`;
+  return `<a class="btn ms" target="_blank" rel="noopener" href="${msURL(to)}" data-act="mscopy" data-key="${key}">${ICON_MS}Messenger</a>`;
+}
+function textBlock(key,gen,opts={}){
+  TEXTTO[key]=opts.to||null;
+  if(opts.song){ const g0=gen; gen=v=>withSong(g0(v),key); }
+  TEXTGEN[key]=gen;
+  const v=variants[key]||0, t=opts.hero?heroText(key,gen(v)):gen(v), bid="tb"+(++tbSeq);
+  const cls=opts.memorial?"wish memo":"wish";
+  return `<div class="${cls}" id="${bid}" data-tkey="${key}"${opts.hero?' data-hero="1"':""}>${linkify(t)}</div>
+  ${opts.song?songUI(key):""}
+  <div class="actions">
+    <button class="btn ${opts.memorial?"":"primary"}" data-act="tcopy" data-key="${key}">${ICON_COPY}Copiază</button>
+    <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}" data-wakey="${key}">${ICON_WA}WhatsApp</a>
+    ${msButton(opts.to,key)}
+    ${CAN_SHARE?`<button class="btn" data-act="share" data-key="${key}">${ICON_SHARE}Trimite…</button>`:""}
+    ${opts.hero?`<button class="btn" data-act="heroedit" data-key="${key}" data-target="${bid}">✏️ Editează</button>`:""}
+    <button class="btn" data-act="treroll" data-key="${key}" data-target="${bid}">${ICON_DICE}${opts.label||(opts.memorial?"Alt text":"Altă urare")}</button>
+  </div>`;
+}
+/* ---- Messenger / partajare ---- */
+function fbHandle(v){
+  v=String(v||"").trim(); if(!v) return "";
+  let m=v.match(/profile\.php\?id=(\d+)/i); if(m) return m[1];
+  m=v.match(/(?:facebook\.com|fb\.com|m\.me|messenger\.com\/t)\/([A-Za-z0-9.\-_]+)/i); if(m && !/^(profile\.php|people|pages|groups|share)$/i.test(m[1])) return m[1];
+  m=v.match(/^@?([A-Za-z0-9.\-_]{3,})$/); return m?m[1]:"";
+}
+const fbURL = v => { const m=String(v||"").match(/https?:\/\/(?:www\.|m\.|web\.)?(?:facebook|fb)\.com\/\S+/i); return m?m[0]:""; };
+const IS_MOBILE = (()=>{ try{ return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1); }catch(e){ return false; } })();
+// calculator: facebook.com/messages/t/… (messenger.com s-a închis în aprilie 2026)
+// telefon: aplicația Messenger prin ID numeric, altfel m.me
+function msURL(p){
+  const h=p&&fbHandle(p.fb), u=p&&fbURL(p.fb), num=h&&/^\d+$/.test(h);
+  if(!IS_MOBILE) return h?`https://www.facebook.com/messages/t/${encodeURIComponent(h)}`:(u||"https://www.facebook.com/messages/");
+  if(num && STANDALONE_EARLY()) return `fb-messenger://user-thread/${h}`;
+  return h?`https://m.me/${encodeURIComponent(h)}`:(u||"https://www.facebook.com/messages/");
+}
+const hasFB = p => !!(p && (fbHandle(p.fb)||fbURL(p.fb)));
+const CAN_SHARE = (()=>{ try{ return STANDALONE_EARLY() && typeof navigator.share==="function"; }catch(e){ return false; } })();
+function STANDALONE_EARLY(){ try{ return window.self===window.top; }catch(e){ return false; } }
+function wishBlock(p,hero=false){ return textBlock("w|"+p.id, v=>makeWish(p,v),{song:true,to:p,hero}); }
+function nameDayBlock(p,code,hero=false){ return textBlock("n|"+p.id+"|"+code, v=>makeNameDayWish(p,code,v),{song:true,to:p,hero}); }
+function linkify(t){ return esc(t).replace(/\n/g,"<br>").replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener" class="ytlink">$1</a>'); }
+function songListHTML(){
+  return yt.list.map((x,i)=>`<div class="songrow"><button type="button" class="star${i===yt.def?" on":""}" data-i="${i}" aria-label="Implicită">${i===yt.def?"⭐":"☆"}</button>
+    <div class="t"><b>${esc(x.title)}</b><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div>
+    <button type="button" class="lk-x" data-i="${i}" aria-label="Șterge">✕</button></div>`).join("");
+}
+function songOptions(key){
+  const cur=songChoice[key]!=null?songChoice[key]:yt.def;
+  return yt.list.map((x,i)=>`<option value="${i}"${i===cur?" selected":""}>${esc(x.title)}${i===0&&x.url===MY_SONG.url?" (melodia mea)":""}</option>`).join("")+`<option value="new">➕ Altă melodie de pe YouTube…</option>`;
+}
+function songUI(key){
+  return `<div class="songbox2" data-songkey="${key}">
+    <label class="songtoggle"><input type="checkbox" class="yt-cb"${yt.on?" checked":""}><span>🎵 Trimite și o melodie</span></label>
+    <div class="songpick"${yt.on?"":" hidden"}><select class="yt-sel" data-key="${key}">${songOptions(key)}</select>
+      <div class="songnew" hidden>
+        <div class="songnew-row"><input class="yt-url" placeholder="Lipește aici linkul de pe YouTube" inputmode="url" autocomplete="off"><button type="button" class="btn yt-paste">📋 Lipește</button></div>
+        <input class="yt-title" placeholder="Titlul melodiei (opțional)" autocomplete="off">
+        <div class="actions" style="margin-top:6px"><button type="button" class="btn primary yt-add">Folosește melodia</button><button type="button" class="btn yt-cancel">Renunță</button></div>
+        <div class="sub" style="font-size:12px;margin:6px 2px 0">În YouTube apasă Distribuie → Copiază linkul, apoi revino aici și apasă „Lipește” (sau ține degetul în câmp și alege „Lipește”).</div>
+      </div></div></div>`;
+}
+function refreshTexts(){
+  document.querySelectorAll("[data-tkey]").forEach(box=>{ const k=box.dataset.tkey, g=TEXTGEN[k]; if(!g) return; const w=box.dataset.hero==="1"?heroText(k,g(variants[k]||0)):g(variants[k]||0); box.innerHTML=linkify(w);
+    document.querySelectorAll("[data-wakey]").forEach(a=>{ if(a.dataset.wakey===k) a.href="https://wa.me/?text="+encodeURIComponent(w); }); });
+  document.querySelectorAll(".yt-cb").forEach(cb=>cb.checked=yt.on);
+  document.querySelectorAll(".songpick").forEach(x=>x.hidden=!yt.on);
+  document.querySelectorAll(".yt-sel").forEach(sel=>{ if(sel.closest(".songbox2").querySelector(".songnew").hidden) sel.innerHTML=songOptions(sel.dataset.key); });
+}
+document.addEventListener("change",e=>{
+  if(e.target.matches(".yt-cb")){ yt.on=e.target.checked; saveYT(); refreshTexts(); toast(yt.on?"Melodia va fi trimisă împreună cu urarea 🎵":"Urarea se trimite fără melodie"); }
+  else if(e.target.matches(".yt-sel")){
+    const sel=e.target, box=sel.closest(".songbox2"), key=sel.dataset.key;
+    if(sel.value==="new"){ box.querySelector(".songnew").hidden=false; setTimeout(()=>box.querySelector(".yt-url").focus(),50); return; }
+    songChoice[key]=+sel.value; refreshTexts();
+  }
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest(".yt-paste,.yt-add,.yt-cancel"); if(!b) return;
+  const box=b.closest(".songbox2"), key=box.dataset.songkey, inp=box.querySelector(".yt-url");
+  if(b.matches(".yt-paste")){
+    try{ const t=await navigator.clipboard.readText(); if(t){ inp.value=t.trim(); toast(cleanYT(t)?"Link lipit ✔︎":"Textul copiat nu e un link de YouTube"); return; } }catch(_){}
+    inp.focus(); toast("Ține degetul în câmp și alege „Lipește”");
+  } else if(b.matches(".yt-add")){
+    const i=addSong(inp.value, box.querySelector(".yt-title").value);
+    if(i<0){ toast("Linkul nu pare să fie de pe YouTube"); inp.focus(); return; }
+    songChoice[key]=i; box.querySelector(".songnew").hidden=true; inp.value=""; box.querySelector(".yt-title").value="";
+    refreshTexts(); if($("#songList")) $("#songList").innerHTML=songListHTML(); if(key==="__settings") box.querySelector(".songnew").hidden=false; toast("Melodia a fost adăugată 🎵");
+  } else { box.querySelector(".songnew").hidden=true; box.querySelector(".yt-sel").innerHTML=songOptions(key); }
+});
+function memorialBlock(ev){ return textBlock("m|"+ev.p.id+"|"+ev.kind+"|"+ev.n, v=>makeMemorial(ev.p,ev,v),{memorial:true}); }
+function supportBlock(liv,dec,rel,ev){ return textBlock("s|"+liv.id+"|"+dec.id+"|"+ev.kind, v=>makeSupport(liv,dec,rel,ev,v),{label:"Alt mesaj",to:liv}); }
+
+const CROSS = mark => mark==="R" ? `<span class="cross red" title="Cruce roșie">✚</span>` : mark==="N" ? `<span class="cross blk" title="Cruce neagră">✚</span>` : "";
+const OFFICIAL_URL="https://calendar.patriarhia.ro/";
+function fastPill(f){ if(!f) return `<span class="fast none">Fără post</span>`; const c=["harti","peste","post","negru"][f.lvl]; const ic=["🍽️","🐟","🌿","⚫"][f.lvl]; return `<span class="fast ${c}">${ic} ${esc(f.t)}</span>`; }
+function churchCardHTML(d,full=false){
+  const c=churchDay(d);
+  const lines=[`<div class="ch-line main">${CROSS(c.fixed.mark)}<span>${esc(c.fixed.text)}</span></div>`]
+    .concat(c.mobile.map(m=>`<div class="ch-line mob">${CROSS(m.mark)}<span>${m.mosi?"🕯️ ":""}${esc(m.text)}</span></div>`));
+  return `<div class="church${c.mark==="R"?" redday":""}">
+    <div class="ch-top"><span class="ch-tag">☦︎ ${full?`${WDAYS[d.getDay()]}, ${fmtDate(d)}`:"Astăzi în calendarul ortodox"}</span></div>
+    ${lines.join("")}
+    <div class="ch-fast">${fastPill(c.fast)}</div>
+    <a class="btn ch-read" target="_blank" rel="noopener" href="${OFFICIAL_URL}">📖 Citește conținutul zilei pe calendar.patriarhia.ro</a>
+    <div class="ch-note">Sfinții și rânduiala postului sunt orientative. Calendarul oficial complet e pe site-ul Patriarhiei Române.</div>
+  </div>`;
+}
+
+/* ================= FILE (Acasă / Calendar / Persoane) ================= */
+let TAB="acasa", calMonth=null;
+function setTab(t,push=true){
+  TAB=t; document.body.dataset.tab=t;
+  document.querySelectorAll(".tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  if(t==="calendar") renderCalendar();
+  if(push){ try{ history.replaceState(null,"",t==="acasa"?location.pathname+location.search:"#"+t); }catch(e){} }
+  scrollTo({top:0,behavior:"instant"});
+}
+addEventListener("hashchange",()=>{ const h=location.hash.slice(1); if(["calendar","persoane"].includes(h)) setTab(h,false); else setTab("acasa",false); });
+
+/* ================= ACASĂ ================= */
+function render(){
+  TODAY=todayDate(); tbSeq=0;
+  const living=people.filter(p=>!isDec(p)), dec=people.filter(isDec);
+  const all=living.map(p=>({p,i:info(p)})).sort((a,b)=>a.i.days-b.i.days || a.p.nume.localeCompare(b.p.nume,"ro"));
+  const todays=all.filter(x=>x.i.isToday);
+  const month=all.filter(x=>x.i.m-1===TODAY.getMonth());
+  const nextUp=all.find(x=>!x.i.isToday);
+  const ndToday=nameDaysOn(TODAY,living);
+  const memToday=dec.flatMap(p=>memorialEvents(p,TODAY,0));
+  const cdToday=churchDay(TODAY);
+  const mosiToday=cdToday.mosi;
+
+  $("#todayLbl").textContent=`${WDAYS[TODAY.getDay()]}, ${fmtDate(TODAY)}`;
+  $("#stats").innerHTML=`
+    <div class="stat"><b>${living.length}</b><span>persoane${dec.length?` · 🕯️ ${dec.length}`:" în listă"}</span></div>
+    <div class="stat"><b>${month.length}</b><span>aniversări în ${MONTHS[TODAY.getMonth()]}</span></div>
+    <div class="stat"><b>${todays.length?"AZI":(nextUp?nextUp.i.days:"–")}</b><span>${todays.length?"e zi de sărbătoare!":"zile până la următoarea"}</span></div>`;
+
+  let h="";
+  if(!people.length){
+    h=`<div class="hero calm"><div class="hero-in">${CAKE}<span class="hero-tag"><i></i>Bun venit</span>
+      <div class="cname" style="font-size:27px;margin-top:16px">Hai să-ți aducem lista<small>Încarcă fișierul JSON cu persoanele (ex. La_multi_ani_lista.json) sau adaugă-le una câte una. Datele rămân doar pe acest dispozitiv.</small></div>
+      <div class="actions" style="margin-top:16px">
+        <label class="btn primary" for="jsonFileHero">⬆︎ Încarcă fișier JSON</label>
+        <input type="file" id="jsonFileHero" class="vh" accept=".json,application/json,text/plain">
+        <button class="btn" data-act="add">➕ Adaugă persoană</button>
+      </div></div></div>`;
+  } else if(todays.length || ndToday.length){
+    h=`<div class="hero"><div class="hero-in">${CAKE}<span class="hero-tag"><i></i>Astăzi sărbătorim</span>`;
+    let k=0;
+    todays.forEach(({p,i})=>{
+      h+=`<div class="celebrant" style="margin-top:${k++?16:18}px">
+        <div class="cname">${esc(tc(p.prenume))} ${esc(tc(p.nume))}<small>${relLabel(p)?relPill(p)+"<br>":""}🎂 Zi de naștere · ${p.gen==="F"?"născută":"născut"} pe ${i.nyear?fmtDM(i.birth):fmtDate(i.birth)}</small></div>
+        ${i.nyear?"":`<div class="agebig"><b>${i.turning}</b><span>${i.turning===1?"an":(i.turning%100>=20||i.turning%100===0?"de ani":"ani")} împliniți azi</span></div>`}
+        ${wishBlock(p,true)}
+      </div>`;
+    });
+    ndToday.forEach(({p,code,feast})=>{
+      h+=`<div class="celebrant" style="margin-top:${k++?16:18}px">
+        <div class="cname">${esc(tc(p.prenume))} ${esc(tc(p.nume))}<small>${relLabel(p)?relPill(p)+"<br>":""}📛 Ziua numelui · ${esc(feast.de.replace(/^de /,""))}</small></div>
+        ${nameDayBlock(p,code,true)}
+      </div>`;
+    });
+    h+=`<div class="actions" style="margin-top:16px"><button class="btn gold" data-act="party">🎉 Sărbătorește${song?" cu muzică":""}</button>${song?`<button class="btn" data-act="playsong">🎵 Doar melodia</button>`:""}</div></div></div>`;
+  } else if(nextUp){
+    const {p,i}=nextUp;
+    h=`<div class="hero calm"><div class="hero-in">${CAKE}<span class="hero-tag"><i></i>Următoarea aniversare</span>
+      <div class="next-days">${i.days}<small>${i.days===1?"zi":(i.days%100>=20?"de zile":"zile")}</small></div>
+      <div class="cname" style="font-size:25px;margin-top:6px">${esc(tc(p.prenume))} ${esc(tc(p.nume))}
+        <small>${relLabel(p)?relPill(p)+"<br>":""}${WDAYS[i.next.getDay()]}, ${i.next.getDate()} ${MONTHS[i.next.getMonth()]}${i.nyear?" · zi de naștere":" · împlinește "+ani(i.turning)}</small></div>
+      <div class="actions" style="margin-top:14px"><button class="btn primary" data-act="open" data-id="${p.id}">Vezi urarea pregătită</button></div>`;
+    const recent=all.filter(x=>x.i.since>0 && x.i.since<=7).sort((a,b)=>a.i.since-b.i.since);
+    if(recent.length) h+=`<div class="recent">Zilele trecute: ${recent.map(({p,i})=>`<button data-act="open" data-id="${p.id}">${esc(callName(p))} ${esc(tc(p.nume))}</button> (${i.since===1?"ieri":"acum "+zile(i.since)})`).join(", ")}</div>`;
+    h+=`</div></div>`;
+  }
+  // pomeniri de azi
+  if(memToday.length || (mosiToday && dec.length)){
+    h+=`<div class="memo-card"><div class="candle-wrap">${CANDLE}</div><span class="hero-tag memo"><i></i>${mosiToday?"Sâmbăta morților · pomenire":"Astăzi pomenim"}</span>`;
+    const evs=memToday.length?memToday:dec.map(p=>({p,date:TODAY,kind:"mosi",n:0,name:cdToday.mobile.find(m=>m.mosi).text.match(/\((.+)\)/)?.[1]||"Moși",label:"",days:0}));
+    if(mosiToday && memToday.length) dec.filter(p=>!memToday.some(e=>e.p.id===p.id)).forEach(p=>evs.push({p,date:TODAY,kind:"mosi",n:0,name:"Moși",label:"",days:0}));
+    evs.forEach((ev,k)=>{
+      const di=decInfo(ev.p);
+      h+=`<div class="celebrant memo" style="margin-top:${k?16:16}px">
+        <div class="cname">${esc(tc(ev.p.prenume))} ${esc(tc(ev.p.nume))}<small>🕯️ ${di.birth.getFullYear()} – ${di.death.getFullYear()} · ${esc(ev.kind==="mosi"?"pomenire de Moși":ev.label)}</small></div>
+        ${memorialBlock(ev)}
+        ${linksOf(ev.p).map(l=>`<div class="support"><div class="sup-h">💬 Un gând pentru ${esc(tc(l.person.prenume))} ${esc(tc(l.person.nume))} <span>· îi era ${esc(linkRelLabel(l.rel,ev.p).toLocaleLowerCase("ro-RO"))}</span></div>${supportBlock(l.person,ev.p,l.rel,ev)}</div>`).join("")}
+      </div>`;
+    });
+    h+=`</div>`;
+  }
+  $("#hero").innerHTML=h;
+  const jh=$("#jsonFileHero");
+  if(jh) jh.addEventListener("change",async e=>{ const file=e.target.files&&e.target.files[0]; if(!file) return; try{ askImport(parseImport(await file.text())); }catch(err){ toast("Fișierul nu conține o listă validă"); } });
+
+  $("#churchWrap").innerHTML=churchCardHTML(TODAY);
+
+  // următoarele 30 de zile: aniversări, onomastici, pomeniri
+  const soon=all.filter(x=>!x.i.isToday && x.i.days<=30);
+  const nd=[]; living.forEach(p=>nextNameDays(p).forEach(x=>{ if(x.days>0&&x.days<=30) nd.push({p,...x}); })); nd.sort((a,b)=>a.days-b.days);
+  const mem=dec.flatMap(p=>memorialEvents(p,addDays(TODAY,1),29)).sort((a,b)=>a.date-b.date);
+  const nm=nextMosi(addDays(TODAY,1));
+  let up="";
+  if(soon.length) up+=`<div class="sec-h"><h2>🎂 Zile de naștere – 30 de zile</h2><span>${soon.length}</span></div><div class="list">${soon.map((x,k)=>itemHTML(x,k)).join("")}</div>`;
+  if(nd.length) up+=`<div class="sec-h"><h2>📛 Ziua numelui – 30 de zile</h2><span>${nd.length}</span></div><div class="list">${nd.map((x,k)=>ndItemHTML(x,k)).join("")}</div>`;
+  if(mem.length || (dec.length && nm.days<=30)){
+    up+=`<div class="sec-h"><h2>🕯️ Pomeniri apropiate</h2><span>${mem.length}</span></div><div class="list">${mem.map((e,k)=>memItemHTML(e,k)).join("")}`;
+    if(dec.length && nm.days<=30) up+=`<button class="item memo-item" data-act="day" data-date="${isoOf(nm.date)}"><div class="av candle-av">🕯️</div><div class="meta"><div class="n">${esc(nm.name)}</div><div class="s">Sâmbăta morților · pomenirea tuturor celor adormiți</div></div><div class="right"><div class="d">${nm.date.getDate()} ${MON3[nm.date.getMonth()]}</div><span class="badge">în ${zile(nm.days)}</span></div></button>`;
+    up+=`</div>`;
+  }
+  $("#upcomingWrap").innerHTML=up;
+  renderAll();
+  if(TAB==="calendar") renderCalendar();
+}
+const isoOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const CANDLE=`<svg class="candle" viewBox="0 0 60 120" aria-hidden="true"><defs><radialGradient id="cg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/></radialGradient></defs><circle cx="30" cy="26" r="24" fill="url(#cg)"/><path class="flame" d="M30 8c6 9 7 16 0 22-7-6-6-13 0-22z" fill="#ffcf5c"/><path class="flame" d="M30 16c3 5 3 9 0 12-3-3-3-7 0-12z" fill="#fff6d6"/><rect x="27" y="30" width="6" height="6" rx="2" fill="#333"/><rect x="20" y="36" width="20" height="76" rx="5" fill="#f3ead2"/><rect x="20" y="36" width="6" height="76" rx="3" fill="#fff" opacity=".5"/></svg>`;
+
+function itemHTML({p,i},k=0){
+  if(isDec(p)) return decItemHTML(p,k);
+  const cls=i.isToday?"badge now":(i.days<=7?"badge hot":"badge");
+  const lbl=i.isToday?"AZI 🎉":(i.days===1?"mâine":"în "+zile(i.days));
+  const sub=i.nyear?(i.isToday?"zi de naștere azi":"anul nașterii necunoscut"):(i.isToday?`împlinește azi ${ani(i.turning)}`:`${ani(i.ageNow)} · împlinește ${i.turning}`);
+  return `<button class="item${i.isToday?" today":""}" data-act="open" data-id="${p.id}" style="animation-delay:${Math.min(k,14)*25}ms">
+    ${avatar(p)}
+    <div class="meta"><div class="n">${fullName(p)}</div>${relLabel(p)?`<div style="margin-top:4px">${relPill(p)}</div>`:""}<div class="s">${sub}</div></div>
+    <div class="right"><div class="d">${i.d} ${MON3[i.m-1]}</div><span class="${cls}">${lbl}</span></div>
+  </button>`;
+}
+function decItemHTML(p,k=0){
+  const di=decInfo(p), nx=memorialEvents(p,TODAY,366)[0];
+  return `<button class="item memo-item" data-act="open" data-id="${p.id}" style="animation-delay:${Math.min(k,14)*25}ms">
+    <div class="av candle-av">🕯️</div>
+    <div class="meta"><div class="n">${fullName(p)}</div>${relLabel(p)?`<div style="margin-top:4px">${relPill(p)}</div>`:""}<div class="s">${di.birth.getFullYear()} – ${di.death.getFullYear()}${nx?` · ${esc(nx.label)}`:""}</div></div>
+    <div class="right">${nx?`<div class="d">${nx.date.getDate()} ${MON3[nx.date.getMonth()]}</div><span class="badge">${nx.days===0?"azi":"în "+zile(nx.days)}</span>`:""}</div>
+  </button>`;
+}
+function ndItemHTML(x,k){
+  const {p,date,days,feast}=x;
+  return `<button class="item" data-act="open" data-id="${p.id}" style="animation-delay:${Math.min(k,14)*25}ms">
+    ${avatar(p)}
+    <div class="meta"><div class="n">${fullName(p)}</div><div class="s">📛 ${esc(feast.de.replace(/^de /,""))}</div></div>
+    <div class="right"><div class="d">${date.getDate()} ${MON3[date.getMonth()]}</div><span class="badge ${days<=7?"hot":""}">${days===1?"mâine":"în "+zile(days)}</span></div>
+  </button>`;
+}
+function memItemHTML(e,k){
+  return `<button class="item memo-item" data-act="open" data-id="${e.p.id}" style="animation-delay:${Math.min(k,14)*25}ms">
+    <div class="av candle-av">🕯️</div>
+    <div class="meta"><div class="n">${fullName(e.p)}</div><div class="s">${esc(e.label)}</div></div>
+    <div class="right"><div class="d">${e.date.getDate()} ${MON3[e.date.getMonth()]}</div><span class="badge">${e.days===1?"mâine":"în "+zile(e.days)}</span></div>
+  </button>`;
+}
+
+/* ================= TOATE PERSOANELE ================= */
+function renderAll(){
+  const all=people.map(p=>({p,i:info(p)})).sort((a,b)=>(isDec(a.p)-isDec(b.p)) || a.i.days-b.i.days);
+  const q=norm($("#q").value.trim());
+  const counts={all:people.length,none:0,dec:0}; Object.keys(CATS).forEach(c=>counts[c]=0);
+  people.forEach(p=>{ if(isDec(p)) counts.dec++; const c=relCat(p); counts[c||"none"]++; });
+  const chipDefs=[["all","Toți"],...Object.entries(CATS).map(([k,v])=>[k,v.icon+" "+v.name]),["dec","🕯️ Adormiți"],["none","Fără relație"]];
+  $("#chips").innerHTML=chipDefs.filter(([k])=>k==="all"||counts[k]>0||k===catFilter).map(([k,l])=>`<button class="chip${catFilter===k?" on":""}" data-cat="${k}">${l}<i>${counts[k]}</i></button>`).join("");
+  let base=all;
+  if(catFilter==="dec") base=all.filter(({p})=>isDec(p));
+  else if(catFilter!=="all") base=all.filter(({p})=>(relCat(p)||"none")===catFilter);
+  const list=q?base.filter(({p,i})=>norm(p.nume+" "+p.prenume+" "+p.prenume+" "+p.nume+" "+MONTHS[i.m-1]+" "+fmtNum(i)+" "+relLabel(p)+(isDec(p)?" adormit decedat":"")).includes(q)):base;
+  $("#countLbl").textContent=`${list.length} din ${people.length}`;
+  if(!list.length){ $("#all").innerHTML=`<div class="empty">${people.length?"Nicio persoană găsită.":"Lista e goală deocamdată."}</div>`; return; }
+  let html="", cur="", k=0;
+  for(const x of list){
+    const key=isDec(x.p)?"dec":x.i.next.getFullYear()+"-"+x.i.next.getMonth();
+    if(key!==cur){ if(cur) html+=`</div>`; cur=key; html+=`<div class="month">${key==="dec"?"🕯️ Cu recunoștință, în pomenire":MONTHS[x.i.next.getMonth()]+" "+x.i.next.getFullYear()}</div><div class="list" style="margin-bottom:6px">`; }
+    html+=itemHTML(x,k++);
+  }
+  $("#all").innerHTML=html+`</div>`;
+}
+
+/* ================= CALENDAR LUNAR ================= */
+function dayEvents(d){
+  const living=people.filter(p=>!isDec(p)), dec=people.filter(isDec);
+  const bd=living.filter(p=>{ const b=parse(p.data); return sameDay(bdayIn(b.m,b.d,d.getFullYear()),d); });
+  const nd=nameDaysOn(d,living);
+  const mem=dec.flatMap(p=>memorialEvents(p,d,0));
+  return {bd,nd,mem};
+}
+function renderCalendar(){
+  if(!calMonth) calMonth=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);
+  const y=calMonth.getFullYear(), m=calMonth.getMonth();
+  const first=new Date(y,m,1), lead=(first.getDay()+6)%7, n=new Date(y,m+1,0).getDate();
+  let cells="";
+  for(let i=0;i<lead;i++) cells+=`<div class="cd empty"></div>`;
+  for(let dd=1;dd<=n;dd++){
+    const d=new Date(y,m,dd), c=churchDay(d), ev=dayEvents(d);
+    const isT=sameDay(d,TODAY), sun=d.getDay()===0;
+    const dots=(ev.bd.length?`<i class="dt bd" title="zi de naștere"></i>`:"")+(ev.nd.length?`<i class="dt nd" title="ziua numelui"></i>`:"")+(ev.mem.length||(c.mosi&&people.some(isDec))?`<i class="dt mm" title="pomenire"></i>`:"");
+    const fl=c.fast?["","🐟","🌿","⚫"][c.fast.lvl]:"";
+    cells+=`<button class="cd${isT?" today":""}${c.mark==="R"?" red":""}${sun?" sun":""}" data-act="day" data-date="${isoOf(d)}">
+      <span class="cn">${dd}</span>${c.mark?`<span class="cx ${c.mark==="R"?"r":"n"}">✚</span>`:""}
+      <span class="cf">${fl}</span><span class="dots">${dots}</span></button>`;
+  }
+  // lista evenimentelor din lună
+  let evList="";
+  for(let dd=1;dd<=n;dd++){
+    const d=new Date(y,m,dd), ev=dayEvents(d), c=churchDay(d);
+    const parts=[...ev.bd.map(p=>`🎂 ${esc(callName(p))} ${esc(tc(p.nume))}`),...ev.nd.map(x=>`📛 ${esc(callName(x.p))} ${esc(tc(x.p.nume))}`),...ev.mem.map(e=>`🕯️ ${esc(callName(e.p))} ${esc(tc(e.p.nume))}`)];
+    if(c.mark==="R"||parts.length||c.mosi) evList+=`<button class="evrow" data-act="day" data-date="${isoOf(d)}"><span class="evd${c.mark==="R"?" red":""}">${dd}<small>${WDAYS[d.getDay()].slice(0,3)}</small></span><span class="evt">${c.mark==="R"?`<b>${esc((c.mobile.find(x=>x.mark==="R")||c.fixed).text)}</b>`:""}${c.mosi?`<b>🕯️ ${esc(c.mobile.find(x=>x.mosi).text)}</b>`:""}${parts.length?`<span>${parts.join(" · ")}</span>`:""}</span></button>`;
+  }
+  $("#calView").innerHTML=`
+    <div class="cal-head"><button class="iconbtn" data-act="calprev" aria-label="Luna anterioară">‹</button>
+      <div class="cal-title">${MONTHS[m]} <span>${y}</span></div>
+      <button class="iconbtn" data-act="calnext" aria-label="Luna următoare">›</button></div>
+    <div class="cal-grid">${["L","Ma","Mi","J","V","S","D"].map(x=>`<div class="wd">${x}</div>`).join("")}${cells}</div>
+    <div class="legend"><span><i class="dt bd"></i>zi de naștere</span><span><i class="dt nd"></i>ziua numelui</span><span><i class="dt mm"></i>pomenire</span><span><b style="color:#ff4d6d">✚</b> cruce roșie</span><span>🐟 dezlegare la pește</span><span>🌿 post</span></div>
+    ${(y!==TODAY.getFullYear()||m!==TODAY.getMonth())?`<div class="actions" style="justify-content:center;margin:6px 0 14px"><button class="btn" data-act="caltoday">Înapoi la luna curentă</button></div>`:""}
+    <div class="sec-h" style="margin-top:8px"><h2>În ${MONTHS[m]}</h2><span>sărbători și persoane</span></div>
+    <div class="evlist">${evList||`<div class="empty">Nicio sărbătoare mare sau aniversare în această lună.</div>`}</div>`;
+}
+function openDay(iso){
+  const [y,m,d]=iso.split("-").map(Number), dt=new Date(y,m-1,d), ev=dayEvents(dt), c=churchDay(dt);
+  const dec=people.filter(isDec);
+  let h=churchCardHTML(dt,true);
+  if(ev.bd.length) h+=`<div class="sec-h" style="margin:18px 4px 8px"><h2 style="font-size:18px">🎂 Zile de naștere</h2></div><div class="list">${ev.bd.map((p,k)=>itemHTML({p,i:info(p)},k)).join("")}</div>`;
+  if(ev.nd.length) h+=`<div class="sec-h" style="margin:18px 4px 8px"><h2 style="font-size:18px">📛 Ziua numelui</h2></div><div class="list">${ev.nd.map((x,k)=>ndItemHTML({...x,date:dt,days:dayDiff(TODAY,dt)},k)).join("")}</div>`;
+  const mems=[...ev.mem]; if(c.mosi) dec.forEach(p=>{ if(!mems.some(e=>e.p.id===p.id)) mems.push({p,date:dt,kind:"mosi",n:0,label:"pomenire de Moși",days:dayDiff(TODAY,dt)}); });
+  if(mems.length) h+=`<div class="sec-h" style="margin:18px 4px 8px"><h2 style="font-size:18px">🕯️ Pomeniri</h2></div><div class="list">${mems.map(e=>`<button class="item memo-item" data-act="open" data-id="${e.p.id}"><div class="av candle-av">🕯️</div><div class="meta"><div class="n">${fullName(e.p)}</div><div class="s">${esc(e.label)}</div></div></button>`).join("")}</div>`;
+  openSheet(h+`<div class="row"><button class="btn primary" data-act="close">Închide</button></div>`);
+}
+
+/* ================= FIȘA PERSOANEI ================= */
+function openDetail(id){
+  const p=people.find(x=>x.id===id); if(!p) return;
+  tbSeq=100;
+  if(isDec(p)) return openDecDetail(p);
+  const i=info(p), nds=nextNameDays(p), links=linkedDeceased(p);
+  const ndToday=nds.find(x=>x.days===0);
+  openSheet(`
+    <div class="dhead">${avatar(p)}<div><div class="nm">${esc(tc(p.prenume))} ${esc(tc(p.nume))}</div><div class="zd">${relLabel(p)?relPill(p):`<button data-act="edit" data-id="${p.id}" style="color:var(--gold);font-weight:700;padding:0;font-size:13px">+ Adaugă relația</button> · `}${zodiac(i.m,i.d)}</div></div></div>
+    <div class="facts">
+      <div class="fact"><span>Data nașterii</span><b>${i.nyear?fmtDM(i.birth):fmtNum(i)}</b></div>
+      <div class="fact"><span>Vârsta</span><b>${i.nyear?`<button data-act="edit" data-id="${p.id}" style="color:var(--gold);font-weight:800;padding:0">+ adaugă anul</button>`:ani(i.ageNow)}</b></div>
+      <div class="fact"><span>Aniversarea</span><b>${i.isToday?"astăzi 🎉":`${WDAYS[i.next.getDay()]}, ${i.next.getDate()} ${MON3[i.next.getMonth()]}`}</b></div>
+      <div class="fact"><span>${i.nyear?"Peste":(i.isToday?"Împlinește azi":"Va împlini")}</span><b>${i.nyear?whenLabel(i.days):ani(i.turning)+(i.isToday?"":" · "+whenLabel(i.days))}</b></div>
+      ${hasFB(p)?`<div class="fact wide"><span>💬 Facebook / Messenger</span><b><a href="${msURL(p)}" target="_blank" rel="noopener" style="color:var(--gold);word-break:break-all">${fbHandle(p.fb)?"m.me/"+esc(fbHandle(p.fb)):"profilul de Facebook"}</a></b></div>`:""}
+      ${nds.length?`<div class="fact wide"><span>📛 Ziua numelui</span><b>${nds.map(x=>`${x.date.getDate()} ${MON3[x.date.getMonth()]} – ${esc(x.feast.de.replace(/^de /,""))} <em>(${whenLabel(x.days)})</em>`).join("<br>")}</b></div>`:""}
+    </div>
+    ${links.length?`<div class="linkbox">🕯️ Pomenim împreună: ${links.map(l=>`<button data-act="open" data-id="${l.dec.id}">${esc(tc(l.dec.prenume))} ${esc(tc(l.dec.nume))}</button> <span>(${esc(linkRelLabel(l.rel,l.dec).toLocaleLowerCase("ro-RO"))})</span>`).join(", ")}</div>`:""}
+    ${ndToday?`<div class="sec-h" style="margin:18px 4px 4px"><h2 style="font-size:18px">📛 Urare de ziua numelui</h2><span>${esc(ndToday.feast.de)}</span></div>${nameDayBlock(p,ndToday.code)}`:""}
+    <div class="sec-h" style="margin:18px 4px 4px"><h2 style="font-size:18px">Urarea pentru ${esc(callName(p))}</h2><span>ediția ${i.next.getFullYear()} · nouă în fiecare an</span></div>
+    ${wishBlock(p)}
+    ${nds.length&&!ndToday?`<details class="more"><summary>📛 Urare pentru ziua numelui (${nds[0].date.getDate()} ${MON3[nds[0].date.getMonth()]})</summary>${nameDayBlock(p,nds[0].code)}</details>`:""}
+    <div class="hr"></div>
+    <div class="actions">
+      <button class="btn" data-act="edit" data-id="${p.id}">✏️ Editează</button>
+      <button class="btn" data-act="todec" data-id="${p.id}">🕯️ Mută la cei adormiți</button>
+      <button class="btn danger" data-act="del" data-id="${p.id}">Șterge</button>
+    </div>`);
+}
+function openDecDetail(p){
+  const di=decInfo(p), evs=memorialEvents(p,TODAY,366), nx=evs[0], links=linksOf(p);
+  const since=dayDiff(di.death,TODAY), yrs=Math.floor(since/365.2425);
+  const b=parse(p.data), nb=bdayIn(b.m,b.d,TODAY.getFullYear()), nextB=nb<TODAY?bdayIn(b.m,b.d,TODAY.getFullYear()+1):nb;
+  const ev = nx || {p,date:TODAY,kind:"mosi",n:0,label:"",days:0,name:"Moși"};
+  openSheet(`
+    <div class="dhead"><div class="av candle-av big">🕯️</div><div><div class="nm">${esc(tc(p.prenume))} ${esc(tc(p.nume))}</div><div class="zd">${relLabel(p)?relPill(p):""} În pomenire, cu recunoștință</div></div></div>
+    <div class="facts">
+      <div class="fact"><span>${p.gen==="F"?"Născută":"Născut"}</span><b>${fmtDate(di.birth)}</b></div>
+      <div class="fact"><span>Trecut${p.gen==="F"?"ă":""} la Domnul</span><b>${fmtDate(di.death)}</b></div>
+      <div class="fact"><span>A trăit</span><b>${ani(di.ageAtDeath)}</b></div>
+      <div class="fact"><span>De la plecare</span><b>${yrs>=1?ani(yrs):zile(since)}</b></div>
+      <div class="fact"><span>Ar fi împlinit</span><b>${ani(nextB.getFullYear()-b.y)} · ${whenLabel(dayDiff(TODAY,nextB))}</b></div>
+      ${nx?`<div class="fact"><span>Următoarea pomenire</span><b>${nx.date.getDate()} ${MON3[nx.date.getMonth()]} · ${whenLabel(nx.days)}</b></div>`:""}
+    </div>
+    ${evs.length?`<div class="sec-h" style="margin:16px 4px 8px"><h2 style="font-size:17px">Pomeniri în următorul an</h2></div><div class="memlist">${evs.map(e=>`<div><b>${e.date.getDate()} ${MON3[e.date.getMonth()]} ${e.date.getFullYear()}</b><span>${esc(e.label)}</span></div>`).join("")}</div><div class="sub" style="font-size:12px;margin:6px 4px 0">Parastasele sunt calculate după tradiție, socotind și ziua trecerii la Domnul. Confirmați data cu preotul.</div>`:""}
+    <div class="sec-h" style="margin:18px 4px 4px"><h2 style="font-size:18px">Cuvânt de pomenire</h2><span>${nx?esc(nx.label):"pentru zilele de pomenire"}</span></div>
+    ${memorialBlock(ev)}
+    <div class="sec-h" style="margin:18px 4px 8px"><h2 style="font-size:18px">Legături cu cei în viață</h2></div>
+    ${links.length?links.map(l=>`<div class="support"><div class="sup-h"><button data-act="open" data-id="${l.person.id}">${esc(tc(l.person.prenume))} ${esc(tc(l.person.nume))}</button> <span>· îi era ${esc(linkRelLabel(l.rel,p).toLocaleLowerCase("ro-RO"))}</span></div>${supportBlock(l.person,p,l.rel,ev)}</div>`).join(""):`<div class="sub">Nicio legătură încă. Apasă „Editează” ca să legi persoana de cei dragi din listă (de exemplu: tatăl Mariei).</div>`}
+    <div class="hr"></div>
+    <div class="actions">
+      <button class="btn" data-act="edit" data-id="${p.id}">✏️ Editează</button>
+      <button class="btn danger" data-act="del" data-id="${p.id}">Șterge</button>
+    </div>`);
+}
+
+/* ================= FORMULAR ================= */
+function relOptions(sel,emptyLabel="— Fără relație —"){
+  let h=`<option value="">${emptyLabel}</option>`;
+  for(const [cat,c] of Object.entries(CATS)){
+    h+=`<optgroup label="${c.icon} ${c.name}">`;
+    REL_LIST.filter(r=>r[1]===cat && (emptyLabel.startsWith("— Fără")||r[0]!=="altul")).forEach(([k,,m,fm])=>{ h+=`<option value="${k}"${k===sel?" selected":""}>${m===fm?m:m+" / "+fm}</option>`; });
+    h+=`</optgroup>`;
+  }
+  return h;
+}
+function linkRowHTML(l,selfId){
+  const opts=people.filter(x=>x.id!==selfId && !isDec(x)).sort((a,b)=>a.nume.localeCompare(b.nume,"ro")).map(x=>`<option value="${x.id}"${x.id===l.id?" selected":""}>${esc(tc(x.nume))} ${esc(tc(x.prenume))}</option>`).join("");
+  return `<div class="linkrow"><select class="lk-p"><option value="">— Alege persoana —</option>${opts}</select><select class="lk-r">${relOptions(l.rel||"","— Ce îi era —")}</select><button type="button" class="lk-x" aria-label="Elimină">✕</button></div>`;
+}
+function openEdit(id,preset){
+  const p=id?people.find(x=>x.id===id):{nume:"",prenume:"",data:"",gen:"M",rel:"",relText:"",deces:"",links:[]};
+  const maxD=`${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}`;
+  if(!id) p.fb="";
+  openSheet(`
+    <h3>${id?"Editează persoana":"Persoană nouă"}</h3><div class="sub">Datele rămân salvate pe acest dispozitiv.</div>
+    <form id="f" autocomplete="off">
+      <div class="field"><label>Nume</label><input name="nume" value="${esc(p.nume)}" placeholder="ex. POPESCU" required></div>
+      <div class="field"><label>Prenume</label><input name="prenume" value="${esc(p.prenume)}" placeholder="ex. Ana Maria" required></div>
+      <div class="field"><label>Data nașterii</label><input name="data" type="date" value="${esc(p.data)}" max="${maxD}" required>
+        <label class="songtoggle" style="margin-top:8px;background:var(--card);border-color:var(--line);color:var(--muted)"><input type="checkbox" name="nyear"${p.nyear?" checked":""}><span>Nu știu anul nașterii (alege orice an, contează doar ziua și luna)</span></label></div>
+      <div class="field"><label>Grad de rudenie / prietenie (față de tine)</label><select name="rel">${relOptions(p.rel||"")}</select></div>
+      <div class="field" id="relTextWrap" style="display:${p.rel==="altul"?"block":"none"}"><label>Descrie relația</label><input name="relText" value="${esc(p.relText||"")}" placeholder="ex. Antrenor, Fostă dirigintă…"></div>
+      <div class="field"><label>Facebook / Messenger (opțional)</label><input name="fb" value="${esc(p.fb||"")}" placeholder="linkul profilului sau numele de utilizator" autocomplete="off" inputmode="url">
+        <div class="sub" style="margin:6px 4px 0;font-size:12px">În Facebook: profilul persoanei → ••• → Copiază linkul profilului, apoi lipește-l aici. Pe calculator, butonul Messenger deschide direct conversația cu ea pe Facebook. Pe iPhone se deschide meniul de partajare: alegi Messenger, apoi persoana. La linkurile de forma facebook.com/share/… se deschide profilul, de unde apeși „Mesaj”.</div></div>
+      <div class="field"><label>Gen (pentru acordul textelor)</label>
+        <div class="seg" id="seg"><button type="button" data-g="M" class="${p.gen!=="F"?"on":""}">Masculin</button><button type="button" data-g="F" class="${p.gen==="F"?"on":""}">Feminin</button></div></div>
+      <div class="field"><label>Situație</label>
+        <div class="seg" id="segDec"><button type="button" data-d="0" class="${!p.deces?"on":""}">În viață</button><button type="button" data-d="1" class="${p.deces?"on":""}">🕯️ Adormit(ă)</button></div></div>
+      <div id="decWrap" style="display:${p.deces?"block":"none"}">
+        <div class="field"><label>Data decesului</label><input name="deces" type="date" value="${esc(p.deces||"")}" max="${maxD}"></div>
+        <div class="field"><label>Legături cu persoanele din listă</label>
+          <div class="sub" style="margin:0 4px 8px;font-size:12.5px">Alege persoana în viață și ce îi era cel adormit (de ex. Maria Popescu → Tată). La zilele de pomenire primești și un mesaj pregătit pentru ea.</div>
+          <div id="links">${(p.links||[]).map(l=>linkRowHTML(l,p.id)).join("")}</div>
+          <button type="button" class="btn" id="addLink" style="margin-top:6px">➕ Adaugă legătură</button>
+        </div>
+      </div>
+      <div class="err" id="ferr"></div>
+      <div class="row"><button type="button" class="btn" data-act="close">Renunță</button><button class="btn primary" type="submit">Salvează</button></div>
+    </form>`);
+  let gen=p.gen||"M", touched=!!id, isD=!!p.deces;
+  const f=$("#f");
+  const setGen=g=>{ gen=g; [...$("#seg").children].forEach(x=>x.classList.toggle("on",x.dataset.g===g)); };
+  $("#seg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; touched=true; setGen(b.dataset.g); });
+  $("#segDec").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; isD=b.dataset.d==="1"; [...$("#segDec").children].forEach(x=>x.classList.toggle("on",x===b)); $("#decWrap").style.display=isD?"block":"none"; });
+  $("#addLink").addEventListener("click",()=>{ $("#links").insertAdjacentHTML("beforeend",linkRowHTML({},p.id)); });
+  $("#links").addEventListener("click",e=>{ if(e.target.closest(".lk-x")) e.target.closest(".linkrow").remove(); });
+  f.prenume.addEventListener("input",()=>{ if(touched) return; setGen(guessGender(f.prenume.value)); });
+  if(preset==="dec" && !isD){ $('#segDec [data-d="1"]').click(); setTimeout(()=>f.deces.focus(),350); }
+  f.rel.addEventListener("change",()=>{
+    const r=REL[f.rel.value];
+    $("#relTextWrap").style.display=f.rel.value==="altul"?"block":"none";
+    if(f.rel.value==="altul") setTimeout(()=>f.relText.focus(),50);
+    if(r && r.gen){ touched=true; setGen(r.gen); }
+  });
+  f.addEventListener("submit",e=>{
+    e.preventDefault();
+    const nume=f.nume.value.trim().toLocaleUpperCase("ro-RO"), prenume=f.prenume.value.trim().toLocaleUpperCase("ro-RO"), data=f.data.value;
+    const rel=f.rel.value, relText=rel==="altul"?f.relText.value.trim():"";
+    const deces=isD?f.deces.value:"";
+    const nyear=f.nyear.checked && !isD;
+    if(f.nyear.checked && isD){ $("#ferr").textContent="Pentru cei adormiți e nevoie și de anul nașterii."; return; }
+    const links=isD?[...document.querySelectorAll("#links .linkrow")].map(r=>({id:r.querySelector(".lk-p").value,rel:r.querySelector(".lk-r").value})).filter(l=>l.id):[];
+    if(!nume||!prenume||!/^\d{4}-\d{2}-\d{2}$/.test(data)){ $("#ferr").textContent="Completează numele, prenumele și data nașterii."; return; }
+    if(rel==="altul" && !relText){ $("#ferr").textContent="Scrie pe scurt care este relația."; return; }
+    if(isD && !/^\d{4}-\d{2}-\d{2}$/.test(deces)){ $("#ferr").textContent="Completează data decesului."; return; }
+    if(isD && deces<data){ $("#ferr").textContent="Data decesului nu poate fi înaintea datei nașterii."; return; }
+    const fbRaw=f.fb.value.trim(); if(fbRaw && !fbHandle(fbRaw) && !fbURL(fbRaw)){ $("#ferr").textContent="Linkul de Facebook nu e recunoscut. Lipește linkul profilului sau numele de utilizator."; return; }
+    const rec={nume,prenume,data:nyear?"2000"+data.slice(4):data,gen,rel,relText,deces,links,nyear,fb:fbRaw};
+    let pid=id;
+    if(id){ Object.assign(p,rec); }
+    else { pid="u"+Date.now().toString(36); people.push({id:pid,...rec}); }
+    save(); render(); closeSheet(); toast(id?"Modificările au fost salvate":(isD?"Persoana a fost adăugată în pomenire 🕯️":"Persoana a fost adăugată 🎈"));
+    setTimeout(()=>openDetail(pid),380);
+  });
+}
+
+/* ================= EXPORT / IMPORT JSON ================= */
+const ddmmyyyy=iso=>{ const {y,m,d}=parse(iso); return `${pad(d)}.${pad(m)}.${y}`; };
+function exportData(){
+  const idx=Object.fromEntries(people.map(p=>[p.id,p]));
+  return { aplicatie:"La mulți ani!", versiune:2, exportat:new Date().toISOString(), numar_persoane:people.length,
+    persoane: people.map(p=>({ id:p.id, nume:p.nume, prenume:p.prenume, data_nasterii:p.nyear?ddmmyyyy(p.data).slice(0,5):ddmmyyyy(p.data), gen:p.gen, relatie:p.rel||"", relatie_text:p.relText||"",
+      data_decesului:p.deces?ddmmyyyy(p.deces):"", facebook:p.fb||"", legaturi:(p.links||[]).filter(l=>idx[l.id]).map(l=>({id:l.id, persoana:`${idx[l.id].nume} ${idx[l.id].prenume}`, relatie:l.rel||""})) })) };
+}
+const personKey = x => norm(x.nume+"|"+x.prenume+"|"+x.data);
+function toISO(v){ if(!v) return ""; v=String(v).trim(); if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const mm=v.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/); return mm?`${mm[3]}-${pad(+mm[2])}-${pad(+mm[1])}`:""; }
+function parseImport(text){
+  const j=JSON.parse(String(text).replace(/^﻿/,""));
+  const arr=Array.isArray(j)?j:(j&&Array.isArray(j.persoane)?j.persoane:null);
+  if(!arr||!arr.length) throw new Error("gol");
+  const out=arr.map((x,k)=>{
+    let data=toISO(x.data||x.data_nasterii), nyear=!!x.nyear;
+    const dm=String(x.data||x.data_nasterii||"").trim().match(/^(\d{1,2})[.\/-](\d{1,2})\.?$/);
+    if(!data && dm){ data=`2000-${pad(+dm[2])}-${pad(+dm[1])}`; nyear=true; }
+    const nume=String(x.nume||"").trim().toLocaleUpperCase("ro-RO"), prenume=String(x.prenume||"").trim().toLocaleUpperCase("ro-RO");
+    if(!nume||!prenume||!data) throw new Error("invalid");
+    let rel=x.rel??x.relatie??"", relText=x.relText??x.relatie_text??"";
+    if(rel && !REL[rel]){ relText=String(rel); rel="altul"; }
+    const gen=(x.gen==="F"||x.gen==="M")?x.gen:((REL[rel]&&REL[rel].gen)||guessGender(prenume));
+    const deces=toISO(x.deces||x.data_decesului);
+    const links=(x.links||x.legaturi||[]).map(l=>({id:l.id,rel:l.rel??l.relatie??""})).filter(l=>l.id);
+    return { id:x.id||("i"+k+"_"+hash(nume+prenume+data).toString(36)), nume, prenume, data, gen, rel:rel||"", relText:rel==="altul"?String(relText):"", deces, links, nyear, fb:String(x.fb||x.facebook||"") };
+  });
+  return out;
+}
+
+let pendingImport=null;
+function askImport(list){
+  pendingImport=list;
+  const keys=new Set(people.map(personKey)); const nou=list.filter(x=>!keys.has(personKey(x))).length;
+  openSheet(`<h3>Import listă</h3><div class="sub">Fișierul conține <b style="color:#fff">${list.length}</b> persoane, dintre care <b style="color:#fff">${nou}</b> nu sunt încă în aplicație.</div>
+    <div class="actions" style="flex-direction:column">
+      <button class="btn primary" style="height:52px" data-act="imp-merge">➕ Adaugă doar persoanele noi (${nou})</button>
+      <button class="btn" style="height:52px" data-act="imp-replace">🔄 Înlocuiește toată lista cu cea din fișier</button>
+      <button class="btn" style="height:48px" data-act="close">Renunță</button>
+    </div>`);
+}
+const STANDALONE = (()=>{ try{ return window.self===window.top; }catch(e){ return false; } })();
+async function saveFile(name,text){
+  // 1) în aplicația publicată pe claude.ai: capabilitatea „downloads”
+  if(window.claude && typeof window.claude.use==="function"){
+    try{
+      const dl=await window.claude.use("downloads");
+      if(dl){ try{ await dl.save({filename:name,data:text}); toast("Fișierul a fost salvat 📁"); return; }
+              catch(e){ if(e&&e.code==="declined") return; if(e&&e.code==="rate_limited"){ toast("Așteaptă o clipă și încearcă din nou"); return; } } }
+    }catch(e){}
+  }
+  // 2) fișierul HTML deschis direct pe calculator
+  if(STANDALONE){
+    try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"application/json"})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500); toast("Fișierul a fost salvat 📁"); return; }catch(e){}
+  }
+  // 3) rezervă: copiere în clipboard
+  const ok=await copyText(text); toast(ok?"Nu se poate salva aici; lista a fost copiată ca text":"Salvarea nu este disponibilă aici");
+}
+
+async function saveICS(hour,before){
+  const text=buildICS(hour,before), name="La_multi_ani_calendar.ics";
+  if(STANDALONE){ try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"text/calendar"})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500); toast("Calendarul a fost generat 📅"); return; }catch(e){} }
+  toast("Disponibil în versiunea de pe GitHub sau pe calculator");
+}
+/* ================= IMPORT DIN FACEBOOK / CONTACTE / CALENDAR ================= */
+const MON_NAMES={ian:1,ianuarie:1,jan:1,january:1,feb:2,februarie:2,february:2,mar:3,martie:3,march:3,apr:4,aprilie:4,april:4,mai:5,may:5,iun:6,iunie:6,jun:6,june:6,iul:7,iulie:7,jul:7,july:7,aug:8,august:8,sep:9,sept:9,septembrie:9,september:9,oct:10,octombrie:10,october:10,noi:11,nov:11,noiembrie:11,november:11,dec:12,decembrie:12,december:12};
+function validDM(d,m){ return m>=1&&m<=12&&d>=1&&d<=new Date(2000,m,0).getDate(); }
+function mkDate(y,m,d){ if(!validDM(d,m)) return null; const nyear=!y||y<1900||y>TODAY.getFullYear(); return {iso:`${nyear?2000:y}-${pad(m)}-${pad(d)}`,nyear}; }
+// găsește o dată într-un text; order = "DMY" sau "MDY" pentru formatele cu „/”
+function findDate(str,order="MDY"){
+  let s=" "+norm(String(str))+" ", m;
+  if((m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) return {...mkDate(+m[1],+m[2],+m[3]),raw:m[0]};
+  if((m=s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/))) return {...mkDate(+m[3],+m[2],+m[1]),raw:m[0]};
+  if((m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/))){ const a=+m[1],b=+m[2]; const o=a>12?"DMY":b>12?"MDY":order; return {...mkDate(+m[3],o==="DMY"?b:a,o==="DMY"?a:b),raw:m[0],amb:a<=12&&b<=12}; }
+  if((m=s.match(/(\d{1,2})\s+([a-z]{3,10})\.?(?:\s+(\d{4}))?/))&&MON_NAMES[m[2]]) return {...mkDate(m[3]?+m[3]:0,MON_NAMES[m[2]],+m[1]),raw:m[0]};
+  if((m=s.match(/([a-z]{3,10})\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?/))&&MON_NAMES[m[1]]) return {...mkDate(m[3]?+m[3]:0,MON_NAMES[m[1]],+m[2]),raw:m[0]};
+  if((m=s.match(/(\d{1,2})\/(\d{1,2})(?!\/|\d)/))){ const a=+m[1],b=+m[2]; const o=a>12?"DMY":b>12?"MDY":order; return {...mkDate(0,o==="DMY"?b:a,o==="DMY"?a:b),raw:m[0],amb:a<=12&&b<=12}; }
+  if((m=s.match(/(\d{1,2})\.(\d{1,2})(?!\.\d|\d)/))) return {...mkDate(0,+m[2],+m[1]),raw:m[0]};
+  return null;
+}
+function cleanName(t){
+  return String(t).replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,"")
+    .replace(/['’]s birthday/ig,"").replace(/\bbirthday( of)?\b/ig,"").replace(/ziua de na[șsş]tere( a)?( lui)?/ig,"")
+    .replace(/la mul[țţt]i ani,?/ig,"").replace(/\(.*?\)/g,"").replace(/[!:|]+/g," ").replace(/\s+/g," ").trim();
+}
+const GIVEN_EXTRA="radu alin sorin bogdan dragos cezar vlad ovidiu ionut razvan catalin claudiu cristi florin marius adi aurel aurelia bianca carmen claudia corina diana doina emil emilia geanina ilinca ionela iulia laura larisa lavinia lorena luminita madalina mirela monica nicoleta oana otilia petronela raluca ramona roxana sabina silvia simona sorina stefania teodora valentina valentin victor victoria viorel virgil zoe lucian liviu mihnea horia octavian remus robert rares serban tiberiu traian vasilica gelu costel nelu gigel dorin dorina dan anca ani".split(" ");
+const GIVEN=new Set([...Object.keys(NAMEDAYS),...GIVEN_EXTRA]);
+const isGiven=t=>GIVEN.has(norm(t).replace(/-.*/,""));
+// order: "PN" = Prenume Nume (Facebook, contacte), "NP" = Nume Prenume (liste românești)
+function splitName(full,order="PN"){
+  const parts=cleanName(full).split(" ").filter(Boolean);
+  if(!parts.length) return null;
+  if(parts.length===1) return {prenume:parts[0],nume:"—"};
+  const f=isGiven(parts[0]), l=isGiven(parts[parts.length-1]);
+  let o=order; if(f&&!l) o="PN"; else if(l&&!f) o="NP";
+  if(o==="NP") return {nume:parts[0],prenume:parts.slice(1).join(" ")};
+  const nume=parts.pop(); return {prenume:parts.join(" "),nume};
+}
+function rowsFromICS(text){
+  const t=text.replace(/\r?\n[ \t]/g,""), out=[];
+  for(const ev of t.split("BEGIN:VEVENT").slice(1)){
+    const sum=(ev.match(/\nSUMMARY[^:]*:(.*)/)||[])[1]||"", ds=(ev.match(/\nDTSTART[^:]*:(\d{8})/)||[])[1];
+    if(!sum||!ds) continue;
+    let y=+ds.slice(0,4); const m=+ds.slice(4,6), d=+ds.slice(6,8);
+    const yb=(sum.match(/\((19\d\d|20\d\d)\)/)||[])[1]||((ev.match(/\nDESCRIPTION[^:]*:.*?\b(19\d\d|20\d\d)\b/)||[])[1]);
+    if(yb) y=+yb; else if(y>=TODAY.getFullYear()-1||/RRULE/.test(ev)&&y>=TODAY.getFullYear()-2) y=0;
+    const url=((ev.match(/\nURL[^:]*:(.*)/)||[])[1]||"").trim();
+    const n=splitName(sum.replace(/\\,/g,",")), dt=mkDate(y,m,d); if(n&&dt) out.push({...n,...dt,fb:/facebook\.com|fb\.com/i.test(url)?url:""});
+  }
+  return out;
+}
+function rowsFromVCF(text){
+  const t=text.replace(/\r?\n[ \t]/g,""), out=[];
+  for(const card of t.split(/BEGIN:VCARD/i).slice(1)){
+    const fn=(card.match(/\nFN[^:]*:(.*)/i)||[])[1], N=(card.match(/\nN[;:][^\n]*?:?([^\n]*)/i)||[]);
+    const nline=(card.match(/\nN(?:;[^:]*)?:(.*)/i)||[])[1];
+    const bd=(card.match(/\nBDAY[^:]*:([^\r\n]*)/i)||[])[1]; if(!bd) continue;
+    let y=0,m,d,mm;
+    if((mm=bd.match(/^(\d{4})-?(\d{2})-?(\d{2})/))){ y=+mm[1]; m=+mm[2]; d=+mm[3]; if(/X-APPLE-OMIT-YEAR/i.test(card)||y<=1604) y=0; }
+    else if((mm=bd.match(/^--(\d{2})-?(\d{2})/))){ m=+mm[1]; d=+mm[2]; }
+    else continue;
+    let n=null;
+    if(nline){ const [fam,giv]=nline.split(";"); if(fam||giv) n={nume:(fam||"—").trim()||"—",prenume:(giv||fam||"").trim()}; }
+    if(!n||!n.prenume) n=splitName(fn||"");
+    const dt=mkDate(y,m,d); if(n&&dt) out.push({...n,...dt});
+  }
+  return out;
+}
+function splitCSV(line,delim){ const out=[]; let cur="",q=false; for(let i=0;i<line.length;i++){ const c=line[i]; if(q){ if(c==='"'){ if(line[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; } else if(c==='"') q=true; else if(c===delim){ out.push(cur); cur=""; } else cur+=c; } out.push(cur); return out.map(x=>x.trim()); }
+function rowsFromCSV(text,order){
+  const lines=text.split(/\r?\n/).filter(l=>l.trim()); if(lines.length<2) return [];
+  const delim=[",",";","\t"].sort((a,b)=>lines[0].split(b).length-lines[0].split(a).length)[0];
+  const head=splitCSV(lines[0],delim).map(h=>norm(h));
+  const fi=h=>head.findIndex(x=>h.some(k=>x.includes(k)));
+  const iFirst=fi(["first","prenume","given"]), iLast=fi(["last","family","surname"]), iNume=head.findIndex(x=>x==="nume");
+  const iName=fi(["name","nume complet","full","persoana","contact"]);
+  const iDate=fi(["birth","naster","zi de","date","data","bday"]);
+  const iLink=fi(["link","url","profile","profil","facebook"]);
+  const out=[];
+  for(const l of lines.slice(1)){
+    const c=splitCSV(l,delim);
+    let n=null;
+    if(iFirst>=0&&(iLast>=0||iNume>=0)) n={prenume:c[iFirst]||"",nume:c[iLast>=0?iLast:iNume]||"—"};
+    else if(iName>=0) n=splitName(c[iName]||"");
+    else n=splitName(c[0]||"");
+    const ds=iDate>=0?c[iDate]:c.slice(1).join(" ");
+    const dt=findDate(ds,order);
+    if(n&&n.prenume&&dt&&dt.iso) out.push({...n,iso:dt.iso,nyear:dt.nyear,amb:dt.amb,fb:iLink>=0&&iLink!==iDate?(c[iLink]||""):""});
+  }
+  return out;
+}
+function rowsFromText(text,order){
+  const out=[];
+  for(const l of text.split(/\r?\n/)){
+    if(!l.trim()) continue;
+    const dt=findDate(l,order); if(!dt||!dt.iso) continue;
+    const namePart=norm(l).includes(dt.raw.trim())?l.slice(0,Math.max(0,norm(l).indexOf(dt.raw.trim())))+" "+l.slice(norm(l).indexOf(dt.raw.trim())+dt.raw.trim().length):l;
+    const n=splitName(namePart.replace(/[-–—,;:\t]+/g," "),"NP"); if(n) out.push({...n,iso:dt.iso,nyear:dt.nyear,amb:dt.amb});
+  }
+  return out;
+}
+let impRaw=null, impOrder="MDY", impRows=[];
+function analyzeImport(text,name=""){
+  text=String(text).replace(/^﻿/,"");
+  impRaw={text,name};
+  const t=text.trim();
+  if(/^[\[{]/.test(t)){ try{ askImport(parseImport(t)); return; }catch(e){} }
+  let rows, kind;
+  if(/BEGIN:VCALENDAR/i.test(t)){ rows=rowsFromICS(t); kind="calendar (.ics)"; }
+  else if(/BEGIN:VCARD/i.test(t)){ rows=rowsFromVCF(t); kind="contacte (vCard)"; }
+  else if(/\.csv$/i.test(name)||/^[^\n]*(name|nume|birth|naster)[^\n]*[,;\t]/i.test(t)){ rows=rowsFromCSV(t,impOrder); kind="tabel (CSV)"; }
+  else { rows=rowsFromText(t,impOrder); kind="text"; }
+  if(!rows.length){ toast("N-am găsit nume cu date de naștere în ce ai încărcat"); return; }
+  const keys=new Set(people.map(p=>norm(p.nume+"|"+p.prenume+"|"+p.data.slice(5))));
+  impRows=rows.map((r,i)=>({...r,nume:r.nume.toLocaleUpperCase("ro-RO"),prenume:r.prenume.toLocaleUpperCase("ro-RO"),dup:keys.has(norm(r.nume.toLocaleUpperCase("ro-RO")+"|"+r.prenume.toLocaleUpperCase("ro-RO")+"|"+r.iso.slice(5))),i}));
+  const amb=impRows.some(r=>r.amb), ny=impRows.filter(r=>r.nyear).length, dup=impRows.filter(r=>r.dup).length;
+  openSheet(`<h3>Import ${esc(kind)}</h3>
+    <div class="sub">Am găsit <b style="color:#fff">${impRows.length}</b> persoane${ny?`, dintre care ${ny} fără anul nașterii`:""}${dup?` și ${dup} deja în listă (nebifate)`:""}. Debifează ce nu vrei să adaugi.</div>
+    ${amb?`<div class="note" style="margin-bottom:10px">Unele date pot fi citite în două feluri (de ex. 03/04). Acum le citesc ca <b>${impOrder==="MDY"?"lună/zi (stil Facebook)":"zi/lună"}</b>. <button class="btn" data-act="impswap" style="height:34px;margin-top:8px">Schimbă în ${impOrder==="MDY"?"zi/lună":"lună/zi"}</button></div>`:""}
+    <div class="actions" style="margin:0 0 8px"><button class="btn" data-act="impall">Bifează tot</button><button class="btn" data-act="impnone">Debifează tot</button></div>
+    <div class="implist">${impRows.map(r=>{ const [y,m,d]=r.iso.split("-"); return `<label class="improw"><input type="checkbox" data-i="${r.i}"${r.dup?"":" checked"}><span class="n"><b>${esc(tc(r.nume))}</b> ${esc(tc(r.prenume))}</span><span class="d">${+d} ${MON3[+m-1]}${r.nyear?"":" "+y}${r.nyear?` <em>an necunoscut</em>`:""}${r.dup?` <em>există</em>`:""}</span></label>`; }).join("")}</div>
+    <div class="row"><button class="btn" data-act="close">Renunță</button><button class="btn primary" data-act="impgo">Adaugă persoanele bifate</button></div>`);
+}
+function finishImport(){
+  const sel=new Set([...document.querySelectorAll(".improw input:checked")].map(x=>+x.dataset.i));
+  let n=0;
+  impRows.filter(r=>sel.has(r.i)).forEach((r,k)=>{ people.push({id:"f"+Date.now().toString(36)+k,nume:r.nume,prenume:r.prenume,data:r.iso,gen:guessGender(r.prenume),rel:"",relText:"",deces:"",links:[],nyear:!!r.nyear,fb:(fbHandle(r.fb)||fbURL(r.fb))?r.fb:""}); n++; });
+  save(); render(); closeSheet(); toast(n?`Am adăugat ${n} persoane 🎈`:"Nu ai bifat nicio persoană");
+}
+
+/* ================= SHEET ================= */
+function openSheet(html){ $("#sheetBody").innerHTML=html; $("#backdrop").classList.add("on"); $("#sheet").classList.add("on"); $("#sheet").scrollTop=0; }
+function closeSheet(){ if($("#songList")) setTimeout(render,0); $("#backdrop").classList.remove("on"); $("#sheet").classList.remove("on"); }
+$("#backdrop").addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
+// glisare în jos pentru închidere
+(()=>{ let y0=null; const s=$("#sheet");
+  s.addEventListener("touchstart",e=>{ if(s.scrollTop<=0) y0=e.touches[0].clientY; },{passive:true});
+  s.addEventListener("touchmove",e=>{ if(y0===null) return; const dy=e.touches[0].clientY-y0; if(dy>0){ s.style.transition="none"; s.style.transform=`translateY(${dy}px)`; } },{passive:true});
+  s.addEventListener("touchend",e=>{ if(y0===null) return; const dy=(e.changedTouches[0].clientY-y0); s.style.transition=""; s.style.transform=""; y0=null; if(dy>110) closeSheet(); });
+})();
+
+function openSettings(){
+  openSheet(`
+    <h3>Setări</h3><div class="sub">Melodie, notificări, semnătură și copie de siguranță.</div>
+    <div class="note">🔔 <b>Notificări:</b> pe iPhone, alertele sigure vin din aplicația <b>Calendar</b>. ${STANDALONE?`Generează mai jos fișierul de calendar cu zilele de naștere, ziua numelui, pomenirile și Moșii, la ora pe care o alegi. Deschide-l și apasă „Adaugă tot”.`:`Importă fișierul de calendar (.ics) cu zilele de naștere. În versiunea de pe GitHub îl poți genera direct din aplicație, la ora dorită.`} Melodia și vibrația alertelor le alegi din Configurări → Sunete și haptice → Alerte calendar.</div>
+    ${STANDALONE?`<div class="field"><label>Fișier de calendar cu alerte</label>
+      <div class="linkrow" style="grid-template-columns:1fr 1fr"><input id="icsHour" type="time" value="09:00" style="height:46px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);padding:0 12px;font-size:16px;color-scheme:dark">
+      <label class="toggle" style="margin:0;padding:8px 12px"><span style="font-size:13px">Și cu o zi înainte</span><input id="icsBefore" type="checkbox" checked style="width:22px;height:22px;accent-color:#ff5fa2"></label></div>
+      <button class="btn primary" data-act="saveics" style="margin-top:8px">📅 Generează calendarul (.ics)</button></div><div class="hr"></div>`:""}
+    <div class="field"><label>Melodia de sărbătoare</label>
+      <div class="songbox"><div class="disc${audioEl&&!audioEl.paused?" spin":""}" id="disc">🎵</div>
+        <div class="t"><b>${song?esc(song.name):"Nicio melodie încărcată"}</b><span>${song?fmtSize(song.size)+" · salvată în aplicație":"Se folosește clinchetul de sărbătoare"}</span></div></div>
+      <div class="actions" style="margin-top:0">
+        <label class="btn primary" for="songFile">🎶 ${song?"Schimbă melodia":"Încarcă melodie"}</label>
+        <input type="file" id="songFile" class="vh" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg">
+        ${song?`<button class="btn" data-act="previewsong">▶︎ Ascultă / Oprește</button><button class="btn danger" data-act="delsong">Șterge</button>`:""}
+      </div>
+      <button class="toggle" data-act="autoplay" style="width:100%;text-align:left"><span>Pornește melodia la prima atingere a ecranului în zilele cu aniversări</span><span class="sw${autoplay?" on":""}"></span></button>
+      <div class="sub" style="margin:10px 4px 0;font-size:12.5px;line-height:1.5">Alege un fișier audio (MP3, M4A, WAV) din aplicația Fișiere. Melodiile din Apple Music sunt protejate și nu pot fi încărcate. Melodia cântă când aplicația e deschisă.</div>
+    </div>
+    <div class="hr"></div>
+    <div class="field"><label>Semnătură la finalul urării (opțional)</label><input id="sig" value="${esc(signature)}" placeholder="ex. Mihăiță"></div>
+    <div class="hr"></div>
+    <div class="field"><label>🎵 Melodii de trimis cu urările (YouTube)</label>
+      <label class="songtoggle" style="margin:0 0 10px"><input type="checkbox" class="yt-cb"${yt.on?" checked":""}><span>Trimite o melodie împreună cu urările de zi de naștere și de ziua numelui</span></label>
+      <div id="songList">${songListHTML()}</div>
+      <div class="sub" style="font-size:12px;margin:4px 2px 8px">⭐ = melodia aleasă implicit. La fiecare mesaj o poți schimba din lista de sub urare.</div>
+      <div class="songbox2" data-songkey="__settings"><div class="songnew">
+        <div class="songnew-row"><input class="yt-url" placeholder="Lipește linkul unei melodii de pe YouTube" inputmode="url" autocomplete="off"><button type="button" class="btn yt-paste">📋 Lipește</button></div>
+        <input class="yt-title" placeholder="Titlul melodiei (opțional)" autocomplete="off">
+        <div class="actions" style="margin-top:6px"><button type="button" class="btn primary yt-add">➕ Adaugă în listă</button></div>
+      </div><select class="yt-sel" data-key="__settings" hidden></select></div>
+    </div>
+    <div class="hr"></div>
+    <div class="field"><label>👥 Adaugă persoane din Facebook, Contacte sau Calendar</label>
+      <div class="sub" style="margin:0 4px 10px;font-size:13px;line-height:1.5">Încarcă un fișier cu zile de naștere: <b>.ics</b> sau <b>.csv</b> (exportate de pe Facebook cu o extensie de Chrome, de ex. „Birthday Calendar Exporter for Facebook”), <b>.vcf</b> (contacte din iPhone) sau lipește o listă de forma „Nume Prenume – 12.03.1985”.</div>
+      <div class="actions" style="margin-top:0">
+        <label class="btn primary" for="impFile">⬆︎ Încarcă fișier</label>
+        <input type="file" id="impFile" class="vh" accept=".ics,.csv,.vcf,.txt,.json,text/calendar,text/csv,text/vcard,text/plain">
+      </div>
+      <textarea id="impText" style="margin-top:10px;width:100%;height:90px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:12px 14px;font-size:14px;color:var(--txt);outline:none" placeholder="sau lipește aici lista (câte o persoană pe rând)"></textarea>
+      <div class="actions"><button class="btn" data-act="impparse">Analizează textul</button></div>
+    </div>
+    <div class="hr"></div>
+    <div class="field"><label>Transfer pe alt telefon sau calculator</label>
+      <div class="sub" style="margin:0 4px 10px;font-size:13px">Salvează lista (${people.length} persoane, cu relațiile, cei adormiți și legăturile lor) ca fișier JSON. Pe celălalt dispozitiv îl încarci de aici, cu „Încarcă fișier JSON”.</div>
+      <div class="actions" style="margin-top:0">
+        <button class="btn primary" data-act="savejson">⬇︎ Salvează fișier JSON</button>
+        <label class="btn" for="jsonFile">⬆︎ Încarcă fișier JSON</label>
+        <input type="file" id="jsonFile" class="vh" accept=".json,application/json,text/plain">
+      </div>
+      <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--muted);font-size:13px;font-weight:700">Variantă prin copiere și lipire</summary>
+        <textarea id="bk" style="margin-top:10px;width:100%;height:110px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:12px 14px;font-size:13px;font-family:ui-monospace,Menlo,monospace;color:var(--txt);outline:none" placeholder="Lipește aici conținutul fișierului JSON, apoi apasă Importă textul."></textarea>
+        <div class="actions"><button class="btn" data-act="export">${ICON_COPY}Copiază lista</button><button class="btn" data-act="import">Importă textul</button></div>
+      </details>
+    </div>
+    <div class="actions"><button class="btn danger" data-act="reset">${SEED.length?"Restaurează lista inițială":"Șterge toată lista"}</button></div>
+    <div class="row"><button class="btn primary" data-act="close">Gata</button></div>`);
+  $("#impFile").addEventListener("change",async e=>{ const file=e.target.files&&e.target.files[0]; if(!file) return; try{ impOrder="MDY"; analyzeImport(await file.text(),file.name); }catch(err){ toast("Nu am putut citi fișierul"); } });
+  $("#jsonFile").addEventListener("change",async e=>{
+    const file=e.target.files&&e.target.files[0]; if(!file) return;
+    try{ askImport(parseImport(await file.text())); }catch(err){ toast("Fișierul nu conține o listă validă"); }
+  });
+  $("#songFile").addEventListener("change",async e=>{
+    const file=e.target.files&&e.target.files[0]; if(!file) return;
+    if(!/^audio\//.test(file.type) && !/\.(mp3|m4a|aac|wav|ogg)$/i.test(file.name)){ toast("Alege un fișier audio"); return; }
+    if(file.size>40*1024*1024){ toast("Fișierul e prea mare (max. 40 MB)"); return; }
+    try{
+      const buf=await file.arrayBuffer();
+      const rec={name:file.name.replace(/\.[^.]+$/,""),type:file.type||"audio/mpeg",size:file.size,buf,added:Date.now()};
+      // verificăm că telefonul poate reda fișierul
+      const ok=await canPlay(new Blob([buf],{type:rec.type}));
+      if(!ok){ toast("Telefonul nu poate reda acest fișier"); return; }
+      await IDB.set("song",rec); setSong(rec); stopSong(); openSettings(); render(); toast("Melodia a fost salvată 🎶");
+    }catch(err){ toast("Nu am putut salva melodia"); }
+  });
+  $("#songList").addEventListener("click",e=>{
+    const st=e.target.closest(".star"), dl=e.target.closest(".lk-x"); if(!st&&!dl) return;
+    const i=+(st||dl).dataset.i;
+    if(st){ yt.def=i; }
+    if(dl){ if(yt.list.length<=1){ toast("Păstrează cel puțin o melodie"); return; } yt.list.splice(i,1); if(yt.def>=yt.list.length||yt.def===i) yt.def=0; else if(yt.def>i) yt.def--; Object.keys(songChoice).forEach(k=>delete songChoice[k]); }
+    saveYT(); $("#songList").innerHTML=songListHTML();
+  });
+  $("#sig").addEventListener("input",e=>{ signature=e.target.value; try{localStorage.setItem(KEY_SIG,signature);}catch(_){} render(); });
+}
+
+/* ================= ACȚIUNI ================= */
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(e){ try{ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); return ok; }catch(_){ return false; } }
+}
+let armTimer=null;
+document.addEventListener("click",async e=>{
+  const el=e.target.closest("[data-act]"); if(!el) return;
+  const act=el.dataset.act, id=el.dataset.id, p=id&&people.find(x=>x.id===id);
+  if(act==="open") openDetail(id);
+  else if(act==="add") openEdit(null);
+  else if(act==="mscopy"){ const k=el.dataset.key, g=TEXTGEN[k]; if(g){ const ok=await copyText(heroText(k,g(variants[k]||0))); const to=TEXTTO[k]; toast(ok?(to&&fbHandle(to.fb)?(IS_MOBILE?"Urarea e copiată: în Messenger ține degetul în mesaj → Lipește":"Urarea e copiată: în fereastra de mesaj apasă Ctrl+V"):(to&&fbURL(to.fb)?"Urarea e copiată: pe profil apasă Mesaj, apoi Lipește":"Urarea e copiată: alege conversația și lipește mesajul")):"Nu s-a putut copia textul"); } }
+  else if(act==="msshare"){ const k=el.dataset.key, g=TEXTGEN[k]; if(!g) return; const t=heroText(k,g(variants[k]||0)); copyText(t); try{ await navigator.share({text:t}); }catch(err){ if(err&&err.name==="AbortError") return; toast("Textul e copiat: deschide Messenger și lipește-l"); } }
+  else if(act==="share"){ const k=el.dataset.key, g=TEXTGEN[k]; if(!g) return; const t=heroText(k,g(variants[k]||0)); try{ await navigator.share({text:t}); }catch(err){ if(err&&err.name==="AbortError") return; const ok=await copyText(t); toast(ok?"Textul a fost copiat":"Partajarea nu e disponibilă"); } }
+  else if(act==="impparse"){ const t=($("#impText")||{}).value||""; if(!t.trim()){ toast("Lipește mai întâi lista"); return; } impOrder="DMY"; analyzeImport(t,"text.txt"); }
+  else if(act==="impswap"){ impOrder=impOrder==="MDY"?"DMY":"MDY"; if(impRaw) analyzeImport(impRaw.text,impRaw.name); }
+  else if(act==="impall"||act==="impnone"){ document.querySelectorAll(".improw input").forEach(x=>x.checked=act==="impall"); }
+  else if(act==="impgo") finishImport();
+  else if(act==="todec") openEdit(id,"dec");
+  else if(act==="day") openDay(el.dataset.date);
+  else if(act==="calprev"){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1); renderCalendar(); }
+  else if(act==="calnext"){ calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,1); renderCalendar(); }
+  else if(act==="caltoday"){ calMonth=new Date(TODAY.getFullYear(),TODAY.getMonth(),1); renderCalendar(); }
+  else if(act==="tcopy"){ const k=el.dataset.key, g=TEXTGEN[k]; if(!g) return; const ok=await copyText(heroText(k,g(variants[k]||0))); toast(ok?"Textul a fost copiat 💌":"Nu s-a putut copia"); if(ok && !k.startsWith("m|")) confetti(60); }
+  else if(act==="heroedit"){
+    const k=el.dataset.key, box=document.getElementById(el.dataset.target), g=TEXTGEN[k];
+    if(!box||!g||box.dataset.editing) return;
+    box.dataset.editing="1";
+    const current=heroText(k,g(variants[k]||0));
+    box.innerHTML=`<textarea aria-label="Editează urarea" style="width:100%;min-height:145px;resize:vertical;border-radius:12px;padding:12px;background:rgba(255,255,255,.09);border:1px solid var(--line);color:var(--txt);font:inherit;line-height:1.55"></textarea><div class="actions"><button class="btn primary" data-act="herosave" data-key="${k}" data-target="${box.id}">Salvează</button><button class="btn" data-act="herocancel" data-key="${k}" data-target="${box.id}">Anulează</button></div>`;
+    box.querySelector("textarea").value=current;
+    box.querySelector("textarea").focus();
+  }
+  else if(act==="herosave"||act==="herocancel"){
+    const k=el.dataset.key,box=document.getElementById(el.dataset.target),g=TEXTGEN[k];if(!box||!g)return;
+    if(act==="herosave"){
+      const val=box.querySelector("textarea")?.value.trim();
+      if(!val){toast("Introdu un mesaj înainte de salvare");return;}
+      heroEdits[heroYearKey(k)]=val;saveHeroEdits();
+    }
+    delete box.dataset.editing;
+    const w=heroText(k,g(variants[k]||0));box.innerHTML=linkify(w);
+    document.querySelectorAll("[data-wakey]").forEach(a=>{if(a.dataset.wakey===k)a.href="https://wa.me/?text="+encodeURIComponent(w);});
+    if(act==="herosave")toast("Urarea a fost salvată 💌");
+  }
+  else if(act==="treroll"){
+    const k=el.dataset.key, g=TEXTGEN[k]; if(!g) return;
+    if(Object.prototype.hasOwnProperty.call(heroEdits,heroYearKey(k))){delete heroEdits[heroYearKey(k)];saveHeroEdits();}
+    variants[k]=(variants[k]||0)+1; const w=g(variants[k]);
+    document.querySelectorAll(`[data-act="treroll"]`).forEach(b=>{ if(b.dataset.key!==k) return;
+      const box=document.getElementById(b.dataset.target); if(!box) return;
+      box.innerHTML=linkify(w); box.classList.remove("fade"); void box.offsetWidth; box.classList.add("fade"); });
+    document.querySelectorAll(`[data-wakey]`).forEach(a=>{ if(a.dataset.wakey===k) a.href="https://wa.me/?text="+encodeURIComponent(w); });
+  }
+  else if(act==="saveics"){ const h=($("#icsHour")||{}).value||"09:00", bf=!!($("#icsBefore")||{}).checked; await saveICS(h,bf); }
+  else if(act==="close") closeSheet();
+  else if(act==="edit") openEdit(id);
+  else if(act==="party"){ confetti(); playSong(); }
+  else if(act==="playsong"){ playSong(); }
+  else if(act==="stopsong"){ stopSong(); }
+  else if(act==="previewsong"){ if(audioEl && !audioEl.paused) stopSong(); else playSong(); }
+  else if(act==="delsong"){
+    if(!el.classList.contains("armed")){ el.classList.add("armed"); el.textContent="Apasă din nou"; clearTimeout(armTimer); armTimer=setTimeout(()=>{el.classList.remove("armed");el.textContent="Șterge";},3000); return; }
+    stopSong(); await IDB.del("song"); setSong(null); openSettings(); render(); toast("Melodia a fost ștearsă");
+  }
+  else if(act==="autoplay"){ autoplay=!autoplay; try{localStorage.setItem(KEY_AP,autoplay?"1":"0");}catch(_){} el.querySelector(".sw").classList.toggle("on",autoplay); }
+  else if(act==="copy"){ const ok=await copyText(makeWish(p,variants[id]||0)); toast(ok?"Urarea a fost copiată 💌":"Nu s-a putut copia"); if(ok) confetti(60); }
+  else if(act==="reroll"){
+    variants[id]=(variants[id]||0)+1;
+    const w=makeWish(p,variants[id]);
+    document.querySelectorAll(`[data-act="reroll"][data-id="${id}"]`).forEach(b=>{
+      const box=document.getElementById(b.dataset.target); if(!box) return;
+      box.innerHTML=esc(w).replace(/\n/g,"<br>"); box.classList.remove("fade"); void box.offsetWidth; box.classList.add("fade");
+    });
+    document.querySelectorAll(`[data-wa="${id}"]`).forEach(a=>a.href="https://wa.me/?text="+encodeURIComponent(w));
+  }
+  else if(act==="del"){
+    if(!el.classList.contains("armed")){ el.classList.add("armed"); el.textContent="Apasă din nou pentru a șterge"; clearTimeout(armTimer); armTimer=setTimeout(()=>{el.classList.remove("armed");el.textContent="Șterge";},3000); return; }
+    people=people.filter(x=>x.id!==id); people.forEach(x=>{ if(x.links) x.links=x.links.filter(l=>l.id!==id); }); save(); render(); closeSheet(); toast("Persoana a fost ștearsă");
+  }
+  else if(act==="export"){ const ok=await copyText(JSON.stringify(exportData(),null,2)); toast(ok?"Lista a fost copiată":"Nu s-a putut copia"); }
+  else if(act==="import"){ try{ askImport(parseImport($("#bk").value)); }catch(_){ toast("Textul lipit nu este o listă validă"); } }
+  else if(act==="savejson"){ await saveFile(`La_multi_ani_lista_${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}-${pad(TODAY.getDate())}.json`, JSON.stringify(exportData(),null,2)); }
+  else if(act==="imp-merge"||act==="imp-replace"){
+    const inc=pendingImport||[]; pendingImport=null;
+    if(act==="imp-replace"){ people=inc; }
+    else { const keys=new Set(people.map(personKey)); inc.forEach(x=>{ if(!keys.has(personKey(x))){ people.push(x); keys.add(personKey(x)); } }); }
+    save(); render(); closeSheet(); toast(act==="imp-replace"?`Lista are acum ${people.length} persoane`:`Lista are acum ${people.length} persoane`);
+  }
+  else if(act==="reset"){
+    if(!el.classList.contains("armed")){ el.classList.add("armed"); el.textContent="Confirmi? Apasă din nou"; clearTimeout(armTimer); armTimer=setTimeout(()=>{el.classList.remove("armed");el.textContent=SEED.length?"Restaurează lista inițială":"Șterge toată lista";},3000); return; }
+    people=seedPeople(); save(); render(); closeSheet(); toast(SEED.length?"Lista inițială a fost restaurată":"Lista a fost golită");
+  }
+});
+$("#fab").addEventListener("click",()=>openEdit(null));
+document.querySelector(".tabbar").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) setTab(b.dataset.tab); });
+$("#btnSettings").addEventListener("click",openSettings);
+$("#q").addEventListener("input",()=>renderAll());
+$("#chips").addEventListener("click",e=>{ const b=e.target.closest("[data-cat]"); if(!b) return; catFilter=b.dataset.cat; renderAll(); });
+
+let tt; function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2200); }
+
+/* ================= CER ANIMAT ================= */
+(function sky(){
+  const sky=$("#sky"), cols=["#ff5fa2","#ffcf5c","#3ee0c8","#9b6bff","#ff8a5c","#7ab8ff"];
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for(let k=0;k<(reduce?0:9);k++){
+    const c=cols[k%cols.length], s=0.55+Math.random()*0.7, b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=(Math.random()*92)+"%"; b.style.opacity=(0.18+Math.random()*0.22).toFixed(2);
+    b.style.animationDuration=(18+Math.random()*16)+"s"; b.style.animationDelay=(-Math.random()*30)+"s";
+    b.innerHTML=`<svg width="${46*s}" height="${110*s}" viewBox="0 0 46 110"><defs><radialGradient id="bg${k}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".25" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".85"/></radialGradient></defs>
+      <path d="M23 2C10 2 2 13 2 25c0 15 13 27 21 31 8-4 21-16 21-31C44 13 36 2 23 2z" fill="url(#bg${k})"/><path d="M20 56h6l-3 5z" fill="${c}"/>
+      <path d="M23 61c-4 8 4 14 0 22s4 14 0 26" stroke="rgba(255,255,255,.45)" stroke-width="1.2" fill="none"/></svg>`;
+    sky.appendChild(b);
+  }
+  for(let k=0;k<28;k++){
+    const s=document.createElement("div"); s.className="spark";
+    s.style.left=Math.random()*100+"%"; s.style.top=Math.random()*100+"%";
+    s.style.animationDuration=(2+Math.random()*4)+"s"; s.style.animationDelay=(-Math.random()*5)+"s";
+    if(Math.random()<.3){ s.style.background="#ffcf5c"; }
+    sky.appendChild(s);
+  }
+})();
+
+/* ================= CONFETTI ================= */
+const cv=$("#confetti"), cx=cv.getContext("2d"); let parts=[], raf=null;
+function sizeCv(){ const d=Math.min(devicePixelRatio||1,2); cv.width=innerWidth*d; cv.height=innerHeight*d; cx.setTransform(d,0,0,d,0,0); }
+addEventListener("resize",sizeCv); sizeCv();
+function confetti(n=180){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols=["#ff5fa2","#ffcf5c","#3ee0c8","#9b6bff","#ff8a5c","#ffffff","#7ab8ff"];
+  for(let k=0;k<n;k++){
+    const fromLeft=k%2===0;
+    parts.push({x:fromLeft?-10:innerWidth+10,y:innerHeight*0.65+Math.random()*innerHeight*0.2,
+      vx:(fromLeft?1:-1)*(4+Math.random()*7),vy:-(9+Math.random()*9),g:.28+Math.random()*.08,
+      w:6+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.35,
+      c:cols[k%cols.length],life:0,shape:Math.random()<.25?"c":"r"});
+  }
+  if(!raf) raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.y<innerHeight+40 && p.life<420);
+  for(const p of parts){
+    p.life++; p.vx*=.985; p.vy+=p.g; p.vy=Math.min(p.vy,5.5); p.x+=p.vx+Math.sin(p.life/12)*.6; p.y+=p.vy; p.r+=p.vr;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c;
+    if(p.shape==="c"){ cx.beginPath(); cx.arc(0,0,p.w/2.4,0,7); cx.fill(); }
+    else { cx.scale(1,Math.cos(p.life/6)); cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+    cx.restore();
+  }
+  raf=parts.length?requestAnimationFrame(tick):null;
+  if(!raf) cx.clearRect(0,0,innerWidth,innerHeight);
+}
+let actx=null;
+/* ================= MELODIE (IndexedDB) ================= */
+const IDB={
+  open(){ return new Promise((res,rej)=>{ try{ const r=indexedDB.open("lma",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); },
+  async tx(mode,fn){ const db=await this.open(); return new Promise((res,rej)=>{ const st=db.transaction("kv",mode).objectStore("kv"); const rq=fn(st); rq.onsuccess=()=>res(rq.result); rq.onerror=()=>rej(rq.error); }); },
+  get(k){ return this.tx("readonly",st=>st.get(k)); },
+  set(k,v){ return this.tx("readwrite",st=>st.put(v,k)); },
+  del(k){ return this.tx("readwrite",st=>st.delete(k)); }
+};
+const KEY_AP="lma_autoplay_v1";
+let song=null, songURL=null, audioEl=null, autoplay=true;
+try{ autoplay=localStorage.getItem(KEY_AP)!=="0"; }catch(e){}
+const fmtSize=b=>b>1048576?(b/1048576).toFixed(1).replace(".",",")+" MB":Math.round(b/1024)+" KB";
+function setSong(rec){
+  if(songURL){ URL.revokeObjectURL(songURL); songURL=null; }
+  song=rec||null;
+  if(song) songURL=URL.createObjectURL(new Blob([song.buf],{type:song.type}));
+}
+function canPlay(blob){
+  return new Promise(res=>{ const a=new Audio(); const u=URL.createObjectURL(blob); let done=false;
+    const fin=v=>{ if(done) return; done=true; URL.revokeObjectURL(u); res(v); };
+    a.preload="metadata"; a.onloadedmetadata=()=>fin(true); a.onerror=()=>fin(false); setTimeout(()=>fin(true),2500); a.src=u; });
+}
+function playSong(){
+  if(!songURL){ chime(); return; }
+  try{
+    audioEl=audioEl||new Audio();
+    if(audioEl.src!==songURL) audioEl.src=songURL;
+    audioEl.currentTime=0;
+    audioEl.onended=()=>npShow(false);
+    const pr=audioEl.play();
+    if(pr) pr.then(()=>npShow(true)).catch(()=>{ npShow(false); chime(); });
+  }catch(e){ chime(); }
+}
+function stopSong(){ if(audioEl){ audioEl.pause(); } npShow(false); }
+function npShow(on){ $("#npName").textContent=song?song.name:""; $("#nowPlaying").classList.toggle("on",on); const d=$("#disc"); if(d) d.classList.toggle("spin",on); }
+async function initSong(){
+  try{ const rec=await IDB.get("song"); if(rec&&rec.buf){ setSong(rec); render(); } }catch(e){}
+  if(song && autoplay && people.some(p=>info(p).isToday)){
+    const once=()=>{ playSong(); document.removeEventListener("pointerdown",once,true); };
+    document.addEventListener("pointerdown",once,true);
+  }
+}
+
+function chime(){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const notes=[523.25,659.25,783.99,1046.5,783.99,1046.5];
+    notes.forEach((f,k)=>{ const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime+k*0.11;
+      o.type="triangle"; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.18,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.5);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.55); });
+  }catch(e){}
+}
+
+
+
+/* ================= PORNIRE ================= */
+document.body.dataset.tab="acasa";
+render();
+{ const h=location.hash.slice(1); if(["calendar","persoane"].includes(h)) setTab(h,false); }
+initSong();
+if("serviceWorker" in navigator && location.protocol==="https:"){ addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
+const _hasParty=()=>people.some(p=>!isDec(p)&&info(p).isToday)||nameDaysOn(TODAY,people.filter(p=>!isDec(p))).length>0;
+if(_hasParty()) setTimeout(()=>confetti(),700);
+// reîmprospătare la miezul nopții și la revenirea în aplicație
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && todayDate().getTime()!==TODAY.getTime()){ render(); if(_hasParty()) confetti(); } });
+setInterval(()=>{ if(todayDate().getTime()!==TODAY.getTime()) render(); },60000);
+</script>
+</body>
+</html>
