@@ -1373,7 +1373,7 @@ function songUI(key){
       </div></div></div>`;
 }
 function refreshTexts(){
-  document.querySelectorAll("[data-tkey]").forEach(box=>{ const k=box.dataset.tkey, g=TEXTGEN[k]; if(!g) return; const w=box.dataset.hero==="1"?heroText(k,g(variants[k]||0)):g(variants[k]||0); box.innerHTML=linkify(w);
+  document.querySelectorAll("[data-tkey]").forEach(box=>{ const k=box.dataset.tkey, g=TEXTGEN[k]; if(!g) return; if(box.dataset.editing&&box.querySelector("textarea")) return; delete box.dataset.editing; const w=box.dataset.hero==="1"?heroText(k,g(variants[k]||0)):g(variants[k]||0); box.innerHTML=linkify(w);
     document.querySelectorAll("[data-wakey]").forEach(a=>{ if(a.dataset.wakey===k) a.href="https://wa.me/?text="+encodeURIComponent(w); }); });
   document.querySelectorAll(".yt-cb").forEach(cb=>cb.checked=yt.on);
   document.querySelectorAll(".songpick").forEach(x=>x.hidden=!yt.on);
@@ -2175,7 +2175,8 @@ document.addEventListener("click",async e=>{
   else if(act==="tcopy"){ const k=el.dataset.key, g=TEXTGEN[k]; if(!g) return; const ok=await copyText(heroText(k,g(variants[k]||0))); toast(ok?"Textul a fost copiat 💌":"Nu s-a putut copia"); if(ok && !k.startsWith("m|")) confetti(60); }
   else if(act==="heroedit"){
     const k=el.dataset.key, box=document.getElementById(el.dataset.target), g=TEXTGEN[k];
-    if(!box||!g||box.dataset.editing) return;
+    if(!box||!g) return;
+    if(box.querySelector("textarea")){ box.querySelector("textarea").focus(); return; }
     box.dataset.editing="1";
     const current=heroText(k,g(variants[k]||0));
     box.innerHTML=`<textarea aria-label="Editează urarea" style="width:100%;min-height:145px;resize:vertical;border-radius:12px;padding:12px;background:rgba(255,255,255,.09);border:1px solid var(--line);color:var(--txt);font:inherit;line-height:1.55"></textarea><div class="actions"><button class="btn primary" data-act="herosave" data-key="${k}" data-target="${box.id}">Salvează</button><button class="btn" data-act="herocancel" data-key="${k}" data-target="${box.id}">Anulează</button></div>`;
@@ -2200,7 +2201,7 @@ document.addEventListener("click",async e=>{
     variants[k]=(variants[k]||0)+1; const w=g(variants[k]);
     document.querySelectorAll(`[data-act="treroll"]`).forEach(b=>{ if(b.dataset.key!==k) return;
       const box=document.getElementById(b.dataset.target); if(!box) return;
-      box.innerHTML=linkify(w); box.classList.remove("fade"); void box.offsetWidth; box.classList.add("fade"); });
+      delete box.dataset.editing; box.innerHTML=linkify(w); box.classList.remove("fade"); void box.offsetWidth; box.classList.add("fade"); });
     document.querySelectorAll(`[data-wakey]`).forEach(a=>{ if(a.dataset.wakey===k) a.href="https://wa.me/?text="+encodeURIComponent(w); });
   }
   else if(act==="saveics"){ const h=($("#icsHour")||{}).value||"09:00", bf=!!($("#icsBefore")||{}).checked; await saveICS(h,bf); }
